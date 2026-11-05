@@ -2,11 +2,11 @@
 
 This project prepares the MIT RadioTalk corpus for researchers who will eventually use sophisticated Boolean text queries, metadata filters, contextual broadcast windows, and distinct document/window/term-occurrence measurements. The research period of interest is October 2018–March 2019.
 
-**Phase 1 only:** real-data inspection, streaming acquisition/parsing, a reproducible local development sample, and tests. Search, indexes, Boolean execution, context-window algorithms, APIs, and UI are not implemented. Phase 2 will design the search architecture. Read [AGENTS.md](AGENTS.md) and [data notes](docs/data_notes.md) before continuing.
+**Current checkpoint: Phase 2 design.** Phase 1 supplied real-data inspection, streaming acquisition/parsing, and a reproducible local sample. Phase 2 supplies [architecture](docs/architecture.md), [search semantics](docs/search_semantics.md), mapping/config drafts, an event-query schema, and offline specification tests. No live index, production query/count backend, ingestion service, API, or UI has been implemented. Read [AGENTS.md](AGENTS.md), [data notes](docs/data_notes.md), and both design documents before continuing.
 
 ## Environment setup
 
-No infrastructure or system package installation is needed. Runtime code uses only Python's standard library. `uv` was not on PATH, so Phase 1 used a local `venv`, Python 3.12.14, pinned pip, and pinned test dependencies. Python >=3.11 is required; the system `/usr/bin/python3` on this Mac was 3.9.6 and is unsuitable.
+No infrastructure or system package installation is needed. Runtime code uses only Python's standard library. `uv` was not on PATH, so Phase 1 used a local `venv`, Python 3.12.14, pinned pip, and pinned test dependencies. Phase 2 adds development-only JSON Schema validation. Python >=3.11 is required; the system `/usr/bin/python3` on this Mac was 3.9.6 and is unsuitable.
 
 From `/Users/er26343/Documents/radio_topic_analysis`:
 
@@ -75,3 +75,19 @@ RADIOTALK_SAMPLE=data/dev_sample.jsonl .venv/bin/python -m pytest -q
 ```
 
 The default run uses committed synthetic fixtures and skips the optional real-data integration test. The second command additionally validates the local real sample, time boundaries, manifest checksum, and increasing original line references. Neither test command downloads data. See [data notes](docs/data_notes.md) for measured findings, limitations, and the Phase 1 checkpoint.
+
+## Phase 2 design artifacts and validation
+
+- [Snippet mapping](config/opensearch/radiotalk_snippets.json) and [context mapping](config/opensearch/radiotalk_context.json) share an analyzer and preserve positional evidence.
+- [Context policy](config/context_policy.json) and [query policy](config/query_policy.json) version the research semantics.
+- [Local](config/opensearch/local.example.json) / [remote](config/opensearch/remote.example.json) profiles reference credentials through environment variables. They are configuration examples, not deployment commands; exact engine/Lucene versions must be pinned after live conformance tests.
+- [Event schema](schemas/event_query.schema.json), [example definition](examples/events/development_election.json), and [request examples](examples/requests/) are reviewable contracts, not a running service.
+- [Synthetic cases](tests/fixtures/phase2/semantics.json) distinguish matching snippets, matching contexts, and per-scope word/phrase occurrences. The reference code lives under `tests/`; it has no raw Lucene parser or production API.
+
+Update the existing venv with `.venv/bin/python -m pip install -r requirements-dev.lock`, then run the test commands above. The optional bounded real-sample context-policy check is:
+
+```sh
+.venv/bin/python tests/probe_context_policy.py --input data/dev_sample.jsonl --output docs/phase2_context_probe.json
+```
+
+It preserves all 224,669 source records once in 46,406 proposed contexts. This checks the design on the existing sample without downloading data or creating an index. Live mapping acceptance, tokenizer/query parity, and performance remain gates for a later implementation phase. Do not start that phase automatically.

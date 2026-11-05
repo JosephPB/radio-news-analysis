@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "expected_engine_version": null,
+  "expected_lucene_version": null,
+  "require_exact_engine_pin_before_indexing": true,
+  "indexes": {
+    "snippets_alias": "radiotalk_snippets",
+    "context_alias": "radiotalk_context",
+    "physical_name_pattern": "{alias}--{corpus_id}--{build_id}"
+  },
+  "policies": {
+    "context": "config/context_policy.json",
+    "query": "config/query_policy.json"
+  },
+  "request": {
+    "timeout_seconds": 60,
+    "retry_count": 2,
+    "allow_partial_search_results": false,
+    "track_total_hits": true,
+    "pit_keep_alive": "5m",
+    "page_size": 500,
+    "termvector_batch_size": 100
+  },
+  "snapshot": {
+    "immutable": true,
+    "publish_pair_atomically": true
+  },
+  "profile": "remote",
+  "connection": {
+    "hosts": [
+      "https://OPENSEARCH_HOST_REQUIRED:9200"
+    ],
+    "hosts_env": "RADIOTALK_OPENSEARCH_URLS",
+    "verify_certs": true,
+    "ca_cert_path_env": "RADIOTALK_OPENSEARCH_CA_CERT",
+    "auth": "basic_env",
+    "username_env": "RADIOTALK_OPENSEARCH_USERNAME",
+    "password_env": "RADIOTALK_OPENSEARCH_PASSWORD",
+    "allow_plain_http_loopback_only": false
+  },
+  "index_settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "policy_id": "parent-contiguous-v1",
+  "parent_derivation": "audio_chunk_id.rsplit(\"/\", 1)[0]",
+  "partition_fields": [
+    "corpus_id",
+    "source_object_sha256",
+    "callsign",
+    "parent_audio_id"
+  ],
+  "sort_fields": [
+    "segment_start_time",
+    "segment_end_time",
+    "numeric_suffix",
+    "source_line"
+  ],
+  "max_gap_seconds": 2,
+  "max_span_seconds": 120,
+  "max_members": 128,
+  "max_content_utf16_units": 32768,
+  "break_on_metadata_change": [
+    "show_name",
+    "state",
+    "city"
+  ],
+  "break_at_utc_day": true,
+  "break_on_nonincrementing_suffix": true,
+  "break_on_overlap": true,
+  "empty_content_policy": "singleton_barrier",
+  "oversize_snippet_policy": "singleton_flag_no_truncation",
+  "join_separator": "\n",
+  "overlap_windows": false,
+  "timestamp_arithmetic": "Decimal source seconds; exact nanoseconds; fail on excess precision",
+  "grouping_scope": "approved input snapshot, never infer missing source records"
+}

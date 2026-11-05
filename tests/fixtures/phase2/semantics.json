@@ -1,0 +1,1835 @@
+[
+  {
+    "name": "and_across_adjacent",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [
+      0
+    ],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 1,
+      "snippets_in_matching_contexts": 1
+    }
+  },
+  {
+    "name": "phrase_across_adjacent",
+    "records": [
+      {
+        "id": "s0",
+        "content": "new",
+        "tokens": [
+          "new"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "york",
+        "tokens": [
+          "york"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "\"new york\"",
+    "ast": {
+      "type": "phrase",
+      "text": "new york"
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [
+      0
+    ],
+    "measurement": {
+      "type": "phrase",
+      "text": "new york"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 1,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "not_has_different_scope",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND NOT beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "not": {
+            "type": "term",
+            "text": "beta"
+          }
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [
+      "s0"
+    ],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 1,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "documents_not_occurrences",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha alpha",
+        "tokens": [
+          "alpha",
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta alpha",
+        "tokens": [
+          "beta",
+          "alpha"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha OR beta",
+    "ast": {
+      "or": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [
+      "s0",
+      "s1"
+    ],
+    "expected_context_hits": [
+      0
+    ],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 3,
+      "matching_contexts": 3,
+      "snippets_in_matching_contexts": 3
+    }
+  },
+  {
+    "name": "overlapping_phrase_starts",
+    "records": [
+      {
+        "id": "s0",
+        "content": "a a",
+        "tokens": [
+          "a",
+          "a"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "a",
+        "tokens": [
+          "a"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "\"a a\"",
+    "ast": {
+      "type": "phrase",
+      "text": "a a"
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [
+      "s0"
+    ],
+    "expected_context_hits": [
+      0
+    ],
+    "measurement": {
+      "type": "phrase",
+      "text": "a a"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 1,
+      "matching_contexts": 2,
+      "snippets_in_matching_contexts": 1
+    }
+  },
+  {
+    "name": "parenthesized_nested_boolean",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "gamma beta",
+        "tokens": [
+          "gamma",
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "(alpha OR gamma) AND beta",
+    "ast": {
+      "and": [
+        {
+          "or": [
+            {
+              "type": "term",
+              "text": "alpha"
+            },
+            {
+              "type": "term",
+              "text": "gamma"
+            }
+          ]
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [
+      "s1"
+    ],
+    "expected_context_hits": [
+      0
+    ],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 1,
+      "snippets_in_matching_contexts": 1
+    }
+  },
+  {
+    "name": "prefix_not_substring",
+    "records": [
+      {
+        "id": "s0",
+        "content": "election elections reelection",
+        "tokens": [
+          "election",
+          "elections",
+          "reelection"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "elect*",
+    "ast": {
+      "type": "prefix",
+      "text": "elect"
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ]
+    ],
+    "expected_snippet_hits": [
+      "s0"
+    ],
+    "expected_context_hits": [
+      0
+    ],
+    "measurement": {
+      "type": "prefix",
+      "text": "elect"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 2,
+      "matching_contexts": 2,
+      "snippets_in_matching_contexts": 2
+    }
+  },
+  {
+    "name": "internal_wildcard",
+    "records": [
+      {
+        "id": "s0",
+        "content": "vote veto",
+        "tokens": [
+          "vote",
+          "veto"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "vo?e",
+    "ast": {
+      "type": "wildcard",
+      "text": "vo?e"
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ]
+    ],
+    "expected_snippet_hits": [
+      "s0"
+    ],
+    "expected_context_hits": [
+      0
+    ],
+    "measurement": {
+      "type": "term",
+      "text": "vote"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 1,
+      "matching_contexts": 1,
+      "snippets_in_matching_contexts": 1
+    }
+  },
+  {
+    "name": "gap_over_two_seconds",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": "1541001603.000000001",
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "station_boundary",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001604,
+        "callsign": "OTHER",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "parent_boundary",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_01/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "show_boundary",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "Sports",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "known_to_unknown_show",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": null,
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "city_boundary",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Cambridge",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "state_boundary",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "state": "NY",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "suffix_gap",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/2",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "overlap",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001600.5,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "source_object_boundary",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "two_second_gap_inclusive",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001603,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [
+      0
+    ],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 1,
+      "snippets_in_matching_contexts": 1
+    }
+  },
+  {
+    "name": "speaker_change_allowed",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S7",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [
+      0
+    ],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 1,
+      "snippets_in_matching_contexts": 1
+    }
+  },
+  {
+    "name": "both_unknown_show",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": null,
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": null,
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [
+      0
+    ],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 1,
+      "snippets_in_matching_contexts": 1
+    }
+  },
+  {
+    "name": "empty_transcript_breaks_evidence",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "",
+        "tokens": [],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s2",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001603,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/2",
+        "source_line": 3,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ],
+      [
+        "s2"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "span_cap_censors_match",
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001620,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "filler",
+        "tokens": [
+          "filler"
+        ],
+        "segment_start_time": 1541001620,
+        "segment_end_time": 1541001640,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s2",
+        "content": "filler",
+        "tokens": [
+          "filler"
+        ],
+        "segment_start_time": 1541001640,
+        "segment_end_time": 1541001660,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/2",
+        "source_line": 3,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s3",
+        "content": "filler",
+        "tokens": [
+          "filler"
+        ],
+        "segment_start_time": 1541001660,
+        "segment_end_time": 1541001680,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/3",
+        "source_line": 4,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s4",
+        "content": "filler",
+        "tokens": [
+          "filler"
+        ],
+        "segment_start_time": 1541001680,
+        "segment_end_time": 1541001700,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/4",
+        "source_line": 5,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s5",
+        "content": "filler",
+        "tokens": [
+          "filler"
+        ],
+        "segment_start_time": 1541001700,
+        "segment_end_time": 1541001720,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/5",
+        "source_line": 6,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s6",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001720,
+        "segment_end_time": 1541001740,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/6",
+        "source_line": 7,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      [
+        "s6"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  },
+  {
+    "name": "sorting_not_file_adjacency",
+    "records": [
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "alpha AND beta",
+    "ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [
+      0
+    ],
+    "measurement": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 1,
+      "snippets_in_matching_contexts": 1
+    }
+  },
+  {
+    "name": "newlines_prevent_token_gluing",
+    "records": [
+      {
+        "id": "s0",
+        "content": "new",
+        "tokens": [
+          "new"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001601,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "york",
+        "tokens": [
+          "york"
+        ],
+        "segment_start_time": 1541001601,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "state": "MA",
+        "city": "Boston",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "query": "newyork",
+    "ast": {
+      "type": "term",
+      "text": "newyork"
+    },
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_hits": [],
+    "expected_context_hits": [],
+    "measurement": {
+      "type": "term",
+      "text": "newyork"
+    },
+    "expected_occurrences": {
+      "matching_snippets": 0,
+      "matching_contexts": 0,
+      "snippets_in_matching_contexts": 0
+    }
+  }
+]

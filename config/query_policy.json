@@ -1,0 +1,51 @@
+{
+  "semantics_version": "radiotalk-query-v1",
+  "analyzer": "radiotalk_text_v1",
+  "query_string": {
+    "default_field": "content",
+    "default_operator": "AND",
+    "analyzer": "radiotalk_text_v1",
+    "quote_analyzer": "radiotalk_text_v1",
+    "phrase_slop": 0,
+    "allow_leading_wildcard": false,
+    "analyze_wildcard": false,
+    "lenient": false,
+    "auto_generate_synonyms_phrase_query": false
+  },
+  "limits": {
+    "max_query_characters": 4096,
+    "max_boolean_leaves": 128,
+    "max_nesting": 16,
+    "min_wildcard_literal_prefix": 2,
+    "max_wildcards_per_term": 2,
+    "max_measurements": 32,
+    "max_phrase_tokens": 16,
+    "max_analysis_input_utf16_units": 32768,
+    "max_expanded_terms_per_wildcard": 1024
+  },
+  "supported_measurements": [
+    "term",
+    "phrase",
+    "prefix"
+  ],
+  "supported_occurrence_scopes": [
+    "matching_snippets",
+    "matching_contexts",
+    "snippets_in_matching_contexts"
+  ],
+  "unsupported_syntax": [
+    "regex",
+    "fuzzy",
+    "phrase_slop",
+    "boosts",
+    "field_selection",
+    "ranges",
+    "pure_negative_query",
+    "bare_match_all"
+  ],
+  "mixed_boolean_operators_require_parentheses": true,
+  "explicit_operators_required": true,
+  "partial_results_are_final": false,
+  "date_filter": "member_start_times_in_half_open_utc_interval",
+  "context_policy": "parent-contiguous-v1"
+}

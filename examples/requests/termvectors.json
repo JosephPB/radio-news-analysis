@@ -1,0 +1,11 @@
+{
+  "fields": [
+    "content"
+  ],
+  "positions": true,
+  "offsets": true,
+  "payloads": false,
+  "term_statistics": false,
+  "field_statistics": false,
+  "realtime": false
+}

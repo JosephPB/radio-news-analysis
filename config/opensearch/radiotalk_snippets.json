@@ -1,0 +1,130 @@
+{
+  "settings": {
+    "analysis": {
+      "analyzer": {
+        "radiotalk_text_v1": {
+          "type": "custom",
+          "tokenizer": "radiotalk_standard_v1",
+          "filter": [
+            "lowercase"
+          ]
+        }
+      },
+      "tokenizer": {
+        "radiotalk_standard_v1": {
+          "type": "standard",
+          "max_token_length": 255
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "_meta": {
+      "schema_version": "radiotalk-v1",
+      "phase": "2-design",
+      "semantics_version": "radiotalk-query-v1"
+    },
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "corpus_id": {
+        "type": "keyword"
+      },
+      "build_id": {
+        "type": "keyword"
+      },
+      "schema_version": {
+        "type": "keyword"
+      },
+      "content_sha256": {
+        "type": "keyword"
+      },
+      "callsign": {
+        "type": "keyword"
+      },
+      "state": {
+        "type": "keyword"
+      },
+      "city": {
+        "type": "keyword"
+      },
+      "show_name": {
+        "type": "keyword"
+      },
+      "parent_audio_id": {
+        "type": "keyword"
+      },
+      "source_object_sha256": {
+        "type": "keyword"
+      },
+      "content": {
+        "type": "text",
+        "analyzer": "radiotalk_text_v1",
+        "search_analyzer": "radiotalk_text_v1",
+        "term_vector": "with_positions_offsets",
+        "index_options": "offsets"
+      },
+      "segment_start_time": {
+        "type": "date_nanos",
+        "format": "strict_date_optional_time_nanos",
+        "ignore_malformed": false
+      },
+      "segment_end_time": {
+        "type": "date_nanos",
+        "format": "strict_date_optional_time_nanos",
+        "ignore_malformed": false
+      },
+      "has_content": {
+        "type": "boolean"
+      },
+      "show_name_missing": {
+        "type": "boolean"
+      },
+      "quality_flags": {
+        "type": "keyword"
+      },
+      "audio_chunk_id": {
+        "type": "keyword"
+      },
+      "speaker_id": {
+        "type": "keyword"
+      },
+      "speaker_scope_id": {
+        "type": "keyword"
+      },
+      "signature": {
+        "type": "keyword"
+      },
+      "studio_or_telephone": {
+        "type": "keyword"
+      },
+      "guessed_gender": {
+        "type": "keyword"
+      },
+      "context_id": {
+        "type": "keyword"
+      },
+      "source_uri": {
+        "type": "keyword"
+      },
+      "source_release": {
+        "type": "keyword"
+      },
+      "source_line": {
+        "type": "long"
+      },
+      "snippet_ordinal": {
+        "type": "integer"
+      },
+      "mean_word_confidence": {
+        "type": "float"
+      },
+      "original_record": {
+        "type": "object",
+        "enabled": false
+      }
+    }
+  }
+}

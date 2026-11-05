@@ -1,0 +1,36 @@
+{
+  "scope": "Phase 2 bounded context-policy reference model; no search/index/ingestion; not Lucene validation",
+  "input_sample_sha256": "e90a6fcc2ec78df72fde52dbc72ddddc70081dcfbbe7c7f6a78f619083bbc524",
+  "policy_file_sha256": "57b796e2ca98dc6194ec7b096de4fa8b33eab9868a714f3507329f62431a5e9a",
+  "policy_id": "parent-contiguous-v1",
+  "source_records": 224669,
+  "context_documents": 46406,
+  "singleton_contexts": 18806,
+  "empty_singleton_contexts": 11244,
+  "break_after_counts": {
+    "empty_content": 18062,
+    "gap": 9360,
+    "metadata": 3,
+    "partition_end": 10700,
+    "span_cap": 8281
+  },
+  "snippets_per_context": {
+    "mean": 4.841378270051287,
+    "median": 3.0,
+    "p90": 11,
+    "p95": 13,
+    "p99": 15,
+    "min": 1,
+    "max": 24
+  },
+  "context_span_seconds": {
+    "mean": 44.49869887514546,
+    "median": 23.19,
+    "p90": 115.29,
+    "p95": 117.5,
+    "p99": 119.51,
+    "min": 1.5,
+    "max": 120.0
+  },
+  "all_source_records_preserved_once": true
+}

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "radiotalk-search"
 version = "0.1.0"
-description = "Streaming RadioTalk preparation; Phase 1 only"
+description = "RadioTalk data preparation and research search design"
 requires-python = ">=3.11"
 dependencies = []
 
