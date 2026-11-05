@@ -2,9 +2,9 @@
 
 This project supports research searches over MIT RadioTalk, with separate measurements for matching transcript snippets, matching contextual windows, and actual analyzed word/phrase occurrences. The intended research period is October 2018–March 2019.
 
-**Current checkpoint: Phase 3A.** The real development sample is searchable on one native local OpenSearch node. Streaming ingestion, deterministic context construction, bulk indexing, Boolean query validation, exact positional counts, metadata breakdowns, source retrieval, and display expansion are implemented. There is no UI. Read [AGENTS.md](AGENTS.md), [data notes](docs/data_notes.md), [architecture](docs/architecture.md), and [search semantics](docs/search_semantics.md) before continuing.
+**Current checkpoint: Phase 4.** The programmatic search/analysis API returns exact snippet/window/constituent totals, positional occurrence counts, UTC timelines, station/show/geographic breakdowns, highlighted excerpts, neighboring context, and execution provenance. The real development sample is searchable on the existing native local OpenSearch node. There is no UI. Read [AGENTS.md](AGENTS.md), [data notes](docs/data_notes.md), [architecture](docs/architecture.md), and [search semantics](docs/search_semantics.md) before continuing.
 
-Measured results and deployment details are in [Phase 3A notes](docs/phase3a.md) and [the verification report](docs/phase3a_results.json).
+Start with the [Phase 4 Python API and CLI](docs/phase4.md) and [real query validation](docs/phase4_results.json). Installation/ingestion details remain in [Phase 3A notes](docs/phase3a.md).
 
 ## Python environment
 
@@ -68,7 +68,18 @@ The same command accepts multiple explicit monthly paths, or one complete corpus
 
 Do not mix the monolithic release with monthly files, duplicate source objects, or a sample with its source. File naming does not replace timestamp validation. Other months/full-corpus ingestion and capacity have not been tested here.
 
-## Search and count
+## Complete search and analysis
+
+```sh
+.venv/bin/python -m scripts.analyze_query \
+  --query '(Trump OR president) AND border NOT Canada' \
+  --term Trump --term president --term border --interval hour --limit 2 \
+  --output data/analysis.json
+```
+
+The Python entry point is `radiotalk.analysis.RadioTalkSearch`. Explicit measurement targets keep occurrence counts meaningful. See [the full API contract and saved-event examples](docs/phase4.md). `scripts.analyze_query --help` lists geographic/show/time filters and display options.
+
+## Lower-level search and count
 
 ```sh
 .venv/bin/python -m scripts.search --query '"election day"' --limit 1
@@ -100,6 +111,7 @@ The Python API exposes `SearchBackend.source_snippets(context_id)` and `expand(s
 # Complete suite, including real sample and live engine conformance.
 RADIOTALK_SAMPLE=data/dev_sample.jsonl \
 RADIOTALK_OPENSEARCH_TEST_CONFIG=config/opensearch/local.json \
+RADIOTALK_REAL_ANALYSIS_CONFIG=config/opensearch/local.json \
   .venv/bin/python -m pytest -q
 # Small aggregate report from the real indexed sample; does not ingest.
 .venv/bin/python -m scripts.verify_backend --local-resources

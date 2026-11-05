@@ -73,8 +73,14 @@ def validate_query(text, policy):
         children.append(atom())
         while position<len(tokens) and tokens[position].kind!=")":
             token=tokens[position];position += 1
-            if token.kind not in ("AND","OR"):raise ValueError("Explicit AND/OR required between operands")
-            operators.add(token.kind)
+            operator = token.kind
+            if operator == "NOT":
+                # Lucene's explicit exclusion shorthand: A NOT B == A AND NOT B
+                # under the configured AND default. Keep raw query unchanged.
+                position -= 1
+                operator = "AND"
+            if operator not in ("AND","OR"):raise ValueError("Explicit AND/OR/NOT required between operands")
+            operators.add(operator)
             if len(operators)>1:raise ValueError("Parenthesize mixed AND/OR operators")
             children.append(atom())
         if len(children)==1:return children[0]

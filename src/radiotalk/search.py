@@ -1,7 +1,9 @@
 """Pinned-snapshot searches and exact positional occurrence counts; no web framework."""
-from collections import Counter
 from contextlib import contextmanager
 import re
+from urllib.parse import quote
+from jsonschema import Draft202012Validator
+from radiotalk.metrics import Metrics, matching_spans
 from radiotalk.common import ROOT, identity, load_json, parse_time, iso_ns, utf16_length, file_hash
 from radiotalk.query import validate_query, guard_expansions
 
@@ -21,6 +23,8 @@ def vector_tokens(document):
     tokens=[]
     for term,entry in document.get("term_vectors",{}).get("content",{}).get("terms",{}).items():
         raw=entry.get("tokens",[])
+        if any(not all(type(t.get(key)) is int for key in ("position","start_offset","end_offset")) or t["position"]<0 or not 0<=t["start_offset"]<t["end_offset"] for t in raw):
+            raise RuntimeError("Missing/invalid term-vector positions or offsets")
         if entry["term_freq"]!=len(raw):raise RuntimeError("Truncated term-vector token positions")
         tokens.extend({"term":term,**item} for item in raw)
     tokens.sort(key=lambda t:t["position"])
@@ -29,10 +33,7 @@ def vector_tokens(document):
 
 
 def count_spans(tokens,target):
-    if target["type"]=="prefix":return sum(t["term"].startswith(target["tokens"][0]) for t in tokens)
-    terms=target["tokens"]
-    positions={t["position"]:t["term"] for t in tokens}
-    return sum(all(positions.get(p+i)==term for i,term in enumerate(terms)) for p,value in positions.items() if value==terms[0])
+    return sum(1 for _ in matching_spans(tokens, target))
 
 
 class SearchBackend:
@@ -45,6 +46,7 @@ class SearchBackend:
         self.indexes={}
         hashes=set()
         self.meta={}
+        self.index_uuids={}
         for scope,alias in zip(("snippets","context"),aliases):
             names=[name for name,data in resolved.items() if alias in data["aliases"]]
             if len(names)!=1:raise ValueError("Each alias must resolve to one immutable index")
@@ -62,13 +64,15 @@ class SearchBackend:
             settings=client.request("GET",f"/{name}/_settings")[name]["settings"]["index"]
             if str(settings.get("blocks",{}).get("write",False)).lower()!="true":raise ValueError("Research queries require immutable physical indexes")
             self.indexes[scope]=name;self.meta[scope]=meta
+            self.index_uuids[scope]=settings["uuid"]
         if len(hashes)!=1:raise ValueError("Snippet/context aliases refer to different builds")
         self.build_hash=hashes.pop()
         self.corpus_id=self.meta["snippets"]["corpus_id"]
         self.coverage=self.meta["snippets"].get("selection_coverage")
-        self.execution_code_hash=identity({name:file_hash(ROOT/'src/radiotalk'/name) for name in ('common.py','client.py','query.py','search.py')})
+        self.execution_code_hash=identity({name:file_hash(ROOT/'src/radiotalk'/name) for name in ('common.py','client.py','query.py','search.py','metrics.py','analysis.py','events.py')})
 
     def query_body(self,query,scope,*,start=None,end=None,filters=None):
+        if scope not in self.indexes:raise ValueError("Invalid scope")
         patterns=validate_query(query,self.policy)
         index=self.indexes[scope]
         guard_expansions(self.client,index,patterns,self.policy["limits"]["max_expanded_terms_per_wildcard"])
@@ -105,7 +109,7 @@ class SearchBackend:
         result={"scope":scope,"matching_document_count":response["hits"]["total"]["value"],"query":query,"physical_index":self.indexes[scope],
                 "corpus_id":self.corpus_id,"build_hash":self.build_hash,"timeline_unit":"matching_documents",
                 "execution_code_hash":self.execution_code_hash,"source_selection_coverage":self.coverage,"timeline_interval":interval,
-                "timeline":response["aggregations"]["timeline"]["buckets"],"excerpts":response["hits"]["hits"]}
+                "timeline":response["aggregations"]["timeline"]["buckets"],"excerpts":response["hits"]["hits"],"query_dsl":dsl}
         if scope=="context":result["snippets_in_matching_contexts_count"]=int(response["aggregations"]["constituent_snippets"]["value"])
         if scope=="context":
             result['excluded_partial_contexts_count']=self.partial_contexts(dsl,start,end)
@@ -160,6 +164,7 @@ class SearchBackend:
                     if seen!=expected:raise RuntimeError("Incomplete document enumeration")
                     return
                 seen+=len(hits)
+                if seen>expected or hits[-1]["sort"]==after:raise RuntimeError("Repeated or excess PIT page")
                 yield hits
                 after=hits[-1]["sort"]
         try:
@@ -169,6 +174,8 @@ class SearchBackend:
 
     def measurements(self,definitions):
         if not definitions or len(definitions)>self.policy["limits"]["max_measurements"]:raise ValueError("Invalid measurement count")
+        schema=load_json(ROOT/'schemas/event_query.schema.json')['properties']['measurements']
+        Draft202012Validator(schema).validate(definitions)
         targets=[];ids=set()
         for value in definitions:
             if value["id"] in ids:raise ValueError("Duplicate measurement ID")
@@ -183,15 +190,20 @@ class SearchBackend:
             targets.append({**value,"tokens":[x["token"] for x in analyzed]})
         return targets
 
-    def occurrences(self,query,scope,definitions,*,start=None,end=None,filters=None):
+    def occurrences(self,query,scope,definitions,*,start=None,end=None,filters=None,aggregations=False,interval="hour"):
         targets=self.measurements(definitions)
         dsl=self.query_body(query,scope,start=start,end=end,filters=filters)
         totals={target["id"]:0 for target in targets}
         constituent={target["id"]:0 for target in targets}
-        processed=0;members_count=0
+        processed=0;members_count=0;pages_count=0
+        count_scope="matching_snippets" if scope=="snippets" else "matching_contexts"
+        metrics={name:{target["id"]:Metrics(interval,"occurrences") for target in targets}
+                 for name in ([count_scope,"snippets_in_matching_contexts"] if scope=="context" else [count_scope])} if aggregations else {}
+        member_metrics=Metrics(interval,"constituent_snippets") if aggregations and scope=="context" else None
         batch_size=self.client.config["request"]["termvector_batch_size"]
         with self.pages(scope,dsl) as pages:
             for page in pages:
+                pages_count+=1
                 for offset in range(0,len(page),batch_size):
                     batch=page[offset:offset+batch_size]
                     response=self.client.request("POST",f"/{self.indexes[scope]}/_mtermvectors?realtime=false",
@@ -205,25 +217,51 @@ class SearchBackend:
                     for hit in batch:
                         vector=by_id[hit["_id"]]
                         source=hit["_source"]
-                        if utf16_length(source["content"])>self.policy["limits"]["max_analysis_input_utf16_units"]:
+                        source_units=utf16_length(source["content"])
+                        if source_units>self.policy["limits"]["max_analysis_input_utf16_units"]:
                             raise ValueError("Oversized source text: count is incomplete")
                         tokens=vector_tokens(vector)
-                        for target in targets:totals[target["id"]]+=count_spans(tokens,target)
+                        if not tokens:raise RuntimeError("Missing token evidence for a positive query hit")
+                        if any(t["end_offset"]>source_units for t in tokens):
+                            raise RuntimeError("Term-vector offset exceeds source text")
+                        members=source.get("members",[]) if scope=="context" else []
+                        owners={}
                         if scope=="context":
-                            members=source["members"]
+                            if len(members)!=source["snippet_count"] or len({m["snippet_id"] for m in members})!=len(members):
+                                raise RuntimeError("Invalid context membership")
+                            for token in tokens:
+                                candidates=[i for i,m in enumerate(members) if m["start_offset"]<=token["start_offset"] and token["end_offset"]<=m["end_offset"]]
+                                if len(candidates)!=1:raise RuntimeError("Token has ambiguous/missing source ownership")
+                                owners[token["position"]]=candidates[0]
+                        for target in targets:
+                            for first,last in matching_spans(tokens,target):
+                                totals[target["id"]]+=1
+                                if aggregations:
+                                    owner=source if scope=="snippets" else {**source,**members[owners[first["position"]]]}
+                                    metrics[count_scope][target["id"]].add(owner)
+                        if scope=="context":
                             members_count+=len(members)
-                            for member in members:
-                                local=[t for t in tokens if member["start_offset"]<=t["start_offset"] and t["end_offset"]<=member["end_offset"]]
-                                for target in targets:constituent[target["id"]]+=count_spans(local,target)
+                            for i,member in enumerate(members):
+                                local=[t for t in tokens if owners[t["position"]]==i]
+                                owner={**source,**member}
+                                if member_metrics is not None:member_metrics.add(owner)
+                                for target in targets:
+                                    count=count_spans(local,target)
+                                    constituent[target["id"]]+=count
+                                    if aggregations and count:metrics["snippets_in_matching_contexts"][target["id"]].add(owner,count)
                         processed+=1
-        result={"status":"complete","processed_matching_documents":processed,"measurements":targets,
+        result={"status":"complete","processed_matching_documents":processed,"completed_pages":pages_count,"measurements":targets,
                 "occurrence_counts":{ "matching_snippets" if scope=="snippets" else "matching_contexts":totals},"build_hash":self.build_hash,"execution_code_hash":self.execution_code_hash}
         if scope=="context":
             result["occurrence_counts"]["snippets_in_matching_contexts"]=constituent
             result["snippets_in_matching_contexts_count"]=members_count
+        if aggregations:
+            result["occurrence_aggregations"]={scope:{key:value.result() for key,value in series.items()} for scope,series in metrics.items()}
+            if member_metrics is not None:result["constituent_aggregations"]=member_metrics.result()
         return result
 
     def source_snippets(self,context_id):
+        context_id=quote(context_id,safe="")
         context=self.client.request("GET",f"/{self.indexes['context']}/_doc/{context_id}")["_source"]
         docs=self.client.request("POST",f"/{self.indexes['snippets']}/_mget",{"ids":context["snippet_ids"]})["docs"]
         indexed={doc["_id"]:doc for doc in docs if doc.get("found")}
@@ -232,7 +270,7 @@ class SearchBackend:
 
     def expand(self,snippet_id,seconds_before=60,seconds_after=60):
         if not 0<=seconds_before<=300 or not 0<=seconds_after<=300:raise ValueError("Expansion limit is 300 seconds")
-        snippet=self.client.request("GET",f"/{self.indexes['snippets']}/_doc/{snippet_id}")["_source"]
+        snippet=self.client.request("GET",f"/{self.indexes['snippets']}/_doc/{quote(snippet_id,safe='')}")["_source"]
         lower=parse_time(snippet["segment_start_time"])-seconds_before*10**9
         upper=parse_time(snippet["segment_end_time"])+seconds_after*10**9
         dsl={"bool":{"filter":[{"term":{"parent_audio_id":snippet["parent_audio_id"]}},
@@ -242,4 +280,7 @@ class SearchBackend:
         with self.pages("snippets",dsl) as pages:
             for page in pages:
                 snippets.extend({**hit["_source"],"expanded_only":hit["_id"]!=snippet_id} for hit in page)
-        return {"unit":"display_only","affects_counts":False,"requested_start":iso_ns(max(0,lower)),"requested_end":iso_ns(upper),"snippets":snippets}
+        return {"unit":"display_only","affects_counts":False,"requested_start":iso_ns(max(0,lower)),"requested_end":iso_ns(upper),
+                "selection":"snippet_start_in_requested_interval_same_capture_parent", "same_parent_only":True,
+                "available_start":min((r["segment_start_time"] for r in snippets),default=None),
+                "available_end":max((r["segment_end_time"] for r in snippets),default=None),"snippets":snippets}

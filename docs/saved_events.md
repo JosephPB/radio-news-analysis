@@ -161,3 +161,7 @@ environment variables unset: **216 passed, 33 skipped**. The saved-event binding
 CLI was exercised against the checked-in example; overwrite rejection and strict
 JSON/error paths are automated tests. No new dependencies were installed. No
 OpenSearch lifecycle command, index write, or ingestion was performed in Phase 3B.
+
+## Phase 4 follow-up
+
+The earlier limitation above describes the Phase 3B checkpoint. All 23 cases are now exercised against the pinned live engine in `tests/test_live_analysis.py`. `RadioTalkSearch.search_event` consumes portable events plus explicit settings, verified binding receipts, or existing execution definitions. It retains curation provenance, validates corpus identity, and honors selected occurrence scopes. See [Phase 4 usage and evidence](phase4.md).

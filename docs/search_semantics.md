@@ -1,6 +1,6 @@
 # RadioTalk search and measurement semantics — v1
 
-Status: Phase 2 design contract, 2026-11-05. Applies identically locally/remotely. See [architecture](architecture.md) for storage, context formation, provenance, and deployment gates. The Phase 3A synchronous CLI/backend implements the core contract; current coverage and remaining work are listed in [Phase 3A notes](phase3a.md).
+Status: Phase 2 design contract, 2026-11-05. Applies identically locally/remotely. See [architecture](architecture.md) for storage, context formation, provenance, and deployment gates. The Phase 4 synchronous API implements counts, distributions, saved-event execution and contextual retrieval; current coverage and remaining work are listed in [Phase 4 notes](phase4.md).
 
 ## Units and populations
 
@@ -16,7 +16,7 @@ All raw source records are retained, including empty strings. `has_content` is a
 
 ## Raw Boolean syntax
 
-Use strict OpenSearch `query_string`, not `simple_query_string` with silent syntax recovery. OpenSearch is the authoritative parser/evaluator. A future preflight validator validates the supported dialect, limits, and field restrictions but must not independently rewrite precedence or emulate Lucene evaluation.
+Use strict OpenSearch `query_string`, not `simple_query_string` with silent syntax recovery. OpenSearch is the authoritative parser/evaluator. The preflight validator validates the supported dialect, limits, and field restrictions but must not independently rewrite precedence or emulate Lucene evaluation.
 
 Supported input:
 
@@ -25,7 +25,7 @@ Supported input:
 - Nested expressions such as `(election OR midterm*) AND (vote OR voting) AND NOT sports`.
 - Lucene escaping for a literal reserved character where meaningful after analysis. A quote or backslash must survive JSON escaping correctly.
 
-Require explicit operators between atoms (an omitted operator is a validation error, even though the backend has a defensive `default_operator: AND`). Parenthesize mixed conjunction/disjunction at each Boolean level: `(A OR B) AND C` is accepted; `A OR B AND C` is rejected. `A AND NOT B` is allowed, as is `A AND NOT (B OR C)`. Negative-only queries or disjunctive branches such as `A OR NOT B` are rejected in v1 to avoid ambiguous universe/complement expectations; negation remains an exclusion attached to a positive expression. Do not treat `NOT` as a measurable positive occurrence.
+Require explicit operators between atoms (an omitted operator is a validation error, even though the backend has a defensive `default_operator: AND`). Parenthesize mixed conjunction/disjunction at each Boolean level: `(A OR B) AND C` is accepted; `A OR B AND C` is rejected. `A NOT B` is also supported as conjunction exclusion under the AND default (Phase 4, live-validated); the raw expression is preserved. `A OR B NOT C` must be parenthesized. `A AND NOT B` is allowed, as is `A AND NOT (B OR C)`. Negative-only queries or disjunctive branches such as `A OR NOT B` are rejected in v1 to avoid ambiguous universe/complement expectations; negation remains an exclusion attached to a positive expression. Do not treat `NOT` as a measurable positive occurrence.
 
 The [OpenSearch query-string documentation](https://docs.opensearch.org/latest/query-dsl/full-text/query-string/) explicitly warns that conventional Boolean operators do not obey normal precedence rules. The parenthesis rule is therefore a reproducibility requirement, not cosmetic formatting. The saved expression remains raw Lucene-style syntax; no beginner query builder is prescribed.
 
@@ -33,7 +33,7 @@ The [OpenSearch query-string documentation](https://docs.opensearch.org/latest/q
 
 Deferred syntax: regex, fuzziness, proximity/slop, boosts, `+`/`-` shorthand, field selection/ranges, bare match-all, and arbitrary `minimum_should_match`. These require additional contracts rather than accidental engine passthrough. Backend syntax errors and unsupported features produce a clear error, not an empty result set.
 
-Policy limits in [query_policy.json](../config/query_policy.json): 4,096 query characters, 128 Boolean leaves, 16 nesting levels, maximum two wildcard operators per atom, at least two literal leading characters before a wildcard, no leading wildcard, and 1,024 vocabulary expansions per wildcard. No wildcard inside quotes; `"new yor*"` is rejected rather than interpreted as a phrase prefix. A future executor must check expansion cost against the pinned vocabulary (or a compatible bounded engine mechanism) and fail explicitly if the cap cannot be established. The `max_expanded_terms_per_wildcard` value is an application guard, not a claim that `query_string` exposes such a parameter. Do not silently truncate expansions or change `search.allow_expensive_queries` cluster policy to get a result.
+Policy limits in [query_policy.json](../config/query_policy.json): 4,096 query characters, 128 Boolean leaves, 16 nesting levels, maximum two wildcard operators per atom, at least two literal leading characters before a wildcard, no leading wildcard, and 1,024 vocabulary expansions per wildcard. No wildcard inside quotes; `"new yor*"` is rejected rather than interpreted as a phrase prefix. The executor checks expansion cost against the pinned vocabulary (or a compatible bounded engine mechanism) and fails explicitly if the cap cannot be established. The `max_expanded_terms_per_wildcard` value is an application guard, not a claim that `query_string` exposes such a parameter. Do not silently truncate expansions or change `search.allow_expensive_queries` cluster policy to get a result.
 
 Backend request flags: analyzer/quote analyzer `radiotalk_text_v1`, `phrase_slop:0`, `allow_leading_wildcard:false`, `analyze_wildcard:false`, `lenient:false`. Literal text analysis and multi-term normalization are engine-defined. Wildcards operate on normalized indexed terms, not arbitrary substrings of original transcript text. Internal wildcard matching must be validated on the chosen engine. A prefix measurement uses a literal normalized prefix, **without** its trailing `*` in the saved measurement text.
 
@@ -114,3 +114,7 @@ Phase 3A validates JSON event structure, date/URI formats, snapshot identity, qu
 ## Phase 3B reproducibility fixtures
 
 [Saved-event definitions and answer specifications](saved_events.md) preserve this contract. The 23 new offline scenarios explicitly name snippet hits, context membership/hits, constituent snippets, and all three occurrence scopes. They cover date-edge exclusion, geographic/metadata predicates, repeated and overlapping occurrences, and positive/negative Boolean conditions across permitted joins and forbidden context boundaries. Hand-annotated ASTs/tokens prove the declared truth tables; live Lucene conformance for these new cases remains untested in Phase 3B.
+
+## Phase 4 implementation evidence
+
+The [complete analysis API](phase4.md) implements occurrence timelines and metadata distributions with first-token source attribution, constituent distributions, saved-event execution, and display-only expansion alongside the existing exact counts. All 23 Phase 3B scenarios now run on the pinned live engine. The six real-data queries and inspected records are saved in [phase4_results.json](phase4_results.json). `A NOT B` is an additive accepted input spelling; existing indexed analysis/context policies and their hashes are unchanged. Input dialect and execution code hash distinguish this implementation.

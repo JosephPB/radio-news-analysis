@@ -1,0 +1,682 @@
+{
+  "phase": "4",
+  "verified_at_utc": "2026-11-05T15:39:16.108196+00:00",
+  "indexed_counts": {
+    "snippets": 224669,
+    "context": 46406
+  },
+  "build_hash": "4e8c19bca40989fd0a024dfd6651df15b4c8f6251f06554f3d0a1b2215961a1e",
+  "physical_indexes": {
+    "snippets": "radiotalk_snippets--oct31-dev-v1--4e8c19bca40989fd",
+    "context": "radiotalk_context--oct31-dev-v1--4e8c19bca40989fd"
+  },
+  "index_uuids": {
+    "snippets": "MjwvDWmKSSO-VOVvJSSapQ",
+    "context": "0Eat9wDUQNKHKMvwsh6yAg"
+  },
+  "engine": {
+    "distribution": "opensearch",
+    "number": "3.7.0",
+    "build_type": "tar",
+    "build_hash": "72121f014083f9ca010fd5a7da83b2ec4886027f",
+    "build_date": "2026-06-03T16:58:21Z",
+    "build_snapshot": false,
+    "lucene_version": "10.4.0",
+    "minimum_wire_compatibility_version": "2.19.0",
+    "minimum_index_compatibility_version": "2.0.0"
+  },
+  "execution_code_hash": "25d00e69e4c3043016c4fa19ea856181ea9ccb0177cb51e9451d5a72cd4da18d",
+  "checks": [
+    {
+      "query": "Trump",
+      "interval": "hour",
+      "matching_snippet_count": 7212,
+      "matching_context_count": 4634,
+      "snippets_in_matching_contexts_count": 40930,
+      "occurrence_counts": {
+        "matching_snippets": {
+          "trump": 8554
+        },
+        "matching_contexts": {
+          "trump": 8554
+        },
+        "snippets_in_matching_contexts": {
+          "trump": 8554
+        }
+      },
+      "elapsed_seconds": 6.403,
+      "inspected_records": [
+        {
+          "scope": "snippets",
+          "id": "aaddb82bc7f71d7b0a60b26b1e91f312414b35734e2b210700385f739b2dcb07",
+          "callsign": "KBUL",
+          "start": "2018-10-31T16:00:15.260000000Z",
+          "content_excerpt": "On immigration tenders when liberal Nancy Pelosi and against President Trump Jon Tester reckless on immigration paid for by Senate reform find Senate reform plan dot com and not authorized by any candidate or candidates committee Senate reform plan is responsible for the content of this advertising",
+          "highlights": [
+            "On immigration tenders when liberal Nancy Pelosi and against President <em>Trump</em> Jon Tester reckless on immigration paid for by Senate reform find Senate reform plan dot com and not authorized"
+          ],
+          "source_snippet_ids": [
+            "aaddb82bc7f71d7b0a60b26b1e91f312414b35734e2b210700385f739b2dcb07"
+          ],
+          "neighbor_count": 9
+        },
+        {
+          "scope": "snippets",
+          "id": "198afc809f063c9650946fd9a877ac3f1098955ef1287a1c6dec579578f7550c",
+          "callsign": "WACV",
+          "start": "2018-10-31T16:00:16.010000000Z",
+          "content_excerpt": "Will do some uses a Trump conservative he is a career politician nukes as an outsider",
+          "highlights": [
+            "Will do some uses a <em>Trump</em> conservative he is a career politician nukes as an outsider"
+          ],
+          "source_snippet_ids": [
+            "198afc809f063c9650946fd9a877ac3f1098955ef1287a1c6dec579578f7550c"
+          ],
+          "neighbor_count": 9
+        },
+        {
+          "scope": "context",
+          "id": "11cc112964e9827e8167be83f8db068f7517d4e9da11d39e63b732da35e87dec",
+          "callsign": "WWTN",
+          "start": "2018-10-31T16:00:00.000000000Z",
+          "content_excerpt": "Um the capital hearings there's no question that\nWas a game changer and I'm looking at the Blackburn Bredesen race why do we always say that six months is an eternity because it is in elections and if you go six months out initially brightest in had at least a four point ... advantage over Marsha Blackburn\nBut then as we ease our way into June now you're into the summer months it extends to forty five and a half to t",
+          "highlights": [
+            "you see when they begin to start paying attention\nBecause I don&#x27;t think we&#x27;re in look at campaign gaps bad ads bad moments I don&#x27;t think the ... video how much I can tell you the <em>Trump</em>"
+          ],
+          "source_snippet_ids": [
+            "db2d923c90f98505287405ac4cff280d7d83a1c3d9cb1bb07daf450a44a09ca0",
+            "39bd5513ef0b1c5987a6208d71862cbbc5c91eb51a2fd5d7ec72f2cd4bd51e3a",
+            "49c81761d7263ade6e3cb7543bccb97d8a9f3a1772c73afc6b117bb82adcbdb2",
+            "8d14016e540022eabf3a692f5bc36d606442b5888162edff743bf566ab84f528",
+            "767b53b033719a8ee9e2f5ba39f5f0f3f4076b2daea5f2d28d5dfb4a8565f01c",
+            "d89008a95d65ad5010670cf863427187fc2bd43d82e7f59bff55c0a3cd851888",
+            "5353fa9a912fd49f696128a780934d49fa8cd0b731858a4ee69c2a81decb7234",
+            "e28712c15a333b363fccb9b9c91ff114dcd28eb60bdcac1116ad561d07ded5e4",
+            "0d9a3e0feb403e0f409e48dc669ecfdadf92710e6dbf23424c46f64337e4220c",
+            "bc4da240bec1d4fad8da715600d6b6e549ca17e07e5a4368f38b843bf74549fe",
+            "5ce25c1b9166fa2aeef7ae012ca4469c627c7a8d31587532ff8e9d9843004d3b"
+          ],
+          "neighbor_count": 17
+        },
+        {
+          "scope": "context",
+          "id": "14c6b75ffc6fae64501a70a1a41b79f04a363aec7b77c52354b819842bb3812d",
+          "callsign": "KVWM",
+          "start": "2018-10-31T16:00:03.000000000Z",
+          "content_excerpt": "For his own uh I'm In Santa my candidate for us and I and I approve this message pay for it I said I'm all for Arizona\nWe're listening to talk giant nine Seventy WM show Seventy a DJ I Hope\nStretch to the midterm somebody ... certainly a great way to close is that the president of the United states come in White House\nSpokeswoman Sarah Sanders as the president gets set to Barnes storm H key state taxes John decker li",
+          "highlights": [
+            "president of the United states come in White House\nSpokeswoman Sarah Sanders as the president gets set to Barnes storm H key state taxes John decker live at the White House\nPresident <em>Trump</em>"
+          ],
+          "source_snippet_ids": [
+            "192432e11fdb21a746af39e867d23aeb8c7323f001b8b1e95b3afdd19698c8ba",
+            "36545462be6d53b0e7d98849da6661f7b0dd9e4d4bde6b556b210df6d68a6cb3",
+            "68ef660fd501659ff61119dfde78946ce2bf3b9edbd70292dea09b2d36a60209",
+            "dc3f4e2d6e6b1273ae1e8f01c2eaf2faf5e5c1785287d51db9c9ee323efd614a",
+            "d40ec398c6c54709b59fb38d3bdc663038ab0aeca7bcaf9d6269eb31a99117f6",
+            "711579e39e4563580e6e2550a4f09b8d7c5f15253c093afa948fa34c7b6b26cc",
+            "83a20a9d1dfe56091af5ced441861699766c159b65763c06720366671570ace0",
+            "060a385fddc577836bb4d08543ca5b8b529c666c9c6e54626ae29c09e48bbc71",
+            "2fc757a022ff443d7895d4357b39fda58e78b19cbb71b84adf78a42e173ae142",
+            "9d0dda505b26c00b9d9c402278fcdf5cf7cb873cdf86aa380cd39677811ae639",
+            "fc942ee3c22c02505e9c660f227ad94a1a5da29177765ddb26a9163c3f7450dd",
+            "0c4ae23931d2d25b2bf7c2e29aa022442191e037b6f4aa6201656bda30fb4012"
+          ],
+          "neighbor_count": 18
+        }
+      ]
+    },
+    {
+      "query": "\"Donald Trump\"",
+      "interval": "day",
+      "matching_snippet_count": 975,
+      "matching_context_count": 850,
+      "snippets_in_matching_contexts_count": 7918,
+      "occurrence_counts": {
+        "matching_snippets": {
+          "donald_trump": 1024,
+          "trump": 1228
+        },
+        "matching_contexts": {
+          "donald_trump": 1024,
+          "trump": 1942
+        },
+        "snippets_in_matching_contexts": {
+          "donald_trump": 1024,
+          "trump": 1942
+        }
+      },
+      "elapsed_seconds": 1.417,
+      "inspected_records": [
+        {
+          "scope": "snippets",
+          "id": "1ece345875301cd72c586b8e61c7874c023bbfa1b7ef77ad2219727971afc86e",
+          "callsign": "KPRC",
+          "start": "2018-10-31T16:00:19.000000000Z",
+          "content_excerpt": "Oh even want to see it keep in mind way books are marketed to children as young as twelve middle grade and picture books are just fraught with propaganda dear friend of mine had a middle grade novel published that reveals Donald Trump and explain to children why they should fear and hate him it's called unprecedented",
+          "highlights": [
+            "books are marketed to children as young as twelve middle grade and picture books are just fraught with propaganda dear friend of mine had a middle grade novel published that reveals <em>Donald</em>",
+            "<em>Trump</em> and explain to children why they should fear and hate him it&#x27;s called unprecedented"
+          ],
+          "source_snippet_ids": [
+            "1ece345875301cd72c586b8e61c7874c023bbfa1b7ef77ad2219727971afc86e"
+          ],
+          "neighbor_count": 7
+        },
+        {
+          "scope": "snippets",
+          "id": "a78297a04f1ac0770a221898afb1494921603cfa21ca19232a8434e6e761b63f",
+          "callsign": "WWTN",
+          "start": "2018-10-31T16:02:57.210000000Z",
+          "content_excerpt": "And I think in this particular case the race becoming Donald Trump versus Phil Bredesen the Kavanaugh hearings their caravans this latest crazy stunt probably the least influential",
+          "highlights": [
+            "And I think in this particular case the race becoming <em>Donald</em> <em>Trump</em> versus Phil Bredesen the Kavanaugh hearings their caravans this latest crazy stunt probably the least influential"
+          ],
+          "source_snippet_ids": [
+            "a78297a04f1ac0770a221898afb1494921603cfa21ca19232a8434e6e761b63f"
+          ],
+          "neighbor_count": 13
+        },
+        {
+          "scope": "context",
+          "id": "a49cc2654c42d7ffeddc3aad76d231f33b29a8b1329fae3c734af07d065ed770",
+          "callsign": "KPRC",
+          "start": "2018-10-31T16:00:19.000000000Z",
+          "content_excerpt": "Oh even want to see it keep in mind way books are marketed to children as young as twelve middle grade and picture books are just fraught with propaganda dear friend of mine had a middle grade novel published that reveals Donald Trump and explain to children why they should fear and hate him it's called unprecedented\nAnyway um I Know you're such an incredible optimist but I wanted to let you know how publishing as tr",
+          "highlights": [
+            "books are marketed to children as young as twelve middle grade and picture books are just fraught with propaganda dear friend of mine had a middle grade novel published that reveals <em>Donald</em>",
+            "<em>Trump</em> and explain to children why they should fear and hate him it&#x27;s called unprecedented\nAnyway um I Know you&#x27;re such an incredible optimist but I wanted to let you know how publishing"
+          ],
+          "source_snippet_ids": [
+            "1ece345875301cd72c586b8e61c7874c023bbfa1b7ef77ad2219727971afc86e",
+            "9bdadfc735853ddb5e3c97ff794ff687af3656d7a9e9f57fe1f430b0eab17216",
+            "bc81ea8eb6acb71ef1b4bcafa608f1a4bd56f683a898d92501dcf84d598ea5fe",
+            "cec45f0177a7828ceeb4f180b0294329c4dfe086f16cdd2ba7c1fa9cd61be891",
+            "f395138887c7bce945d62950f6471ed620b028680fc09063f7bc0e61d6374fb0",
+            "e2c01c8bd5152a19fb75d5a550e46c2a6c05e20c5d7f145edccdaed9faf941b1",
+            "144edd1c18b745b2194b66f2dc682fdfcdb5e85fceba0e19dd8a99de5d83315b",
+            "a3e436a0a1e03b61847990a20b243552463d835b356af98624177c928303aec1",
+            "5fd8681e64ce437f9b5109d45a9bc1ce7915421297a777d9b021f386fd99a858",
+            "ebe45641986bc6a31602988504d20e29f35a7b49a01a874beb916ac27ad8af89"
+          ],
+          "neighbor_count": 16
+        },
+        {
+          "scope": "context",
+          "id": "1b7ec0d59f8dd2e952ef8908a9f4716dbe962db2614b54779eaa732a351727fa",
+          "callsign": "KABC",
+          "start": "2018-10-31T16:01:54.440000000Z",
+          "content_excerpt": "I'm a ... major so talk about politics is a daily thing for me half of the people I talked to seem very into voting the other half are people who liked me don't really feel represented the only thing they choose to vote in is local elections boy uh this makes my head hurt\nThem in like a legitimate argument\nNow it's so confusing because uh he's a poly sci major but he don't want to vote in the mid term\nBecause everyon",
+          "highlights": [
+            "that just really killed it for me I just have no respect for that\nIt&#x27;s the same thing on the other side look at Ted Cruz\nWho&#x27;s spent his last two years being made fun of by ... a <em>Donald</em>",
+            "<em>Trump</em> and then we see Trump&#x27;s saying Cruz is the right guy in Texas to go after against federal Rourke it&#x27;s just so much political theater and it really just turned me off entirely"
+          ],
+          "source_snippet_ids": [
+            "26f2f18f109b5f4fe468184463a84298e625b3e1778ea76941bae8a00749c58a",
+            "6c2e207e28094140db8431a9491cbf12dbdfb70d5a402addcbbb8aa2cc6eef69",
+            "87bfbe1a79215e87c77b3a6b0c67fc69e25adcf5520b423f11fe393773409808",
+            "562ec8224138fcd89955af0eb00963c2a7748c1613d82519d44c4e43142d5a48",
+            "b9e1e5799c9ac4b60a16d9ed4cb8b19f31881c7b2f9219eff36056aa568c69a3",
+            "ef8b3a85ef96a678e921f7f48abe11b651e27e43ccd876a7f4e259bf173da5da",
+            "f0931ab5cedcb8e6147d9e56874bda29f5092f4e4a32bd1bbf1f14c292134345",
+            "bff4934eb2a6745fa112a1365dff6f59978713633e8230a73f7af214de2b7b8d",
+            "e51c1ff1e0a839d1319575df1cdbe83b563e3b6ff5829f0879856a48e957d3b4",
+            "25a77c7cec3d23bf75391f28737d614b3c477511e4c01263277a746eb372eddc",
+            "b61586f7170e074f8e2bbd8959829a33c2569ebc8ea2ae843c7537da6a87710c",
+            "4c21a0013b20c19e6352a723504400eb9d990f3f74a815786d771ae69a66e439"
+          ],
+          "neighbor_count": 20
+        }
+      ]
+    },
+    {
+      "query": "Trump OR president",
+      "interval": "week",
+      "matching_snippet_count": 11547,
+      "matching_context_count": 6398,
+      "snippets_in_matching_contexts_count": 55455,
+      "occurrence_counts": {
+        "matching_snippets": {
+          "trump": 8554,
+          "president": 8090
+        },
+        "matching_contexts": {
+          "trump": 8554,
+          "president": 8090
+        },
+        "snippets_in_matching_contexts": {
+          "trump": 8554,
+          "president": 8090
+        }
+      },
+      "elapsed_seconds": 10.519,
+      "inspected_records": [
+        {
+          "scope": "snippets",
+          "id": "f1eeb217fe75f14753bda7d5375331ca5b38b1e982830edfefc1baf70f9132e9",
+          "callsign": "WMFE",
+          "start": "2018-10-31T16:00:03.000000000Z",
+          "content_excerpt": "Hi I'm off on taking all of our president and general manager of Ninety point seven W. M. S. it's been a full two years since we first tried this less intrusive style the fundraising called the fire with Dr and this is how we do it now have you been to the family",
+          "highlights": [
+            "Hi I&#x27;m off on taking all of our <em>president</em> and general manager of Ninety point seven W. M."
+          ],
+          "source_snippet_ids": [
+            "f1eeb217fe75f14753bda7d5375331ca5b38b1e982830edfefc1baf70f9132e9"
+          ],
+          "neighbor_count": 10
+        },
+        {
+          "scope": "snippets",
+          "id": "8e5e797077e342b8b4ab8a70cfdda3c679e300735bd87518f8fe55e7fdc84d16",
+          "callsign": "KQTH",
+          "start": "2018-10-31T16:00:06.420000000Z",
+          "content_excerpt": "... the other thing that really hurt like say oh I hear President Obama they you know that's what we are all anybody absolutely we are",
+          "highlights": [
+            "... the other thing that really hurt like say oh I hear <em>President</em> Obama they you know that&#x27;s what we are all anybody absolutely we are"
+          ],
+          "source_snippet_ids": [
+            "8e5e797077e342b8b4ab8a70cfdda3c679e300735bd87518f8fe55e7fdc84d16"
+          ],
+          "neighbor_count": 9
+        },
+        {
+          "scope": "context",
+          "id": "11cc112964e9827e8167be83f8db068f7517d4e9da11d39e63b732da35e87dec",
+          "callsign": "WWTN",
+          "start": "2018-10-31T16:00:00.000000000Z",
+          "content_excerpt": "Um the capital hearings there's no question that\nWas a game changer and I'm looking at the Blackburn Bredesen race why do we always say that six months is an eternity because it is in elections and if you go six months out initially brightest in had at least a four point ... advantage over Marsha Blackburn\nBut then as we ease our way into June now you're into the summer months it extends to forty five and a half to t",
+          "highlights": [
+            "you see when they begin to start paying attention\nBecause I don&#x27;t think we&#x27;re in look at campaign gaps bad ads bad moments I don&#x27;t think the ... video how much I can tell you the <em>Trump</em>",
+            "point lead on September right\nThen you get to a statistical tie on September fifteenth then it all hits the fan with Kavanaugh and it starts to become a marsh a slight lead than the <em>president</em>"
+          ],
+          "source_snippet_ids": [
+            "db2d923c90f98505287405ac4cff280d7d83a1c3d9cb1bb07daf450a44a09ca0",
+            "39bd5513ef0b1c5987a6208d71862cbbc5c91eb51a2fd5d7ec72f2cd4bd51e3a",
+            "49c81761d7263ade6e3cb7543bccb97d8a9f3a1772c73afc6b117bb82adcbdb2",
+            "8d14016e540022eabf3a692f5bc36d606442b5888162edff743bf566ab84f528",
+            "767b53b033719a8ee9e2f5ba39f5f0f3f4076b2daea5f2d28d5dfb4a8565f01c",
+            "d89008a95d65ad5010670cf863427187fc2bd43d82e7f59bff55c0a3cd851888",
+            "5353fa9a912fd49f696128a780934d49fa8cd0b731858a4ee69c2a81decb7234",
+            "e28712c15a333b363fccb9b9c91ff114dcd28eb60bdcac1116ad561d07ded5e4",
+            "0d9a3e0feb403e0f409e48dc669ecfdadf92710e6dbf23424c46f64337e4220c",
+            "bc4da240bec1d4fad8da715600d6b6e549ca17e07e5a4368f38b843bf74549fe",
+            "5ce25c1b9166fa2aeef7ae012ca4469c627c7a8d31587532ff8e9d9843004d3b"
+          ],
+          "neighbor_count": 17
+        },
+        {
+          "scope": "context",
+          "id": "14c6b75ffc6fae64501a70a1a41b79f04a363aec7b77c52354b819842bb3812d",
+          "callsign": "KVWM",
+          "start": "2018-10-31T16:00:03.000000000Z",
+          "content_excerpt": "For his own uh I'm In Santa my candidate for us and I and I approve this message pay for it I said I'm all for Arizona\nWe're listening to talk giant nine Seventy WM show Seventy a DJ I Hope\nStretch to the midterm somebody ... certainly a great way to close is that the president of the United states come in White House\nSpokeswoman Sarah Sanders as the president gets set to Barnes storm H key state taxes John decker li",
+          "highlights": [
+            "of the United states come in White House\nSpokeswoman Sarah Sanders as the <em>president</em> gets set to Barnes storm H key state taxes John decker live at the White House\n<em>President</em> <em>Trump</em> hitting",
+            "will lead over the next six days the <em>president</em> will be back in Florida on Saturday Night for another rally in Pensacola Lisa\nMeantime John former vice <em>president</em> Joe Biden will be rallying"
+          ],
+          "source_snippet_ids": [
+            "192432e11fdb21a746af39e867d23aeb8c7323f001b8b1e95b3afdd19698c8ba",
+            "36545462be6d53b0e7d98849da6661f7b0dd9e4d4bde6b556b210df6d68a6cb3",
+            "68ef660fd501659ff61119dfde78946ce2bf3b9edbd70292dea09b2d36a60209",
+            "dc3f4e2d6e6b1273ae1e8f01c2eaf2faf5e5c1785287d51db9c9ee323efd614a",
+            "d40ec398c6c54709b59fb38d3bdc663038ab0aeca7bcaf9d6269eb31a99117f6",
+            "711579e39e4563580e6e2550a4f09b8d7c5f15253c093afa948fa34c7b6b26cc",
+            "83a20a9d1dfe56091af5ced441861699766c159b65763c06720366671570ace0",
+            "060a385fddc577836bb4d08543ca5b8b529c666c9c6e54626ae29c09e48bbc71",
+            "2fc757a022ff443d7895d4357b39fda58e78b19cbb71b84adf78a42e173ae142",
+            "9d0dda505b26c00b9d9c402278fcdf5cf7cb873cdf86aa380cd39677811ae639",
+            "fc942ee3c22c02505e9c660f227ad94a1a5da29177765ddb26a9163c3f7450dd",
+            "0c4ae23931d2d25b2bf7c2e29aa022442191e037b6f4aa6201656bda30fb4012"
+          ],
+          "neighbor_count": 18
+        }
+      ]
+    },
+    {
+      "query": "Trump AND border",
+      "interval": "hour",
+      "matching_snippet_count": 311,
+      "matching_context_count": 530,
+      "snippets_in_matching_contexts_count": 5106,
+      "occurrence_counts": {
+        "matching_snippets": {
+          "trump": 318,
+          "border": 338
+        },
+        "matching_contexts": {
+          "trump": 831,
+          "border": 1032
+        },
+        "snippets_in_matching_contexts": {
+          "trump": 831,
+          "border": 1032
+        }
+      },
+      "elapsed_seconds": 0.856,
+      "inspected_records": [
+        {
+          "scope": "snippets",
+          "id": "f3f966983f545a6daa2ea45a9f621af240623a90643818d8b113047e6a3c0d90",
+          "callsign": "WHKT",
+          "start": "2018-10-31T16:01:34.150000000Z",
+          "content_excerpt": "As we be seafood counter commodity in Islamabad but the White House press secretary Sarah Sanders says President Trump will do what's needed to secure the U.S border",
+          "highlights": [
+            "As we be seafood counter commodity in Islamabad but the White House press secretary Sarah Sanders says President <em>Trump</em> will do what&#x27;s needed to secure the U.S <em>border</em>"
+          ],
+          "source_snippet_ids": [
+            "f3f966983f545a6daa2ea45a9f621af240623a90643818d8b113047e6a3c0d90"
+          ],
+          "neighbor_count": 14
+        },
+        {
+          "scope": "snippets",
+          "id": "90af47b53b0b7e7d925e3ecad0b1614b2182d01145786a745da8e72f23673f4d",
+          "callsign": "KSEV",
+          "start": "2018-10-31T16:01:43.560000000Z",
+          "content_excerpt": "Because we'd be sued to counter ... as White House press secretary Sarah Sanders says President Trump will do what's needed to secure the U.S border",
+          "highlights": [
+            "Because we&#x27;d be sued to counter ... as White House press secretary Sarah Sanders says President <em>Trump</em> will do what&#x27;s needed to secure the U.S <em>border</em>"
+          ],
+          "source_snippet_ids": [
+            "90af47b53b0b7e7d925e3ecad0b1614b2182d01145786a745da8e72f23673f4d"
+          ],
+          "neighbor_count": 14
+        },
+        {
+          "scope": "context",
+          "id": "cc0cc815db4cd00750349fccdd09af8865d4bb56d3b7a7a37914b836c665bd87",
+          "callsign": "WBOB",
+          "start": "2018-10-31T16:00:03.000000000Z",
+          "content_excerpt": "Simply ... Florida best spending dot com Florida best vending dot com [noise]\nAm six hundred WB you'll be Jacksonville one on one point one ... W to ... [noise]\n[noise]\nBreaking news is our town hall dot com I bought\nI knew in Washington the chairman of emergency medicine at University of Pittsburgh Pittsburgh Medical center had enough they do they on the condition of two of the victims of the weekend synagogue shoot",
+          "highlights": [
+            "right wing sat right it&#x27;s a matter of outrage and they&#x27;re off bad then that could be seen divine wrecked\nBBC&#x27;s or ... or the White House press secretary Sarah Sanders says President <em>Trump</em>",
+            "will do what&#x27;s needed to secure the U.S <em>border</em>\nPregnant looking at all options and he&#x27;ll make a decision ultimately about what to secure our <em>border</em> and to maintain law and order and"
+          ],
+          "source_snippet_ids": [
+            "5768dad6adf7efc5f1d34a0931d1aab38ad73ad4688047d912ccfd1dc1d23acc",
+            "d807e0e3d4abb517a52b59ca568d75a530e3fec95adc4d130d9c34e4736af5d4",
+            "b2ea57d24728f581243d37afe216eb9c838509bcf218a6a5a71eefcdad61d7d9",
+            "c74a27c3b8f68f80c495ad3d8487cfac903f2760f1fcd6d3272d49b1573b0604",
+            "d2bb0a7f34a9a186dd6c22cd3b37250491768288add5aa6d32ecaadaa5cac573",
+            "86594787273166bd1bdb4850138481f8ce9eb813dbaf2edc127e267b348ce999",
+            "3fd6c64ea9ffd4ff67dad8dec6298de0a76ee51cf31350fea6a6dbc8d302d62e",
+            "7cc64911790af3cc050d3b2656c72161fedef67b15e1f7f330fd90f33c8de736",
+            "d8012ea3e0aca0bd01cb7cb35061e2a9e2990db3908bfd182dbd09785e9b0027",
+            "fe06e14422a5f67f22e6172e87ab51718f07c4f9cd24a94e595903853573b586",
+            "e6b364019b6ade569e120f7f2cbefd484d357f60fb6ac1a539498f79c352b8b5",
+            "b718651f7e183a4f8ad45d73862d5a2c1cc8764044e2ec410abdd31c6c697143",
+            "a2e0803a1085ca5a4c2673d0035c0cb209948ddd5595b2958471fa03eebea7d7"
+          ],
+          "neighbor_count": 19
+        },
+        {
+          "scope": "context",
+          "id": "ddb73cc15aa328ba1a1bf1aa47d6d72ce023da34c30e62f6d9e5676afd7354e2",
+          "callsign": "WUCT",
+          "start": "2018-10-31T16:00:03.000000000Z",
+          "content_excerpt": "Injuries occurred next news in one hour or online news talk Ninety four one dot com\nCBS News on the hour sponsored by zoom video conferencing\nI'm Steve cave and the White House press secretary says an executive order is just one way to attack immigration issues there are a number of options the president's looking at all levels Sarah Sanders defends the president's intention to sign an order that's aimed at ending th",
+          "highlights": [
+            "Central American migrants walking through southern Mexico if I didn&#x27;t know what has beach who she can well how\nAbout nine hundred miles from the Texas <em>border</em> organizers say most they&#x27;re",
+            "determined to reach the U.S <em>border</em> crossing ... where they will ask authority for asylum they don&#x27;t plant store in the U.S <em>border</em> or to sneak in through the gathering\nPresident <em>Trump</em>"
+          ],
+          "source_snippet_ids": [
+            "a825a6871f101b6dedf1e57578e6d1312d881f5e1050e58881e8fa736be85134",
+            "2a573bff9e4ad6f9361ba2922ec0679344e006c62440fc986906c2116550c41e",
+            "b08547fba4c1f3e8ad6bf7cab44ca1163de7b6cf4e2bb1989316f1314156e5a8",
+            "fa13539306f93c34bdee356a95deab3b9b377e2e51c99d5ed359be506242ff85",
+            "5b74635a3f4e5201d994274e29e689b984532e0e91aa7030f8cad448f9f83d4b",
+            "a030b690d57b364e503ac373ecb99cee808f5eebaa78d3159edbb8d2cd373ece",
+            "fbd4f8af8917b52dd60920c474ca271ec8016e1940a04627c74a4d533a322241",
+            "ae8694510b736f0fe0c799822711263876bf741022714bf636ede7a2cdcd8f26",
+            "fc895d4dd5e9f926712fce6ff1074da9155e7fdeb93dfa78ad6ac8b161f50fef",
+            "f0ecbd970547cfbd5be640eec3f758b808b4e7a4bb34e7b826445d41cf32e83e",
+            "6c1c838b75f8ee1e70850c28d62254203f48827af916052450c1fdbed6ab1981",
+            "a84cbfd1229204faef073a95338d850eada9de2bdf59787d40efccf2f76f6f6e"
+          ],
+          "neighbor_count": 18
+        }
+      ]
+    },
+    {
+      "query": "(Trump OR president) AND (border OR immigration)",
+      "interval": "day",
+      "matching_snippet_count": 913,
+      "matching_context_count": 1293,
+      "snippets_in_matching_contexts_count": 12136,
+      "occurrence_counts": {
+        "matching_snippets": {
+          "trump": 519,
+          "president": 826,
+          "border": 690,
+          "immigration": 402
+        },
+        "matching_contexts": {
+          "trump": 1821,
+          "president": 2273,
+          "border": 1635,
+          "immigration": 1071
+        },
+        "snippets_in_matching_contexts": {
+          "trump": 1821,
+          "president": 2273,
+          "border": 1635,
+          "immigration": 1071
+        }
+      },
+      "elapsed_seconds": 2.286,
+      "inspected_records": [
+        {
+          "scope": "snippets",
+          "id": "aaddb82bc7f71d7b0a60b26b1e91f312414b35734e2b210700385f739b2dcb07",
+          "callsign": "KBUL",
+          "start": "2018-10-31T16:00:15.260000000Z",
+          "content_excerpt": "On immigration tenders when liberal Nancy Pelosi and against President Trump Jon Tester reckless on immigration paid for by Senate reform find Senate reform plan dot com and not authorized by any candidate or candidates committee Senate reform plan is responsible for the content of this advertising",
+          "highlights": [
+            "On <em>immigration</em> tenders when liberal Nancy Pelosi and against <em>President</em> <em>Trump</em> Jon Tester reckless on <em>immigration</em> paid for by Senate reform find Senate reform plan dot com and not authorized"
+          ],
+          "source_snippet_ids": [
+            "aaddb82bc7f71d7b0a60b26b1e91f312414b35734e2b210700385f739b2dcb07"
+          ],
+          "neighbor_count": 9
+        },
+        {
+          "scope": "snippets",
+          "id": "a3947b90edd2e881410068b671b78efa063a88cdcfe11e787b21ccb0dabf095d",
+          "callsign": "WCPN",
+          "start": "2018-10-31T16:00:16.980000000Z",
+          "content_excerpt": "Were six days until the mid term elections President Trump was pushing immigration citizenship issues to the forefront meanwhile Democrats and made healthcare they're filed meals",
+          "highlights": [
+            "Were six days until the mid term elections <em>President</em> <em>Trump</em> was pushing <em>immigration</em> citizenship issues to the forefront meanwhile Democrats and made healthcare they&#x27;re filed meals"
+          ],
+          "source_snippet_ids": [
+            "a3947b90edd2e881410068b671b78efa063a88cdcfe11e787b21ccb0dabf095d"
+          ],
+          "neighbor_count": 10
+        },
+        {
+          "scope": "context",
+          "id": "cc0cc815db4cd00750349fccdd09af8865d4bb56d3b7a7a37914b836c665bd87",
+          "callsign": "WBOB",
+          "start": "2018-10-31T16:00:03.000000000Z",
+          "content_excerpt": "Simply ... Florida best spending dot com Florida best vending dot com [noise]\nAm six hundred WB you'll be Jacksonville one on one point one ... W to ... [noise]\n[noise]\nBreaking news is our town hall dot com I bought\nI knew in Washington the chairman of emergency medicine at University of Pittsburgh Pittsburgh Medical center had enough they do they on the condition of two of the victims of the weekend synagogue shoot",
+          "highlights": [
+            "populist right wing sat right it&#x27;s a matter of outrage and they&#x27;re off bad then that could be seen divine wrecked\nBBC&#x27;s or ... or the White House press secretary Sarah Sanders says <em>President</em>",
+            "<em>Trump</em> will do what&#x27;s needed to secure the U.S <em>border</em>\nPregnant looking at all options and he&#x27;ll make a decision ultimately about what to secure our <em>border</em> and to maintain law and order"
+          ],
+          "source_snippet_ids": [
+            "5768dad6adf7efc5f1d34a0931d1aab38ad73ad4688047d912ccfd1dc1d23acc",
+            "d807e0e3d4abb517a52b59ca568d75a530e3fec95adc4d130d9c34e4736af5d4",
+            "b2ea57d24728f581243d37afe216eb9c838509bcf218a6a5a71eefcdad61d7d9",
+            "c74a27c3b8f68f80c495ad3d8487cfac903f2760f1fcd6d3272d49b1573b0604",
+            "d2bb0a7f34a9a186dd6c22cd3b37250491768288add5aa6d32ecaadaa5cac573",
+            "86594787273166bd1bdb4850138481f8ce9eb813dbaf2edc127e267b348ce999",
+            "3fd6c64ea9ffd4ff67dad8dec6298de0a76ee51cf31350fea6a6dbc8d302d62e",
+            "7cc64911790af3cc050d3b2656c72161fedef67b15e1f7f330fd90f33c8de736",
+            "d8012ea3e0aca0bd01cb7cb35061e2a9e2990db3908bfd182dbd09785e9b0027",
+            "fe06e14422a5f67f22e6172e87ab51718f07c4f9cd24a94e595903853573b586",
+            "e6b364019b6ade569e120f7f2cbefd484d357f60fb6ac1a539498f79c352b8b5",
+            "b718651f7e183a4f8ad45d73862d5a2c1cc8764044e2ec410abdd31c6c697143",
+            "a2e0803a1085ca5a4c2673d0035c0cb209948ddd5595b2958471fa03eebea7d7"
+          ],
+          "neighbor_count": 19
+        },
+        {
+          "scope": "context",
+          "id": "d2a9565e0285cdf341c5a7a0db58cef4686aadeb5a8ce61552ff113b160fbed8",
+          "callsign": "KBUL",
+          "start": "2018-10-31T16:00:03.000000000Z",
+          "content_excerpt": "There are also opposed suffer penalties on criminal illegal immigrants for re enter the U.S after being deported that\nTell your senator voted that how you vote tester talks a lot about where he's from the where is he now\nOn immigration tenders when liberal Nancy Pelosi and against President Trump Jon Tester reckless on immigration paid for by Senate reform find Senate reform plan dot com and not authorized by any can",
+          "highlights": [
+            "tenders when liberal Nancy Pelosi and against <em>President</em> <em>Trump</em> Jon Tester reckless on <em>immigration</em> paid for by Senate reform find Senate reform plan dot com and not authorized by any",
+            "of the United states come in White House\nSpokeswoman Sarah Sanders as the <em>president</em> gets set to Barnes storm H key state taxes John decker live at the White House\n<em>President</em> <em>Trump</em> hitting"
+          ],
+          "source_snippet_ids": [
+            "04af4935e82249c66bf054ae864f53c8efbea767d19973016601f301090b8f11",
+            "ca398a896a315cdda13ab7cfc0528b0e621e9b1d1506005e8b72583d83fc0e52",
+            "aaddb82bc7f71d7b0a60b26b1e91f312414b35734e2b210700385f739b2dcb07",
+            "29fea9217c090eff77271eb0c76b05b8cff7211df7a8f84b4c14b14447dc53e4",
+            "ef3eec1f1b4f1664e298c486b3ff91aa62c256a06e1b1706e7f4ddd10731b4e3",
+            "a51069eba216d58a87751142c3641063b748ec6d0a75ce240914aaef02bc79ee",
+            "3dcc1645230da10b453795e40b81a09e92b240e03ddf20f41d47029338e3cc7a",
+            "4687ad5e868c3cfdb46845c893701c601c606f4ee8f3f119f11fa6c966d00b23",
+            "221298d15e850dcd0969df720299a5c9fc147d95d0a748363dcfd03bce9bd9f8",
+            "19e20a8fd057516ff8d569f56e949dff2d864bd70e78c17b94fb3a6b13b436dc"
+          ],
+          "neighbor_count": 16
+        }
+      ]
+    },
+    {
+      "query": "(Trump OR president) AND border NOT Canada",
+      "interval": "week",
+      "matching_snippet_count": 602,
+      "matching_context_count": 832,
+      "snippets_in_matching_contexts_count": 7827,
+      "occurrence_counts": {
+        "matching_snippets": {
+          "trump": 318,
+          "president": 559,
+          "border": 690,
+          "canada": 0
+        },
+        "matching_contexts": {
+          "trump": 827,
+          "president": 1486,
+          "border": 1631,
+          "canada": 0
+        },
+        "snippets_in_matching_contexts": {
+          "trump": 827,
+          "president": 1486,
+          "border": 1631,
+          "canada": 0
+        }
+      },
+      "elapsed_seconds": 1.4,
+      "inspected_records": [
+        {
+          "scope": "snippets",
+          "id": "f3f966983f545a6daa2ea45a9f621af240623a90643818d8b113047e6a3c0d90",
+          "callsign": "WHKT",
+          "start": "2018-10-31T16:01:34.150000000Z",
+          "content_excerpt": "As we be seafood counter commodity in Islamabad but the White House press secretary Sarah Sanders says President Trump will do what's needed to secure the U.S border",
+          "highlights": [
+            "As we be seafood counter commodity in Islamabad but the White House press secretary Sarah Sanders says <em>President</em> <em>Trump</em> will do what&#x27;s needed to secure the U.S <em>border</em>"
+          ],
+          "source_snippet_ids": [
+            "f3f966983f545a6daa2ea45a9f621af240623a90643818d8b113047e6a3c0d90"
+          ],
+          "neighbor_count": 14
+        },
+        {
+          "scope": "snippets",
+          "id": "90af47b53b0b7e7d925e3ecad0b1614b2182d01145786a745da8e72f23673f4d",
+          "callsign": "KSEV",
+          "start": "2018-10-31T16:01:43.560000000Z",
+          "content_excerpt": "Because we'd be sued to counter ... as White House press secretary Sarah Sanders says President Trump will do what's needed to secure the U.S border",
+          "highlights": [
+            "Because we&#x27;d be sued to counter ... as White House press secretary Sarah Sanders says <em>President</em> <em>Trump</em> will do what&#x27;s needed to secure the U.S <em>border</em>"
+          ],
+          "source_snippet_ids": [
+            "90af47b53b0b7e7d925e3ecad0b1614b2182d01145786a745da8e72f23673f4d"
+          ],
+          "neighbor_count": 14
+        },
+        {
+          "scope": "context",
+          "id": "cc0cc815db4cd00750349fccdd09af8865d4bb56d3b7a7a37914b836c665bd87",
+          "callsign": "WBOB",
+          "start": "2018-10-31T16:00:03.000000000Z",
+          "content_excerpt": "Simply ... Florida best spending dot com Florida best vending dot com [noise]\nAm six hundred WB you'll be Jacksonville one on one point one ... W to ... [noise]\n[noise]\nBreaking news is our town hall dot com I bought\nI knew in Washington the chairman of emergency medicine at University of Pittsburgh Pittsburgh Medical center had enough they do they on the condition of two of the victims of the weekend synagogue shoot",
+          "highlights": [
+            "populist right wing sat right it&#x27;s a matter of outrage and they&#x27;re off bad then that could be seen divine wrecked\nBBC&#x27;s or ... or the White House press secretary Sarah Sanders says <em>President</em>",
+            "<em>Trump</em> will do what&#x27;s needed to secure the U.S <em>border</em>\nPregnant looking at all options and he&#x27;ll make a decision ultimately about what to secure our <em>border</em> and to maintain law and order"
+          ],
+          "source_snippet_ids": [
+            "5768dad6adf7efc5f1d34a0931d1aab38ad73ad4688047d912ccfd1dc1d23acc",
+            "d807e0e3d4abb517a52b59ca568d75a530e3fec95adc4d130d9c34e4736af5d4",
+            "b2ea57d24728f581243d37afe216eb9c838509bcf218a6a5a71eefcdad61d7d9",
+            "c74a27c3b8f68f80c495ad3d8487cfac903f2760f1fcd6d3272d49b1573b0604",
+            "d2bb0a7f34a9a186dd6c22cd3b37250491768288add5aa6d32ecaadaa5cac573",
+            "86594787273166bd1bdb4850138481f8ce9eb813dbaf2edc127e267b348ce999",
+            "3fd6c64ea9ffd4ff67dad8dec6298de0a76ee51cf31350fea6a6dbc8d302d62e",
+            "7cc64911790af3cc050d3b2656c72161fedef67b15e1f7f330fd90f33c8de736",
+            "d8012ea3e0aca0bd01cb7cb35061e2a9e2990db3908bfd182dbd09785e9b0027",
+            "fe06e14422a5f67f22e6172e87ab51718f07c4f9cd24a94e595903853573b586",
+            "e6b364019b6ade569e120f7f2cbefd484d357f60fb6ac1a539498f79c352b8b5",
+            "b718651f7e183a4f8ad45d73862d5a2c1cc8764044e2ec410abdd31c6c697143",
+            "a2e0803a1085ca5a4c2673d0035c0cb209948ddd5595b2958471fa03eebea7d7"
+          ],
+          "neighbor_count": 19
+        },
+        {
+          "scope": "context",
+          "id": "ddb73cc15aa328ba1a1bf1aa47d6d72ce023da34c30e62f6d9e5676afd7354e2",
+          "callsign": "WUCT",
+          "start": "2018-10-31T16:00:03.000000000Z",
+          "content_excerpt": "Injuries occurred next news in one hour or online news talk Ninety four one dot com\nCBS News on the hour sponsored by zoom video conferencing\nI'm Steve cave and the White House press secretary says an executive order is just one way to attack immigration issues there are a number of options the president's looking at all levels Sarah Sanders defends the president's intention to sign an order that's aimed at ending th",
+          "highlights": [
+            "for babies of illegal immigrants\nShe blames Congress for inaction White House correspondent Steven port\nOn selling on Twitter to end birthright citizenship one way or the other the <em>president</em>",
+            "determined to reach the U.S <em>border</em> crossing ... where they will ask authority for asylum they don&#x27;t plant store in the U.S <em>border</em> or to sneak in through the gathering\n<em>President</em> <em>Trump</em>"
+          ],
+          "source_snippet_ids": [
+            "a825a6871f101b6dedf1e57578e6d1312d881f5e1050e58881e8fa736be85134",
+            "2a573bff9e4ad6f9361ba2922ec0679344e006c62440fc986906c2116550c41e",
+            "b08547fba4c1f3e8ad6bf7cab44ca1163de7b6cf4e2bb1989316f1314156e5a8",
+            "fa13539306f93c34bdee356a95deab3b9b377e2e51c99d5ed359be506242ff85",
+            "5b74635a3f4e5201d994274e29e689b984532e0e91aa7030f8cad448f9f83d4b",
+            "a030b690d57b364e503ac373ecb99cee808f5eebaa78d3159edbb8d2cd373ece",
+            "fbd4f8af8917b52dd60920c474ca271ec8016e1940a04627c74a4d533a322241",
+            "ae8694510b736f0fe0c799822711263876bf741022714bf636ede7a2cdcd8f26",
+            "fc895d4dd5e9f926712fce6ff1074da9155e7fdeb93dfa78ad6ac8b161f50fef",
+            "f0ecbd970547cfbd5be640eec3f758b808b4e7a4bb34e7b826445d41cf32e83e",
+            "6c1c838b75f8ee1e70850c28d62254203f48827af916052450c1fdbed6ab1981",
+            "a84cbfd1229204faef073a95338d850eada9de2bdf59787d40efccf2f76f6f6e"
+          ],
+          "neighbor_count": 18
+        }
+      ]
+    }
+  ],
+  "filtered_check": {
+    "filters": {
+      "callsigns": [
+        "KBUL"
+      ],
+      "states": [
+        "MT"
+      ],
+      "cities": [
+        "Billings"
+      ],
+      "show_names": [
+        "The Rush Limbaugh Show"
+      ]
+    },
+    "start": "2018-10-31T16:00:15.260000000Z",
+    "end": "2018-10-31T16:00:33.050000000Z",
+    "matching_snippet_count": 1,
+    "matching_context_count": 0,
+    "excluded_partial_contexts_count": 1
+  },
+  "inspection": "Each returned excerpt was re-analyzed by the pinned engine and checked against an explicit predicate; original source text, provenance, highlights and same-parent neighbors were inspected."
+}
