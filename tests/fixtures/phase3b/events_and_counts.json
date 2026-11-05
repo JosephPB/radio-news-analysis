@@ -1,0 +1,2228 @@
+[
+  {
+    "name": "single_occurrence",
+    "event": {
+      "schema_version": 1,
+      "event_id": "single_occurrence",
+      "event_name": "single occurrence",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "weather",
+        "tokens": [
+          "weather"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 2,
+      "occurrences": {
+        "matching_snippets": 1,
+        "matching_contexts": 1,
+        "snippets_in_matching_contexts": 1
+      }
+    }
+  },
+  {
+    "name": "repeated_term",
+    "event": {
+      "schema_version": 1,
+      "event_id": "repeated_term",
+      "event_name": "repeated term",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha alpha alpha",
+        "tokens": [
+          "alpha",
+          "alpha",
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "weather",
+        "tokens": [
+          "weather"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 2,
+      "occurrences": {
+        "matching_snippets": 3,
+        "matching_contexts": 3,
+        "snippets_in_matching_contexts": 3
+      }
+    }
+  },
+  {
+    "name": "quoted_phrase",
+    "event": {
+      "schema_version": 1,
+      "event_id": "quoted_phrase",
+      "event_name": "quoted phrase",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "\"new york\"",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "phrase",
+          "text": "new york"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "phrase",
+      "text": "new york"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "new york new york",
+        "tokens": [
+          "new",
+          "york",
+          "new",
+          "york"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "new jersey",
+        "tokens": [
+          "new",
+          "jersey"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 2,
+      "occurrences": {
+        "matching_snippets": 2,
+        "matching_contexts": 2,
+        "snippets_in_matching_contexts": 2
+      }
+    }
+  },
+  {
+    "name": "and_inside_snippet",
+    "event": {
+      "schema_version": 1,
+      "event_id": "and_inside_snippet",
+      "event_name": "and inside snippet",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha AND beta",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha beta",
+        "tokens": [
+          "alpha",
+          "beta"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "weather",
+        "tokens": [
+          "weather"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 2,
+      "occurrences": {
+        "matching_snippets": 1,
+        "matching_contexts": 1,
+        "snippets_in_matching_contexts": 1
+      }
+    }
+  },
+  {
+    "name": "or_documents_vs_occurrences",
+    "event": {
+      "schema_version": 1,
+      "event_id": "or_documents_vs_occurrences",
+      "event_name": "or documents vs occurrences",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha OR beta",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "or": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha alpha",
+        "tokens": [
+          "alpha",
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0",
+      "s1"
+    ],
+    "expected_context_members": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 2,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 2,
+      "occurrences": {
+        "matching_snippets": 2,
+        "matching_contexts": 2,
+        "snippets_in_matching_contexts": 2
+      }
+    }
+  },
+  {
+    "name": "not_inside_snippet",
+    "event": {
+      "schema_version": 1,
+      "event_id": "not_inside_snippet",
+      "event_name": "not inside snippet",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha AND NOT sports",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "not": {
+            "type": "term",
+            "text": "sports"
+          }
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha sports",
+        "tokens": [
+          "alpha",
+          "sports"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "weather",
+        "tokens": [
+          "weather"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [],
+    "expected_context_members": [],
+    "expected": {
+      "matching_snippet_count": 0,
+      "matching_context_count": 0,
+      "snippets_in_matching_contexts_count": 0,
+      "occurrences": {
+        "matching_snippets": 0,
+        "matching_contexts": 0,
+        "snippets_in_matching_contexts": 0
+      }
+    }
+  },
+  {
+    "name": "nested_boolean",
+    "event": {
+      "schema_version": 1,
+      "event_id": "nested_boolean",
+      "event_name": "nested boolean",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "(alpha OR gamma) AND (beta OR weather) AND NOT sports",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "and": [
+        {
+          "or": [
+            {
+              "type": "term",
+              "text": "alpha"
+            },
+            {
+              "type": "term",
+              "text": "gamma"
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "type": "term",
+              "text": "beta"
+            },
+            {
+              "type": "term",
+              "text": "weather"
+            }
+          ]
+        },
+        {
+          "not": {
+            "type": "term",
+            "text": "sports"
+          }
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha beta",
+        "tokens": [
+          "alpha",
+          "beta"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "gamma sports",
+        "tokens": [
+          "gamma",
+          "sports"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 0,
+      "snippets_in_matching_contexts_count": 0,
+      "occurrences": {
+        "matching_snippets": 1,
+        "matching_contexts": 0,
+        "snippets_in_matching_contexts": 0
+      }
+    }
+  },
+  {
+    "name": "and_across_allowed_join",
+    "event": {
+      "schema_version": 1,
+      "event_id": "and_across_allowed_join",
+      "event_name": "and across allowed join",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha AND beta",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [],
+    "expected_context_members": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 0,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 2,
+      "occurrences": {
+        "matching_snippets": 0,
+        "matching_contexts": 1,
+        "snippets_in_matching_contexts": 1
+      }
+    }
+  },
+  {
+    "name": "phrase_across_allowed_join",
+    "event": {
+      "schema_version": 1,
+      "event_id": "phrase_across_allowed_join",
+      "event_name": "phrase across allowed join",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "\"new york\"",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "phrase",
+          "text": "new york"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "phrase",
+      "text": "new york"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "new",
+        "tokens": [
+          "new"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "york",
+        "tokens": [
+          "york"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [],
+    "expected_context_members": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 0,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 2,
+      "occurrences": {
+        "matching_snippets": 0,
+        "matching_contexts": 1,
+        "snippets_in_matching_contexts": 0
+      }
+    }
+  },
+  {
+    "name": "neighbor_negates_context",
+    "event": {
+      "schema_version": 1,
+      "event_id": "neighbor_negates_context",
+      "event_name": "neighbor negates context",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha AND NOT sports",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "not": {
+            "type": "term",
+            "text": "sports"
+          }
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "sports",
+        "tokens": [
+          "sports"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 0,
+      "snippets_in_matching_contexts_count": 0,
+      "occurrences": {
+        "matching_snippets": 1,
+        "matching_contexts": 0,
+        "snippets_in_matching_contexts": 0
+      }
+    }
+  },
+  {
+    "name": "and_across_context_boundary",
+    "event": {
+      "schema_version": 1,
+      "event_id": "and_across_context_boundary",
+      "event_name": "and across context boundary",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha AND beta",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001605,
+        "segment_end_time": 1541001607,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [],
+    "expected_context_members": [],
+    "expected": {
+      "matching_snippet_count": 0,
+      "matching_context_count": 0,
+      "snippets_in_matching_contexts_count": 0,
+      "occurrences": {
+        "matching_snippets": 0,
+        "matching_contexts": 0,
+        "snippets_in_matching_contexts": 0
+      }
+    }
+  },
+  {
+    "name": "phrase_across_context_boundary",
+    "event": {
+      "schema_version": 1,
+      "event_id": "phrase_across_context_boundary",
+      "event_name": "phrase across context boundary",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "\"new york\"",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "phrase",
+          "text": "new york"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "phrase",
+      "text": "new york"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "new",
+        "tokens": [
+          "new"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "york",
+        "tokens": [
+          "york"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_10_00/0",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [],
+    "expected_context_members": [],
+    "expected": {
+      "matching_snippet_count": 0,
+      "matching_context_count": 0,
+      "snippets_in_matching_contexts_count": 0,
+      "occurrences": {
+        "matching_snippets": 0,
+        "matching_contexts": 0,
+        "snippets_in_matching_contexts": 0
+      }
+    }
+  },
+  {
+    "name": "empty_text_is_boundary",
+    "event": {
+      "schema_version": 1,
+      "event_id": "empty_text_is_boundary",
+      "event_name": "empty text is boundary",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha AND beta",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "",
+        "tokens": [],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s2",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001604,
+        "segment_end_time": 1541001606,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/2",
+        "source_line": 3,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ],
+      [
+        "s2"
+      ]
+    ],
+    "expected_snippet_ids": [],
+    "expected_context_members": [],
+    "expected": {
+      "matching_snippet_count": 0,
+      "matching_context_count": 0,
+      "snippets_in_matching_contexts_count": 0,
+      "occurrences": {
+        "matching_snippets": 0,
+        "matching_contexts": 0,
+        "snippets_in_matching_contexts": 0
+      }
+    }
+  },
+  {
+    "name": "half_open_date_bounds",
+    "event": {
+      "schema_version": 1,
+      "event_id": "half_open_date_bounds",
+      "event_name": "half open date bounds",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha",
+      "search_start": "2018-10-31T16:00:02Z",
+      "search_end": "2018-10-31T16:00:04Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_01/0",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s2",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001604,
+        "segment_end_time": 1541001606,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_02/0",
+        "source_line": 3,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ],
+      [
+        "s2"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s1"
+    ],
+    "expected_context_members": [
+      [
+        "s1"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 1,
+      "occurrences": {
+        "matching_snippets": 1,
+        "matching_contexts": 1,
+        "snippets_in_matching_contexts": 1
+      }
+    }
+  },
+  {
+    "name": "date_excludes_whole_partial_context",
+    "event": {
+      "schema_version": 1,
+      "event_id": "date_excludes_whole_partial_context",
+      "event_name": "date excludes whole partial context",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha AND beta",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T16:00:02Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "and": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "beta"
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [],
+    "expected_context_members": [],
+    "expected": {
+      "matching_snippet_count": 0,
+      "matching_context_count": 0,
+      "snippets_in_matching_contexts_count": 0,
+      "occurrences": {
+        "matching_snippets": 0,
+        "matching_contexts": 0,
+        "snippets_in_matching_contexts": 0
+      }
+    }
+  },
+  {
+    "name": "date_partial_context_retains_snippet_hit",
+    "event": {
+      "schema_version": 1,
+      "event_id": "date_partial_context_retains_snippet_hit",
+      "event_name": "date partial context retains snippet hit",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T16:00:02Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "beta",
+        "tokens": [
+          "beta"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 0,
+      "snippets_in_matching_contexts_count": 0,
+      "occurrences": {
+        "matching_snippets": 1,
+        "matching_contexts": 0,
+        "snippets_in_matching_contexts": 0
+      }
+    }
+  },
+  {
+    "name": "metadata_or_within_and_between_fields",
+    "event": {
+      "schema_version": 1,
+      "event_id": "metadata_or_within_and_between_fields",
+      "event_name": "metadata or within and between fields",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {
+        "states": [
+          "CA",
+          "NY"
+        ],
+        "cities": [
+          "Los Angeles"
+        ],
+        "callsigns": [
+          "TEST"
+        ],
+        "show_names": [
+          "News"
+        ]
+      },
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Albany",
+        "state": "NY",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s2",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001604,
+        "segment_end_time": 1541001606,
+        "callsign": "TEST",
+        "city": "San Diego",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/2",
+        "source_line": 3,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ],
+      [
+        "s2"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [
+      [
+        "s0"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 1,
+      "occurrences": {
+        "matching_snippets": 1,
+        "matching_contexts": 1,
+        "snippets_in_matching_contexts": 1
+      }
+    }
+  },
+  {
+    "name": "metadata_exact_case",
+    "event": {
+      "schema_version": 1,
+      "event_id": "metadata_exact_case",
+      "event_name": "metadata exact case",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {
+        "states": [
+          "ca"
+        ]
+      },
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0"
+      ]
+    ],
+    "expected_snippet_ids": [],
+    "expected_context_members": [],
+    "expected": {
+      "matching_snippet_count": 0,
+      "matching_context_count": 0,
+      "snippets_in_matching_contexts_count": 0,
+      "occurrences": {
+        "matching_snippets": 0,
+        "matching_contexts": 0,
+        "snippets_in_matching_contexts": 0
+      }
+    }
+  },
+  {
+    "name": "missing_show_explicit",
+    "event": {
+      "schema_version": 1,
+      "event_id": "missing_show_explicit",
+      "event_name": "missing show explicit",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {
+        "show_name_missing": true
+      },
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "term",
+      "text": "alpha"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "alpha",
+        "tokens": [
+          "alpha"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": null,
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s1"
+    ],
+    "expected_context_members": [
+      [
+        "s1"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 1,
+      "occurrences": {
+        "matching_snippets": 1,
+        "matching_contexts": 1,
+        "snippets_in_matching_contexts": 1
+      }
+    }
+  },
+  {
+    "name": "overlapping_phrase",
+    "event": {
+      "schema_version": 1,
+      "event_id": "overlapping_phrase",
+      "event_name": "overlapping phrase",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "\"a a\"",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "phrase",
+          "text": "a a"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "phrase",
+      "text": "a a"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "a a",
+        "tokens": [
+          "a",
+          "a"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "a",
+        "tokens": [
+          "a"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 2,
+      "occurrences": {
+        "matching_snippets": 1,
+        "matching_contexts": 2,
+        "snippets_in_matching_contexts": 1
+      }
+    }
+  },
+  {
+    "name": "count_unconditional_on_or_branch",
+    "event": {
+      "schema_version": 1,
+      "event_id": "count_unconditional_on_or_branch",
+      "event_name": "count unconditional on or branch",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "(alpha AND beta) OR gamma",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "or": [
+        {
+          "and": [
+            {
+              "type": "term",
+              "text": "alpha"
+            },
+            {
+              "type": "term",
+              "text": "beta"
+            }
+          ]
+        },
+        {
+          "type": "term",
+          "text": "gamma"
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha alpha gamma",
+        "tokens": [
+          "alpha",
+          "alpha",
+          "gamma"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [
+      [
+        "s0"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 1,
+      "occurrences": {
+        "matching_snippets": 2,
+        "matching_contexts": 2,
+        "snippets_in_matching_contexts": 2
+      }
+    }
+  },
+  {
+    "name": "duplicate_leaf_no_double_count",
+    "event": {
+      "schema_version": 1,
+      "event_id": "duplicate_leaf_no_double_count",
+      "event_name": "duplicate leaf no double count",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "alpha OR alpha",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "or": [
+        {
+          "type": "term",
+          "text": "alpha"
+        },
+        {
+          "type": "term",
+          "text": "alpha"
+        }
+      ]
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "alpha alpha",
+        "tokens": [
+          "alpha",
+          "alpha"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [
+      [
+        "s0"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 1,
+      "occurrences": {
+        "matching_snippets": 2,
+        "matching_contexts": 2,
+        "snippets_in_matching_contexts": 2
+      }
+    }
+  },
+  {
+    "name": "bounded_prefix",
+    "event": {
+      "schema_version": 1,
+      "event_id": "bounded_prefix",
+      "event_name": "bounded prefix",
+      "event_date": "2018-10-31",
+      "query_version": 1,
+      "query": "elect*",
+      "search_start": "2018-10-31T16:00:00Z",
+      "search_end": "2018-10-31T17:00:00Z",
+      "notes": "Wholly synthetic transcript; not released RadioTalk data.",
+      "filters": {},
+      "measurements": [
+        {
+          "id": "target",
+          "type": "prefix",
+          "text": "elect"
+        }
+      ],
+      "occurrence_scopes": [
+        "matching_snippets",
+        "matching_contexts",
+        "snippets_in_matching_contexts"
+      ]
+    },
+    "query_ast": {
+      "type": "prefix",
+      "text": "elect"
+    },
+    "records": [
+      {
+        "id": "s0",
+        "content": "election elections electioneer",
+        "tokens": [
+          "election",
+          "elections",
+          "electioneer"
+        ],
+        "segment_start_time": 1541001600,
+        "segment_end_time": 1541001602,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/0",
+        "source_line": 1,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "s1",
+        "content": "reelection",
+        "tokens": [
+          "reelection"
+        ],
+        "segment_start_time": 1541001602,
+        "segment_end_time": 1541001604,
+        "callsign": "TEST",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "News",
+        "speaker_id": "S1",
+        "audio_chunk_id": "2018-10-31/TEST/16_00_00/1",
+        "source_line": 2,
+        "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected_windows": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected_snippet_ids": [
+      "s0"
+    ],
+    "expected_context_members": [
+      [
+        "s0",
+        "s1"
+      ]
+    ],
+    "expected": {
+      "matching_snippet_count": 1,
+      "matching_context_count": 1,
+      "snippets_in_matching_contexts_count": 2,
+      "occurrences": {
+        "matching_snippets": 3,
+        "matching_contexts": 3,
+        "snippets_in_matching_contexts": 3
+      }
+    }
+  }
+]

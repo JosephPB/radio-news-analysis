@@ -121,3 +121,16 @@ Official [repository](https://github.com/mit-ccc/RadioTalk) and [public inventor
 Download resumes an ETag-validated partial transfer and refuses to replace a complete destination. Sampling scans to EOF because the source is not globally time ordered; existing sample/sidecars require deliberate `--overwrite`. The `.lines.txt` sidecar preserves original 1-based source lines; `.manifest.json` records hashes, bounds, and counts. Never substitute sample line numbers as original-source provenance.
 
 Phase 1 inspection/audit scripts remain available; their measured findings and exact reproduction commands are in [data notes](docs/data_notes.md). No next phase starts automatically.
+
+## Phase 3B: saved research events
+
+Portable saved-event definitions now include event ID/name/date, raw Boolean query, query version, UTC search bounds, optional geography/metadata filters and notes, and explicit occurrence targets/scopes. Validate or bind one without OpenSearch:
+
+```sh
+.venv/bin/python -m radiotalk.events examples/events/saved_election.json
+.venv/bin/python -m radiotalk.events examples/events/saved_election.json \
+  --settings examples/events/execution_settings.json \
+  --output data/saved_election_binding.json
+```
+
+The output file must not already exist. A binding receipt retains the full curated definition and both definition hashes. Its `execution_definition` member follows the existing backend event schema; the complete wrapper is not a `scripts.search --event` input. See [saved-event documentation and exact fixture answers](docs/saved_events.md) for the schema, provenance contract, and 23 new synthetic scenarios. Installation and ingestion are unchanged. Phase 3B tests run offline; no new live search or ingestion is required.

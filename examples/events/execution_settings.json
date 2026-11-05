@@ -1,0 +1,17 @@
+{
+  "corpus": {
+    "id": "oct31-dev-v1",
+    "manifest_sha256": "093a8d88586f1a710415285854aca14ca910284f441bd2009bcf66a289c418aa"
+  },
+  "semantics_version": "radiotalk-query-v1",
+  "context_policy_id": "parent-contiguous-v1",
+  "timeline": {
+    "interval": "hour",
+    "timezone": "UTC"
+  },
+  "context_expansion": {
+    "seconds_before": 60,
+    "seconds_after": 60,
+    "same_parent_only": true
+  }
+}
