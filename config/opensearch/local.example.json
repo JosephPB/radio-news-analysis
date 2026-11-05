@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "expected_engine_version": null,
-  "expected_lucene_version": null,
+  "expected_engine_version": "3.7.0",
+  "expected_lucene_version": "10.4.0",
   "require_exact_engine_pin_before_indexing": true,
   "indexes": {
     "snippets_alias": "radiotalk_snippets",

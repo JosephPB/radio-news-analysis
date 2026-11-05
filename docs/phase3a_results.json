@@ -1,0 +1,207 @@
+{
+  "phase": "3A",
+  "verified_at_utc": "2026-11-05T13:55:11.472856+00:00",
+  "engine": {
+    "distribution": "opensearch",
+    "number": "3.7.0",
+    "build_type": "tar",
+    "build_hash": "72121f014083f9ca010fd5a7da83b2ec4886027f",
+    "build_date": "2026-06-03T16:58:21Z",
+    "build_snapshot": false,
+    "lucene_version": "10.4.0",
+    "minimum_wire_compatibility_version": "2.19.0",
+    "minimum_index_compatibility_version": "2.0.0"
+  },
+  "build_hash": "4e8c19bca40989fd0a024dfd6651df15b4c8f6251f06554f3d0a1b2215961a1e",
+  "execution_code_hash": "963fa4af4c2fa3dee46eec06fd11dd3a9ee5800895774a25613b6c132eae39b6",
+  "physical_indexes": {
+    "snippets": "radiotalk_snippets--oct31-dev-v1--4e8c19bca40989fd",
+    "context": "radiotalk_context--oct31-dev-v1--4e8c19bca40989fd"
+  },
+  "indexed_counts": {
+    "snippets": 224669,
+    "context": 46406
+  },
+  "cluster": {
+    "status": "green",
+    "number_of_nodes": 1,
+    "number_of_data_nodes": 1
+  },
+  "ingest": {
+    "status": "complete",
+    "build_id": "4e8c19bca40989fd",
+    "build_hash": "4e8c19bca40989fd0a024dfd6651df15b4c8f6251f06554f3d0a1b2215961a1e",
+    "corpus_id": "oct31-dev-v1",
+    "physical_indexes": [
+      "radiotalk_snippets--oct31-dev-v1--4e8c19bca40989fd",
+      "radiotalk_context--oct31-dev-v1--4e8c19bca40989fd"
+    ],
+    "aliases": [
+      "radiotalk_snippets",
+      "radiotalk_context"
+    ],
+    "source_inputs": [
+      {
+        "path": "/Users/er26343/Documents/radio_topic_analysis/data/dev_sample.jsonl",
+        "input_sha256": "e90a6fcc2ec78df72fde52dbc72ddddc70081dcfbbe7c7f6a78f619083bbc524",
+        "input_bytes": 97325521,
+        "source_object_sha256": "5f683e4431ea7ba1a70dde2a3d76635d9289fdb61887d30dc9f925416c756395",
+        "source_uri": "s3://radio-talk/v1.0/monthly/2018_10.json.gz",
+        "source_release": "v1.0",
+        "layout": "sample",
+        "source_lines": "/Users/er26343/Documents/radio_topic_analysis/data/dev_sample.jsonl.lines.txt",
+        "coverage": [
+          "2018-10-31T16:00:00+00:00",
+          "2018-11-01T00:00:00+00:00"
+        ],
+        "expected_records": 224669,
+        "input_manifest_sha256": "093a8d88586f1a710415285854aca14ca910284f441bd2009bcf66a289c418aa"
+      }
+    ],
+    "engine": {
+      "distribution": "opensearch",
+      "number": "3.7.0",
+      "build_type": "tar",
+      "build_hash": "72121f014083f9ca010fd5a7da83b2ec4886027f",
+      "build_date": "2026-06-03T16:58:21Z",
+      "build_snapshot": false,
+      "lucene_version": "10.4.0",
+      "minimum_wire_compatibility_version": "2.19.0",
+      "minimum_index_compatibility_version": "2.0.0"
+    },
+    "policy_sha256": "ff84024076a560ff1a8442c1151ca53f49679a82866ded176aeccc177d366b1d",
+    "query_policy_sha256": "0d65cae0b0db4a9bf4ebb0d9de18d61f6cf623f1b3da783fe32ec2aa45dc794b",
+    "mapping_sha256": [
+      "60882b1465b4f003b0945015f29f237e194b3fc5feec0f0b19131e68952237ae",
+      "66eef6f04624642736f1286a44d3ae3d5a6ee77cb3386e179e82d2c47b58b427"
+    ],
+    "code_hash": "e4a9ffbe649d1884bae054c4a23cb22b776009d2a2e9f50070027ed9176d99b5",
+    "code_commit": "04caed6a7e23d331b0f7154a7484929b97706676",
+    "code_worktree_dirty": true,
+    "indexed_snippets": 224669,
+    "indexed_contexts": 46406,
+    "quarantined": 0,
+    "break_after_counts": {
+      "span_cap": 8281,
+      "gap": 9360,
+      "partition_end": 10700,
+      "empty_content": 18062,
+      "metadata": 3
+    },
+    "elapsed_seconds": 62.21572954200383,
+    "validate_stage_seconds": 6.177226957996027,
+    "stage_bytes": 513351680,
+    "ingest_process_max_rss_bytes": 109871104,
+    "index_sizes_bytes": {
+      "radiotalk_snippets--oct31-dev-v1--4e8c19bca40989fd": 264494546,
+      "radiotalk_context--oct31-dev-v1--4e8c19bca40989fd": 183704282
+    },
+    "index_uuids": {
+      "radiotalk_snippets--oct31-dev-v1--4e8c19bca40989fd": "MjwvDWmKSSO-VOVvJSSapQ",
+      "radiotalk_context--oct31-dev-v1--4e8c19bca40989fd": "0Eat9wDUQNKHKMvwsh6yAg"
+    }
+  },
+  "current_primary_store_bytes": {
+    "snippets": 264494911,
+    "context": 183704562
+  },
+  "resources": [
+    {
+      "jvm_version": "25.0.4",
+      "heap_max_bytes": 1073741824,
+      "heap_used_bytes_at_verification": 645700512,
+      "cpu_percent_at_verification": 27,
+      "process_rss_bytes_at_verification": 657752064
+    }
+  ],
+  "search_checks": [
+    {
+      "query": "\"election day\"",
+      "scopes": {
+        "snippets": {
+          "matching_document_count": 749,
+          "occurrence_counts": {
+            "matching_snippets": {
+              "election": 854,
+              "election_day": 794
+            }
+          },
+          "timeline_document_count_sum": 749,
+          "breakdown_bucket_counts": {
+            "callsign": 137,
+            "show_name": 90,
+            "state": 35,
+            "city": 108
+          }
+        },
+        "context": {
+          "matching_document_count": 702,
+          "occurrence_counts": {
+            "matching_contexts": {
+              "election": 1117,
+              "election_day": 800
+            },
+            "snippets_in_matching_contexts": {
+              "election": 1117,
+              "election_day": 794
+            }
+          },
+          "timeline_document_count_sum": 702,
+          "breakdown_bucket_counts": {
+            "callsign": 137,
+            "show_name": 90,
+            "state": 35,
+            "city": 108
+          }
+        }
+      }
+    },
+    {
+      "query": "(election OR midterm*) AND (vote OR voting) AND NOT sports",
+      "scopes": {
+        "snippets": {
+          "matching_document_count": 558,
+          "occurrence_counts": {
+            "matching_snippets": {
+              "election": 547,
+              "election_day": 132
+            }
+          },
+          "timeline_document_count_sum": 558,
+          "breakdown_bucket_counts": {
+            "callsign": 134,
+            "show_name": 84,
+            "state": 35,
+            "city": 106
+          }
+        },
+        "context": {
+          "matching_document_count": 1176,
+          "occurrence_counts": {
+            "matching_contexts": {
+              "election": 1591,
+              "election_day": 366
+            },
+            "snippets_in_matching_contexts": {
+              "election": 1591,
+              "election_day": 363
+            }
+          },
+          "timeline_document_count_sum": 1176,
+          "breakdown_bucket_counts": {
+            "callsign": 146,
+            "show_name": 124,
+            "state": 35,
+            "city": 113
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Index sizes are a point-in-time measurement; background merges can change them without changing counts.",
+    "Final ingestion was a warm-cache rerun after build-metadata hardening; an earlier sample build took 68.13 seconds.",
+    "JVM RSS/heap/CPU are post-ingest snapshots, not measured ingest peaks.",
+    "Only the development sample was ingested; no full-month ingestion occurred."
+  ]
+}

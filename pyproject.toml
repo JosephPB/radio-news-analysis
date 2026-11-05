@@ -5,9 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "radiotalk-search"
 version = "0.1.0"
-description = "RadioTalk data preparation and research search design"
+description = "RadioTalk streaming ingestion and configured-endpoint research search"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["jsonschema==4.25.1", "rfc3339-validator==0.1.4", "rfc3986-validator==0.1.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

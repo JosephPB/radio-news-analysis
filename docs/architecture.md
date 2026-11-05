@@ -1,6 +1,6 @@
 # RadioTalk search architecture — Phase 2
 
-Status: design and offline executable specification, 2026-11-05. No OpenSearch installation, index, ingest service, backend, or UI was created. Phase 1 evidence remains in [data_notes.md](data_notes.md). [Search semantics](search_semantics.md) is the normative measurement contract. These decisions apply at development-sample, one-month, and full-corpus scales; only source coverage and deployment capacity change.
+Status: agreed Phase 2 architecture, with core ingestion/search implemented and live-tested in Phase 3A on 2026-11-05. See [Phase 3A implementation and measurements](phase3a.md) for the current capability boundary; UI and durable asynchronous jobs remain deferred. Phase 1 evidence remains in [data_notes.md](data_notes.md). [Search semantics](search_semantics.md) is the normative measurement contract. These decisions apply at development-sample, one-month, and full-corpus scales; only source coverage and deployment capacity change.
 
 ## Research outputs and responsibilities
 
@@ -17,7 +17,7 @@ Every result must distinguish `matching_snippet_count`, `matching_context_count`
 
 Logical read aliases are configurable; examples use `radiotalk_snippets` and `radiotalk_context`. Physical names follow `{alias}--{corpus_id}--{build_id}`. A build manifest records both physical names/UUIDs, input checksums, exact OpenSearch and Lucene versions, analyzer/mapping/policy hashes, code commit, coverage, and validation results. No writes after publication. Publish both aliases in one alias update only after both indexes validate. An alias pair with different corpus/build IDs is an error.
 
-The checked-in JSON mapping bodies contain common analysis and strict mappings. Merge only environment-specific shard/replica settings when creating a future index. Alias publication, ingestion, and merging configuration are **designed, not implemented**. JSON files have been structurally tested, not submitted to a live engine.
+The checked-in JSON mapping bodies contain common analysis and strict mappings. Merge only environment-specific shard/replica settings when creating a future index. Alias publication, streaming ingestion, and environment-setting merging are implemented in Phase 3A. Both mapping bodies were accepted by OpenSearch 3.7.0/Lucene 10.4.0 and tested with synthetic and real data.
 
 | Concern | `radiotalk_snippets` | `radiotalk_context` |
 |---|---|---|
@@ -90,7 +90,7 @@ For occurrence counts, fetch stored term vectors in bounded batches from the pin
 
 The counter uses the **engine-produced** token stream and analyzes measurement text with the identical named analyzer. Never use `str.split`, regex tokenization, Python casefold, or raw substring matches as the production equivalent. Offline fixtures have manually annotated tokens precisely to avoid pretending to test Lucene tokenization. Retain per-occurrence token spans/source ownership when exports require auditing; stream totals to disk instead of retaining all hits in RAM.
 
-Counts may be expensive and belong in a resumable job with `pending/running/complete/failed/incomplete` state, processed/expected document counts, and a manifest. A result is exact only after successful exhaustive enumeration. No backend job runner is implemented in Phase 2.
+Counts may be expensive and belong in a resumable job with `pending/running/complete/failed/incomplete` state, processed/expected document counts, and a manifest. A result is exact only after successful exhaustive enumeration. Phase 3A implements synchronous exhaustive counting; a durable background job runner remains deferred.
 
 ## Aggregations, retrieval, and expansion
 
@@ -108,7 +108,7 @@ Highlighting is an excerpt aid only. Unified highlighting on `content` can produ
 
 [Local](../config/opensearch/local.example.json) and [remote](../config/opensearch/remote.example.json) profiles share aliases, mappings, analyzer, policies, and execution rules. Only connection, credentials, capacity, and replica settings differ. Both examples use HTTPS with certificate verification and environment references for credentials/CA path; no secret values are checked in. The remote placeholder must be replaced. Plain HTTP is an explicit opt-in restricted to loopback, not a remote fallback. TLS failures must fail closed. Basic authentication is the example; a hosted provider requiring another scheme needs an explicit adapter, not embedded secrets.
 
-Exact engine/Lucene pins are intentionally unset because no server has been selected or tested. Future startup/index creation must refuse unset pins or a mismatch. A feature-compatible major version is insufficient for reproducible analyzer behavior. Pin one supported patch release and record its Lucene build after live conformance tests; dev and remote deployments use the same pinned combination. No instruction here installs or starts a server.
+Phase 3A pins OpenSearch 3.7.0 and Lucene 10.4.0 after live conformance testing. The client refuses unset pins or a mismatch; local and remote profiles use the same combination. The native runtime used OpenJDK 25.0.4. A feature-compatible major version alone is insufficient for reproducible analyzer behavior. [Phase 3A notes](phase3a.md) document installation and lifecycle commands.
 
 The one-primary-shard settings are a development starting point, not a full-corpus capacity recommendation. Remote example replicas=1 requires enough data nodes; local replicas=0 avoids an intentionally unassigned replica. Benchmark index size, term-vector overhead, ingest throughput, query expansion, and count-job latency before sizing a month or the corpus.
 
@@ -122,6 +122,6 @@ A run manifest additionally records canonical definition SHA-256, original submi
 
 ## Acceptance evidence and unresolved risks
 
-Offline tests cover the grouping policy, hand-tokenized Boolean/phrase truth tables, overlapping phrase counts, separate occurrence populations, metadata/time boundaries, UTF-16 provenance, schema validation, and configuration invariants. They do **not** execute Lucene, validate live index creation, or certify a raw-query parser. The test-only reference model and synthetic raw queries are the next phase's engine-conformance contract.
+Offline tests cover the grouping policy, hand-tokenized Boolean/phrase truth tables, overlapping phrase counts, separate occurrence populations, metadata/time boundaries, UTF-16 provenance, schema validation, and configuration invariants. Those original offline tests do not execute Lucene. Phase 3A additionally executes the raw fixture strings against the pinned engine, checks both mappings, and validates the implemented dialect guard, positional counts, pagination, and source retrieval. See the current evidence in [Phase 3A notes](phase3a.md).
 
-Before calling the search implementation research-ready, a later phase must create temporary test indexes on a pinned engine and verify both mapping acceptance and every raw query/measurement against these expectations; `_analyze` parity for punctuation/apostrophes, stopwords, Unicode and long tokens; prefix/wildcard normalization; term-vector offsets; pagination completeness/failure handling; and exact aggregation totals. Current source ASR errors, missing shows, overlapping captures, uncertain speaker scope, policy-boundary false negatives, sample-edge truncation, storage cost, and large-query counting latency remain explicit risks.
+Phase 3A created temporary test indexes on the pinned engine and verified mapping acceptance and every raw query/measurement fixture. Combined live and offline checks covered `_analyze` parity for punctuation/apostrophes, stopwords, Unicode and long tokens; prefix/wildcard normalization; term-vector offsets; pagination completeness/failure handling; and exact aggregation totals. Current source ASR errors, missing shows, overlapping captures, uncertain speaker scope, policy-boundary false negatives, sample-edge truncation, storage cost, and large-query counting latency remain explicit risks.

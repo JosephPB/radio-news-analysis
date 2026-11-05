@@ -1,18 +1,16 @@
-# RadioTalk research search preparation
+# RadioTalk research search
 
-This project prepares the MIT RadioTalk corpus for researchers who will eventually use sophisticated Boolean text queries, metadata filters, contextual broadcast windows, and distinct document/window/term-occurrence measurements. The research period of interest is October 2018–March 2019.
+This project supports research searches over MIT RadioTalk, with separate measurements for matching transcript snippets, matching contextual windows, and actual analyzed word/phrase occurrences. The intended research period is October 2018–March 2019.
 
-**Current checkpoint: Phase 2 design.** Phase 1 supplied real-data inspection, streaming acquisition/parsing, and a reproducible local sample. Phase 2 supplies [architecture](docs/architecture.md), [search semantics](docs/search_semantics.md), mapping/config drafts, an event-query schema, and offline specification tests. No live index, production query/count backend, ingestion service, API, or UI has been implemented. Read [AGENTS.md](AGENTS.md), [data notes](docs/data_notes.md), and both design documents before continuing.
+**Current checkpoint: Phase 3A.** The real development sample is searchable on one native local OpenSearch node. Streaming ingestion, deterministic context construction, bulk indexing, Boolean query validation, exact positional counts, metadata breakdowns, source retrieval, and display expansion are implemented. There is no UI. Read [AGENTS.md](AGENTS.md), [data notes](docs/data_notes.md), [architecture](docs/architecture.md), and [search semantics](docs/search_semantics.md) before continuing.
 
-## Environment setup
+Measured results and deployment details are in [Phase 3A notes](docs/phase3a.md) and [the verification report](docs/phase3a_results.json).
 
-No infrastructure or system package installation is needed. Runtime code uses only Python's standard library. `uv` was not on PATH, so Phase 1 used a local `venv`, Python 3.12.14, pinned pip, and pinned test dependencies. Phase 2 adds development-only JSON Schema validation. Python >=3.11 is required; the system `/usr/bin/python3` on this Mac was 3.9.6 and is unsuitable.
+## Python environment
 
-From `/Users/er26343/Documents/radio_topic_analysis`:
+Commands run from `/Users/er26343/Documents/radio_topic_analysis`. Phase 3A used Python 3.12.14 and a local venv. Python >=3.11 is required; this Mac's system Python 3.9.6 is unsuitable. `uv` was not available when the environment was established.
 
 ```sh
-# Existing Codex bundled interpreter used on this Mac.
-# On another machine, substitute the absolute path to Python >=3.11.
 PYTHON=/Users/er26343/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3
 "$PYTHON" -m venv .venv
 .venv/bin/python -m pip install pip==26.0.1
@@ -20,74 +18,106 @@ PYTHON=/Users/er26343/.cache/codex-runtimes/codex-primary-runtime/dependencies/p
 .venv/bin/python -m pip install -e .
 ```
 
-`pyproject.toml` also pins the build backend. Run commands from the repository root; `scripts` is a repository module and `radiotalk` is installed from `src/`.
+The HTTP client and ingestion pipeline use Python's standard library, including SQLite for disposable external sorting. JSON Schema and RFC format validators are pinned dependencies for event definitions; pytest is a development dependency.
 
-## Obtain the development source
+## Native local node
 
-Official [repository](https://github.com/mit-ccc/RadioTalk) and [public S3 listing](https://radio-talk.s3.amazonaws.com/?list-type=2&prefix=v1.0/). No AWS credentials are needed.
+The installed and tested native Homebrew package is **OpenSearch 3.7.0**, **Lucene 10.4.0**, with **OpenJDK 25.0.4**. Docker is not required. Native installation used:
+
+```sh
+HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 /opt/homebrew/bin/brew install opensearch
+```
+
+Homebrew's available version can change. Client configuration rejects a different engine/Lucene pair; do not silently change the pins or upgrade a research index without conformance testing.
+
+```sh
+.venv/bin/python -m scripts.local_opensearch start
+.venv/bin/python -m scripts.local_opensearch status
+# When finished using the node:
+.venv/bin/python -m scripts.local_opensearch stop
+```
+
+The optional lifecycle helper runs one launchd job in the current GUI login session. It uses a 1 GiB heap, four JVM-visible processors, `discovery.type: single-node`, and loopback HTTP/transport addresses. It does not add a login-startup file or start additional nodes. State/data/config/logs are under `~/Library/Application Support/RadioTalk/opensearch`; a JVM temporary path without spaces is under `~/Library/Caches/RadioTalk/tmp`. `RADIOTALK_NODE_HOME`, `--home`, `--java-home`, and `--heap` configure the helper. Homebrew's JVM GC-log path remains its default.
+
+The actual client profile is [local.json](config/opensearch/local.json): `http://127.0.0.1:9200`, an explicit loopback-only HTTP opt-in with no credentials. Other HTTP hosts and disabled TLS verification are rejected. HTTPS [local](config/opensearch/local.example.json) and [remote](config/opensearch/remote.example.json) examples support CA/credential environment variables. The application uses only the configured endpoint; it does not depend on Homebrew, launchd, or the OpenSearch data directory.
+
+## Ingest the existing development sample
+
+The sample and provenance sidecars already exist locally. This is the Phase 3A ingestion command:
+
+```sh
+.venv/bin/python -m scripts.ingest \
+  --config config/opensearch/local.json \
+  --input data/dev_sample.jsonl \
+  --corpus-id oct31-dev-v1
+```
+
+Both read aliases are published together after count validation and write blocking: `radiotalk_snippets` and `radiotalk_context`. The sample produces **224,669 snippets and 46,406 contexts**. An identical completed build is validated and reused. A failed unpublished build requires `--resume`, which replays that exact input/build idempotently; it does not resume from a guessed source line. Source changes or policy/code changes produce a different build. No ingestion command downloads data.
+
+Input reading supports plain UTF-8 JSONL and `.gz`. It validates source hashes and the sample's source-line sidecar, parses precise timestamps, stages records on disk, and streams sorted rows into bounded context/bulk buffers. SQLite's page cache is capped at 32 MiB and temporary sorting uses disk. No complete corpus is loaded into Python memory. Records that cannot be indexed are reported and prevent publication; malformed JSON/gzip also fails the build.
+
+Build manifests and disposable sort files are under `data/builds/<build_id>/`. Completed builds can reuse the manifest after `sort.sqlite` is removed. Failed staging can only be replaced by an explicit `--resume`. Retired physical indexes are retained by the general command; inspect alias/build identity before removing an old build. Downloaded sources, generated samples, staging, and manifests under `data/` are ignored by Git.
+
+The same command accepts multiple explicit monthly paths, or one complete corpus file, in a later authorized phase. **Templates only; not executed in Phase 3A:**
+
+```sh
+.venv/bin/python -m scripts.ingest --input data/monthly/2018_10.json.gz --corpus-id october-v1
+.venv/bin/python -m scripts.ingest --input data/monthly/*.json.gz --corpus-id monthly-corpus-v1
+.venv/bin/python -m scripts.ingest --input data/radiotalk.json.gz --corpus-id full-corpus-v1
+```
+
+Do not mix the monolithic release with monthly files, duplicate source objects, or a sample with its source. File naming does not replace timestamp validation. Other months/full-corpus ingestion and capacity have not been tested here.
+
+## Search and count
+
+```sh
+.venv/bin/python -m scripts.search --query '"election day"' --limit 1
+.venv/bin/python -m scripts.search \
+  --query '(election OR midterm*) AND (vote OR voting) AND NOT sports' \
+  --start 2018-10-31T16:00:00Z --end 2018-11-01T00:00:00Z \
+  --breakdowns --limit 0
+.venv/bin/python -m scripts.search \
+  --query '"election day"' --term election --phrase 'election day' \
+  --limit 0 --output data/phrase_search.json
+.venv/bin/python -m scripts.search \
+  --event examples/events/development_election.json \
+  --breakdowns --limit 0 --output data/event_search.json
+```
+
+Default scope is `both`; `--scope snippets` or `--scope context` selects one. Date boundaries are UTC and half-open. Context eligibility requires every member's start to be in range. `--callsign` can be repeated. Timeline intervals are `hour`, `day`, or `week`; other metadata filters are available through event JSON or the Python API.
+
+`matching_document_count` is labelled by scope. Occurrence totals are separate under `matching_snippets`, `matching_contexts`, and `snippets_in_matching_contexts`. Counts exhaust the matching population under PIT pagination and use stored engine positions; they are not limited by the excerpt count. Wildcard expansion is bounded before execution. Partial/failed searches are errors, never final exact totals. Query/count execution is synchronous in Phase 3A; durable background counting jobs and per-occurrence exports/timelines remain later work.
+
+The saved example is illustrative, not a validated historical-event definition. Prefix measurements accept literal ASCII letters/digits; unsupported normalization fails explicitly. Other dialect limits and cross-snippet behavior are specified in [search semantics](docs/search_semantics.md).
+
+The Python API exposes `SearchBackend.source_snippets(context_id)` and `expand(snippet_id)`. Expansion is same-parent display context and never changes search/count results. Highlights are presentation hints, not occurrence evidence.
+
+## Verification and tests
+
+```sh
+# Independent synthetic tests; local-data/live-engine tests skip unless enabled.
+.venv/bin/python -m pytest -q
+# Complete suite, including real sample and live engine conformance.
+RADIOTALK_SAMPLE=data/dev_sample.jsonl \
+RADIOTALK_OPENSEARCH_TEST_CONFIG=config/opensearch/local.json \
+  .venv/bin/python -m pytest -q
+# Small aggregate report from the real indexed sample; does not ingest.
+.venv/bin/python -m scripts.verify_backend --local-resources
+```
+
+Live tests use random isolated synthetic index/alias names and remove those indexes afterward. They exercise gzip streaming, every Phase 2 Boolean fixture, cross-snippet phrase/NOT behavior, exact counts, forced multi-page enumeration, metadata/time boundaries, analyzer/UTF-16 behavior, immutable publication, source retrieval, policy drift, and build reuse. They do not ingest a month.
+
+## Phase 1 source/sample reproduction
+
+Official [repository](https://github.com/mit-ccc/RadioTalk) and [public inventory](https://radio-talk.s3.amazonaws.com/?list-type=2&prefix=v1.0/). The one October source file is already local; skip download when it exists.
 
 ```sh
 .venv/bin/python -m scripts.download --month 2018_10 --output data/2018_10.json.gz
-```
-
-This downloads **one** October monthly file (1,569,145,129 bytes). It refuses to replace an existing destination. Interrupted downloads retain `.part` and `.part.etag` sidecars; rerun the identical command to resume with an ETag-validated HTTP range. Do not run simultaneous downloads to the same destination. Size is checked at download completion; the subsequent full streaming sample pass validates gzip CRC/EOF and JSON decoding. An S3 multipart ETag is not a plain MD5 checksum.
-
-The local source already exists after Phase 1; do not download it again. Budget about 1.7 GB for the source, uncompressed sample, provenance, and small reports, plus the venv. No full six-month download or database ingestion is needed.
-
-## Recreate the development sample
-
-```sh
 .venv/bin/python -m scripts.create_sample \
-  --input data/2018_10.json.gz \
-  --output data/dev_sample.jsonl \
-  --start 2018-10-31T16:00:00Z \
-  --end 2018-11-01T00:00:00Z
+  --input data/2018_10.json.gz --output data/dev_sample.jsonl \
+  --start 2018-10-31T16:00:00Z --end 2018-11-01T00:00:00Z
 ```
 
-Start is inclusive; end is exclusive, using each snippet's **start** timestamp. All qualifying source records are retained, irrespective of keywords, station, or show. End times may extend beyond the selection boundary. The input is scanned through EOF because it is not globally time sorted. No early stopping or record cap silently truncates the interval. Output is uncompressed UTF-8 `.jsonl`, preserves source fields and order, and is deterministic for identical input bytes and bounds.
+Download resumes an ETag-validated partial transfer and refuses to replace a complete destination. Sampling scans to EOF because the source is not globally time ordered; existing sample/sidecars require deliberate `--overwrite`. The `.lines.txt` sidecar preserves original 1-based source lines; `.manifest.json` records hashes, bounds, and counts. Never substitute sample line numbers as original-source provenance.
 
-Existing outputs and sidecars are protected; add `--overwrite` only to deliberately regenerate them. Sidecars contain:
-
-- `.jsonl.lines.txt`: original 1-based source line for each output record, in matching order;
-- `.jsonl.manifest.json`: source/sample SHA-256, source byte/record counts, exact bounds, sample byte/record count, and provenance checksum. Written last as the completion marker.
-
-Source bytes plus the source-line number identify provenance; `signature` is not a unique record ID. Avoid concurrent writers to the same sample destination. Sampling fails on malformed JSON, invalid UTF-8, damaged gzip, or missing/invalid start timestamps instead of silently omitting records. The generic parser also exposes an explicit error callback for audited JSON skips.
-
-## Inspect and audit
-
-```sh
-# Network: bounded prefixes only, plus the official S3 inventory.
-.venv/bin/python -m scripts.inspect_release --output-dir docs
-# Local initial date block: used to choose an interval, not prove completeness.
-.venv/bin/python -m scripts.inspect_density --input data/2018_10.json.gz --output docs/density.json
-# Local sample audits (safety limit 250,000 records).
-.venv/bin/python -m scripts.analyze --input data/dev_sample.jsonl --output docs/sample_quality.json
-.venv/bin/python -m scripts.inspect_context --input data/dev_sample.jsonl --output docs/context_quality.json
-```
-
-The quality audit keeps identifier sets and exact length distributions in memory for a bounded sample; do not run it on the whole corpus. Parsing and sampling stream the source. Tracked reports are small aggregate evidence; actual source/sample files, provenance sidecars, environments, and caches are ignored. Reports describe the sampled interval unless otherwise stated.
-
-## Tests
-
-```sh
-.venv/bin/python -m pytest -q
-RADIOTALK_SAMPLE=data/dev_sample.jsonl .venv/bin/python -m pytest -q
-```
-
-The default run uses committed synthetic fixtures and skips the optional real-data integration test. The second command additionally validates the local real sample, time boundaries, manifest checksum, and increasing original line references. Neither test command downloads data. See [data notes](docs/data_notes.md) for measured findings, limitations, and the Phase 1 checkpoint.
-
-## Phase 2 design artifacts and validation
-
-- [Snippet mapping](config/opensearch/radiotalk_snippets.json) and [context mapping](config/opensearch/radiotalk_context.json) share an analyzer and preserve positional evidence.
-- [Context policy](config/context_policy.json) and [query policy](config/query_policy.json) version the research semantics.
-- [Local](config/opensearch/local.example.json) / [remote](config/opensearch/remote.example.json) profiles reference credentials through environment variables. They are configuration examples, not deployment commands; exact engine/Lucene versions must be pinned after live conformance tests.
-- [Event schema](schemas/event_query.schema.json), [example definition](examples/events/development_election.json), and [request examples](examples/requests/) are reviewable contracts, not a running service.
-- [Synthetic cases](tests/fixtures/phase2/semantics.json) distinguish matching snippets, matching contexts, and per-scope word/phrase occurrences. The reference code lives under `tests/`; it has no raw Lucene parser or production API.
-
-Update the existing venv with `.venv/bin/python -m pip install -r requirements-dev.lock`, then run the test commands above. The optional bounded real-sample context-policy check is:
-
-```sh
-.venv/bin/python tests/probe_context_policy.py --input data/dev_sample.jsonl --output docs/phase2_context_probe.json
-```
-
-It preserves all 224,669 source records once in 46,406 proposed contexts. This checks the design on the existing sample without downloading data or creating an index. Live mapping acceptance, tokenizer/query parity, and performance remain gates for a later implementation phase. Do not start that phase automatically.
+Phase 1 inspection/audit scripts remain available; their measured findings and exact reproduction commands are in [data notes](docs/data_notes.md). No next phase starts automatically.

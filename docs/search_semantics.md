@@ -1,6 +1,6 @@
 # RadioTalk search and measurement semantics — v1
 
-Status: Phase 2 design contract, 2026-11-05. Applies identically locally/remotely. See [architecture](architecture.md) for storage, context formation, provenance, and deployment gates. No query backend is implemented yet.
+Status: Phase 2 design contract, 2026-11-05. Applies identically locally/remotely. See [architecture](architecture.md) for storage, context formation, provenance, and deployment gates. The Phase 3A synchronous CLI/backend implements the core contract; current coverage and remaining work are listed in [Phase 3A notes](phase3a.md).
 
 ## Units and populations
 
@@ -29,7 +29,7 @@ Require explicit operators between atoms (an omitted operator is a validation er
 
 The [OpenSearch query-string documentation](https://docs.opensearch.org/latest/query-dsl/full-text/query-string/) explicitly warns that conventional Boolean operators do not obey normal precedence rules. The parenthesis rule is therefore a reproducibility requirement, not cosmetic formatting. The saved expression remains raw Lucene-style syntax; no beginner query builder is prescribed.
 
-`default_field: content` alone does **not** prohibit explicit field clauses. The preflight parser must inspect tokens/escapes and reject field selectors, `_exists_`, field wildcards, ranges, or field groups before submitting the request. Metadata filters are structured and ANDed outside the text expression. Do not attempt this validation with a naive regex that can be confused by quoted/escaped colons. This parser/validator is not implemented by the offline reference model.
+`default_field: content` alone does **not** prohibit explicit field clauses. The preflight parser must inspect tokens/escapes and reject field selectors, `_exists_`, field wildcards, ranges, or field groups before submitting the request. Metadata filters are structured and ANDed outside the text expression. Do not attempt this validation with a naive regex that can be confused by quoted/escaped colons. The offline reference model does not implement this validator; Phase 3A adds the actual lexer/validator before native engine execution.
 
 Deferred syntax: regex, fuzziness, proximity/slop, boosts, `+`/`-` shorthand, field selection/ranges, bare match-all, and arbitrary `minimum_should_match`. These require additional contracts rather than accidental engine passthrough. Backend syntax errors and unsupported features produce a clear error, not an empty result set.
 
@@ -87,7 +87,7 @@ Assume snippets share one allowed context and no metadata/time exclusions:
 
 If a gap exceeds two seconds, a parent/station/show boundary occurs, an empty record intervenes, or a cap separates the snippets, the first two rows no longer produce a context match. A phrase may therefore have zero matches in both indexes despite words being visible in a wider display. This is expected under the declared scope.
 
-[Fixture cases](../tests/fixtures/phase2/semantics.json) provide raw expressions, hand-annotated tokens, explicit ASTs, and expected memberships/counts. The test-only oracle evaluates the AST; it does not certify raw Lucene parsing. A later live contract run must submit the raw strings unchanged.
+[Fixture cases](../tests/fixtures/phase2/semantics.json) provide raw expressions, hand-annotated tokens, explicit ASTs, and expected memberships/counts. The test-only oracle evaluates the AST; it does not certify raw Lucene parsing. Phase 3A live contract tests submit those raw strings unchanged and compare the resulting populations/counts.
 
 ## Filters and attribution
 
@@ -109,4 +109,4 @@ No general finite cap on sampled hits is allowed for an “exact” occurrence r
 
 Highlight excerpts are presentation hints and may miss repeated occurrences or include terms that did not determine the Boolean match. Use exact span offsets for auditable measurement highlights; never count rendered `<em>` tags. Preserve the text's original UTF-16 offset model when associating highlights with members, including surrogate pairs. Surrounding display expansion is labelled non-matching context and excluded from every count.
 
-JSON event validation is structural plus semantic, not a backend implementation. YAML is an alternate future serialization of the same schema. Saved raw query, exact time bounds, corpus checksum, policy IDs, explicit targets/scopes, and revision are mandatory. Pin the engine before asserting tokenizer/parser conformance. Phase 2 provides offline proofs of the specified populations and arithmetic; engine parity, performance, and acoustic meaning remain unverified.
+Phase 3A validates JSON event structure, date/URI formats, snapshot identity, query dialect, filters, and analyzer-resolved measurements before execution. YAML is an alternate future serialization of the same schema. Saved raw query, exact time bounds, corpus checksum, policy IDs, explicit targets/scopes, and revision are mandatory. Pin the engine before asserting tokenizer/parser conformance. Phase 2 supplies offline proofs, and Phase 3A adds pinned-engine conformance plus measured development-sample ingestion/search. Full-month/corpus performance and acoustic meaning remain unverified; durable asynchronous jobs and per-occurrence timelines/exports remain outside Phase 3A.
