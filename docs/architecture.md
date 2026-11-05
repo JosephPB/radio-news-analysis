@@ -1,6 +1,6 @@
 # RadioTalk search architecture — Phase 2
 
-Status: agreed Phase 2 architecture, with core ingestion/search implemented in Phase 3A and the complete programmatic analysis API validated in Phase 4 on 2026-11-05. See [Phase 3A implementation and measurements](phase3a.md) for the current capability boundary; UI and durable asynchronous jobs remain deferred. Phase 1 evidence remains in [data_notes.md](data_notes.md). [Search semantics](search_semantics.md) is the normative measurement contract. These decisions apply at development-sample, one-month, and full-corpus scales; only source coverage and deployment capacity change.
+Status: agreed Phase 2 architecture, with core ingestion/search implemented in Phase 3A and the complete programmatic analysis API validated in Phase 4 on 2026-11-05. See [Phase 3A implementation and measurements](phase3a.md) for the current capability boundary; The Phase 5A local Streamlit interface is now implemented; durable asynchronous jobs remain deferred. Phase 1 evidence remains in [data_notes.md](data_notes.md). [Search semantics](search_semantics.md) is the normative measurement contract. These decisions apply at development-sample, one-month, and full-corpus scales; only source coverage and deployment capacity change.
 
 ## Research outputs and responsibilities
 
@@ -133,3 +133,7 @@ Phase 3A created temporary test indexes on the pinned engine and verified mappin
 ## Phase 4 programmatic analysis
 
 `RadioTalkSearch` orchestrates the existing endpoint backend into one synchronous complete result. Positional occurrence aggregation streams over the pinned build, attributes each span to its first source token, and preserves the three measurement populations. Complete source retrieval and bounded neighboring display context accompany excerpts. Saved-event receipts and corpus pins are checked before execution. Final UUID/write-block checks, exact enumeration reconciliation, and explicit error handling prevent incomplete results being labelled complete. See [Phase 4](phase4.md) for the API, concrete validation evidence, and retained scientific/runtime limits. No installation, mapping, ingestion, or context policy change was required.
+
+## Phase 5A presentation layer
+
+The [Streamlit interface](phase5a.md) delegates complete research analysis to `RadioTalkSearch.search`. It preserves all populations/scopes and uses API-provided buckets, highlights and neighbors. Session state retains a completed result; view/plot/export interactions do not execute another search. CSV/JSON exports distinguish complete aggregates from bounded returned excerpts. Backend, mappings, context policy and ingestion are unchanged.

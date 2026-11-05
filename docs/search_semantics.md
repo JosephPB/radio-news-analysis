@@ -118,3 +118,7 @@ Phase 3A validates JSON event structure, date/URI formats, snapshot identity, qu
 ## Phase 4 implementation evidence
 
 The [complete analysis API](phase4.md) implements occurrence timelines and metadata distributions with first-token source attribution, constituent distributions, saved-event execution, and display-only expansion alongside the existing exact counts. All 23 Phase 3B scenarios now run on the pinned live engine. The six real-data queries and inspected records are saved in [phase4_results.json](phase4_results.json). `A NOT B` is an additive accepted input spelling; existing indexed analysis/context policies and their hashes are unchanged. Input dialect and execution code hash distinguish this implementation.
+
+## Phase 5A interface contract
+
+The [research interface](phase5a.md) keeps matching snippets, matching context windows, constituent snippets and scoped occurrence counts distinct. Choosing the displayed unit changes presentation only; both populations remain measured. Explicit count targets are never inferred from a query. UTC chart tooltips are timezone-independent. Expansion is display-only. Exact executed arguments and provenance accompany exports; all aggregates are complete while excerpt exports contain only the labelled returned subset. Failed submissions clear stale results. No search/count semantics were changed.

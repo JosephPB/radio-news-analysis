@@ -1,0 +1,98 @@
+{
+  "phase": "5A",
+  "verified_at_utc": "2026-11-05T21:09:12.125358+00:00",
+  "url": "http://127.0.0.1:8501",
+  "runtime": {
+    "python": "3.12.14",
+    "streamlit": "1.67.0",
+    "altair": "6.3.0",
+    "pandas": "3.1.1"
+  },
+  "api": "radiotalk.analysis.RadioTalkSearch.search",
+  "backend_implementation_changed": false,
+  "real_browser_query": {
+    "query": "Trump AND border",
+    "measurements": [
+      {
+        "id": "term_1",
+        "type": "term",
+        "text": "Trump"
+      },
+      {
+        "id": "term_2",
+        "type": "term",
+        "text": "border"
+      }
+    ],
+    "start": "2018-10-31T16:00:00Z",
+    "end": "2018-11-01T00:00:00Z",
+    "filters": {},
+    "interval": "hour",
+    "excerpt_limit": 5,
+    "seconds_before": 60,
+    "seconds_after": 60,
+    "matching_snippet_count": 311,
+    "matching_context_count": 530,
+    "snippets_in_matching_contexts_count": 5106,
+    "occurrence_counts": {
+      "matching_snippets": {
+        "term_1": 318,
+        "term_2": 338
+      },
+      "matching_contexts": {
+        "term_1": 831,
+        "term_2": 1032
+      },
+      "snippets_in_matching_contexts": {
+        "term_1": 831,
+        "term_2": 1032
+      }
+    },
+    "request_sha256": "39b6aa35ff3672fab21ccb40d5bfc9e34d83354f2835bcb87505e56443018c9b",
+    "build_hash": "4e8c19bca40989fd0a024dfd6651df15b4c8f6251f06554f3d0a1b2215961a1e"
+  },
+  "browser_checks": [
+    "Raw Boolean query submitted using real indexed data",
+    "Snippet/context view switched without executing another search",
+    "Actual highlighted context text inspected",
+    "Surrounding transcript expanded; expanded-only and other-window labels verified",
+    "UTC chart tooltip labels verified in a browser using Asia/Beirut local time",
+    "Exact executed request inspected",
+    "JSON and CSV downloads parsed and reconciled against API counts"
+  ],
+  "downloaded_exports": {
+    "analysis_json": {
+      "bytes": 991484,
+      "sha256": "b6c52611fe3c674a41e62acd413a95f1dbf6cb52e6ae340793bbd644c040b632"
+    },
+    "aggregate_csv": {
+      "bytes": 911592,
+      "rows": 3201,
+      "sha256": "aaa774b0e8423d17e867c7c893945633bc95da544af6e437b507cb66bdd24587"
+    }
+  },
+  "automated_real_ui_checks": [
+    "Trump AND border: 311 snippets / 530 windows / 5106 constituents",
+    "Donald Trump phrase: 975 snippets / 850 windows / 1024 snippet phrase occurrences",
+    "WHKT + VA + Portsmouth + Dennis Prager Show exact filters",
+    "Weekly UTC histogram",
+    "Exact snippet time bounds exclude partial contexts",
+    "Unsupported query clears previous metrics and exports"
+  ],
+  "bugs_fixed": [
+    "Highlight text contrasted poorly in dark theme; text now inherits foreground and a tested light default is configured",
+    "Temporal tooltips used browser local time despite UTC axis; now preformatted literal UTC labels",
+    "Narrow metric labels truncated scientific units; labels now wrap",
+    "Standalone aggregate CSV now includes measurement text/type and count units"
+  ],
+  "tests": {
+    "full_passed": 319,
+    "full_skipped": 0,
+    "full_seconds": 45.62,
+    "dependency_check": "pip check passed",
+    "offline_passed": 251,
+    "offline_skipped": 68
+  },
+  "export_scope": "All analysis aggregates and bounded returned excerpts; no claim of exporting every matching transcript.",
+  "scope": "Existing backend, index mappings, installation, ingestion and context policy unchanged. No further corpus data downloaded."
+}

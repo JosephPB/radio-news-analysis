@@ -2,20 +2,24 @@
 
 This project supports research searches over MIT RadioTalk, with separate measurements for matching transcript snippets, matching contextual windows, and actual analyzed word/phrase occurrences. The intended research period is October 2018–March 2019.
 
-**Current checkpoint: Phase 4.** The programmatic search/analysis API returns exact snippet/window/constituent totals, positional occurrence counts, UTC timelines, station/show/geographic breakdowns, highlighted excerpts, neighboring context, and execution provenance. The real development sample is searchable on the existing native local OpenSearch node. There is no UI. Read [AGENTS.md](AGENTS.md), [data notes](docs/data_notes.md), [architecture](docs/architecture.md), and [search semantics](docs/search_semantics.md) before continuing.
+**Current checkpoint: Phase 5A.** A local Streamlit research interface now wraps the tested programmatic API, with raw Boolean queries, UTC dates, metadata filters, separate match/occurrence counts, timelines, summaries, highlighted excerpts, surrounding context and CSV/JSON export.
 
-Start with the [Phase 4 Python API and CLI](docs/phase4.md) and [real query validation](docs/phase4_results.json). Installation/ingestion details remain in [Phase 3A notes](docs/phase3a.md).
+```sh
+.venv/bin/python -m streamlit run streamlit_app.py
+```
+
+Open **http://127.0.0.1:8501**. See [the interface guide and validation](docs/phase5a.md), [Phase 5A evidence](docs/phase5a_validation.json), and the existing [Python API](docs/phase4.md). The existing indexed development corpus is used. Read [AGENTS.md](AGENTS.md), [data notes](docs/data_notes.md), [architecture](docs/architecture.md), and [search semantics](docs/search_semantics.md) before continuing.
 
 ## Python environment
 
-Commands run from `/Users/er26343/Documents/radio_topic_analysis`. Phase 3A used Python 3.12.14 and a local venv. Python >=3.11 is required; this Mac's system Python 3.9.6 is unsuitable. `uv` was not available when the environment was established.
+Commands run from `/Users/er26343/Documents/radio_topic_analysis`. Phase 3A used Python 3.12.14 and a local venv. The current UI/development lock requires Python >=3.12; the core package supports Python >=3.11; this Mac's system Python 3.9.6 is unsuitable. `uv` was not available when the environment was established.
 
 ```sh
 PYTHON=/Users/er26343/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3
 "$PYTHON" -m venv .venv
 .venv/bin/python -m pip install pip==26.0.1
 .venv/bin/python -m pip install -r requirements-dev.lock
-.venv/bin/python -m pip install -e .
+.venv/bin/python -m pip install -e '.[ui]'
 ```
 
 The HTTP client and ingestion pipeline use Python's standard library, including SQLite for disposable external sorting. JSON Schema and RFC format validators are pinned dependencies for event definitions; pytest is a development dependency.
@@ -112,6 +116,7 @@ The Python API exposes `SearchBackend.source_snippets(context_id)` and `expand(s
 RADIOTALK_SAMPLE=data/dev_sample.jsonl \
 RADIOTALK_OPENSEARCH_TEST_CONFIG=config/opensearch/local.json \
 RADIOTALK_REAL_ANALYSIS_CONFIG=config/opensearch/local.json \
+RADIOTALK_STREAMLIT_TEST_CONFIG=config/opensearch/local.json \
   .venv/bin/python -m pytest -q
 # Small aggregate report from the real indexed sample; does not ingest.
 .venv/bin/python -m scripts.verify_backend --local-resources

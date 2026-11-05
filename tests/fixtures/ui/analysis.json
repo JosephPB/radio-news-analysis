@@ -1,0 +1,458 @@
+{
+  "status": "complete",
+  "matching_snippet_count": 1,
+  "matching_context_count": 1,
+  "snippets_in_matching_contexts_count": 2,
+  "excluded_partial_contexts_count": 0,
+  "measurements": [
+    {
+      "id": "term_1",
+      "type": "term",
+      "text": "alpha",
+      "tokens": [
+        "alpha"
+      ]
+    }
+  ],
+  "occurrence_counts": {
+    "matching_snippets": {
+      "term_1": 3
+    },
+    "matching_contexts": {
+      "term_1": 3
+    },
+    "snippets_in_matching_contexts": {
+      "term_1": 3
+    }
+  },
+  "occurrence_aggregations": {
+    "matching_snippets": {
+      "term_1": {
+        "count": 3,
+        "unit": "occurrences",
+        "timeline": [
+          {
+            "start": "2018-10-31T16:00:00Z",
+            "count": 3
+          }
+        ],
+        "breakdowns": {
+          "callsign": [
+            {
+              "value": "TEST",
+              "count": 3
+            }
+          ],
+          "state": [
+            {
+              "value": "CA",
+              "count": 3
+            }
+          ],
+          "city": [
+            {
+              "value": "Los Angeles",
+              "count": 3
+            }
+          ],
+          "show_name": [
+            {
+              "value": "News",
+              "count": 3
+            }
+          ]
+        }
+      }
+    },
+    "matching_contexts": {
+      "term_1": {
+        "count": 3,
+        "unit": "occurrences",
+        "timeline": [
+          {
+            "start": "2018-10-31T16:00:00Z",
+            "count": 3
+          }
+        ],
+        "breakdowns": {
+          "callsign": [
+            {
+              "value": "TEST",
+              "count": 3
+            }
+          ],
+          "state": [
+            {
+              "value": "CA",
+              "count": 3
+            }
+          ],
+          "city": [
+            {
+              "value": "Los Angeles",
+              "count": 3
+            }
+          ],
+          "show_name": [
+            {
+              "value": "News",
+              "count": 3
+            }
+          ]
+        }
+      }
+    },
+    "snippets_in_matching_contexts": {
+      "term_1": {
+        "count": 3,
+        "unit": "occurrences",
+        "timeline": [
+          {
+            "start": "2018-10-31T16:00:00Z",
+            "count": 3
+          }
+        ],
+        "breakdowns": {
+          "callsign": [
+            {
+              "value": "TEST",
+              "count": 3
+            }
+          ],
+          "state": [
+            {
+              "value": "CA",
+              "count": 3
+            }
+          ],
+          "city": [
+            {
+              "value": "Los Angeles",
+              "count": 3
+            }
+          ],
+          "show_name": [
+            {
+              "value": "News",
+              "count": 3
+            }
+          ]
+        }
+      }
+    }
+  },
+  "constituent_aggregations": {
+    "count": 2,
+    "unit": "occurrences",
+    "timeline": [
+      {
+        "start": "2018-10-31T16:00:00Z",
+        "count": 2
+      }
+    ],
+    "breakdowns": {
+      "callsign": [
+        {
+          "value": "TEST",
+          "count": 2
+        }
+      ],
+      "state": [
+        {
+          "value": "CA",
+          "count": 2
+        }
+      ],
+      "city": [
+        {
+          "value": "Los Angeles",
+          "count": 2
+        }
+      ],
+      "show_name": [
+        {
+          "value": "News",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "documents": {
+    "snippets": {
+      "matching_document_count": 1,
+      "timeline": [
+        {
+          "key_as_string": "2018-10-31T16:00:00.000Z",
+          "doc_count": 1
+        }
+      ],
+      "breakdowns": {
+        "callsign": [
+          {
+            "key": {
+              "callsign": "TEST"
+            },
+            "doc_count": 1
+          }
+        ],
+        "state": [
+          {
+            "key": {
+              "state": "CA"
+            },
+            "doc_count": 1
+          }
+        ],
+        "city": [
+          {
+            "key": {
+              "city": "Los Angeles"
+            },
+            "doc_count": 1
+          }
+        ],
+        "show_name": [
+          {
+            "key": {
+              "show_name": "News"
+            },
+            "doc_count": 1
+          }
+        ]
+      },
+      "excerpts": [
+        {
+          "_id": "s0",
+          "_source": {
+            "callsign": "TEST",
+            "state": "CA",
+            "city": "Los Angeles",
+            "show_name": "News",
+            "show_name_missing": false,
+            "speaker_id": "S0",
+            "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "parent_audio_id": "2018-10-31/TEST/16_00_00",
+            "context_id": "c0",
+            "id": "s0",
+            "content": "alpha alpha alpha",
+            "segment_start_time": "2018-10-31T16:00:00Z",
+            "segment_end_time": "2018-10-31T16:00:02Z",
+            "source_line": 1
+          },
+          "highlight": {
+            "content": [
+              "<em>alpha</em> <em>alpha</em> <em>alpha</em>"
+            ]
+          },
+          "neighboring_context": {
+            "requested_start": "2018-10-31T15:59:00Z",
+            "requested_end": "2018-10-31T16:01:04Z",
+            "snippets": [
+              {
+                "callsign": "TEST",
+                "state": "CA",
+                "city": "Los Angeles",
+                "show_name": "News",
+                "show_name_missing": false,
+                "speaker_id": "S0",
+                "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "parent_audio_id": "2018-10-31/TEST/16_00_00",
+                "context_id": "c0",
+                "id": "s0",
+                "content": "alpha alpha alpha",
+                "segment_start_time": "2018-10-31T16:00:00Z",
+                "segment_end_time": "2018-10-31T16:00:02Z",
+                "source_line": 1,
+                "expanded_only": false
+              },
+              {
+                "callsign": "TEST",
+                "state": "CA",
+                "city": "Los Angeles",
+                "show_name": "News",
+                "show_name_missing": false,
+                "speaker_id": "S0",
+                "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "parent_audio_id": "2018-10-31/TEST/16_00_00",
+                "context_id": "c0",
+                "id": "s1",
+                "content": "weather",
+                "segment_start_time": "2018-10-31T16:00:02Z",
+                "segment_end_time": "2018-10-31T16:00:04Z",
+                "source_line": 2,
+                "expanded_only": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "context": {
+      "matching_document_count": 1,
+      "timeline": [
+        {
+          "key_as_string": "2018-10-31T16:00:00.000Z",
+          "doc_count": 1
+        }
+      ],
+      "breakdowns": {
+        "callsign": [
+          {
+            "key": {
+              "callsign": "TEST"
+            },
+            "doc_count": 1
+          }
+        ],
+        "state": [
+          {
+            "key": {
+              "state": "CA"
+            },
+            "doc_count": 1
+          }
+        ],
+        "city": [
+          {
+            "key": {
+              "city": "Los Angeles"
+            },
+            "doc_count": 1
+          }
+        ],
+        "show_name": [
+          {
+            "key": {
+              "show_name": "News"
+            },
+            "doc_count": 1
+          }
+        ]
+      },
+      "excerpts": [
+        {
+          "_id": "c0",
+          "_source": {
+            "callsign": "TEST",
+            "state": "CA",
+            "city": "Los Angeles",
+            "show_name": "News",
+            "show_name_missing": false,
+            "speaker_id": "S0",
+            "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "parent_audio_id": "2018-10-31/TEST/16_00_00",
+            "context_id": "c0",
+            "id": "c0",
+            "content": "alpha alpha alpha\nweather",
+            "segment_start_time": "2018-10-31T16:00:00Z",
+            "segment_end_time": "2018-10-31T16:00:04Z",
+            "snippet_ids": [
+              "s0",
+              "s1"
+            ]
+          },
+          "highlight": {
+            "content": [
+              "<em>alpha</em> <em>alpha</em> <em>alpha</em>"
+            ]
+          },
+          "neighboring_context": {
+            "requested_start": "2018-10-31T15:59:00Z",
+            "requested_end": "2018-10-31T16:01:04Z",
+            "snippets": [
+              {
+                "callsign": "TEST",
+                "state": "CA",
+                "city": "Los Angeles",
+                "show_name": "News",
+                "show_name_missing": false,
+                "speaker_id": "S0",
+                "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "parent_audio_id": "2018-10-31/TEST/16_00_00",
+                "context_id": "c0",
+                "id": "s0",
+                "content": "alpha alpha alpha",
+                "segment_start_time": "2018-10-31T16:00:00Z",
+                "segment_end_time": "2018-10-31T16:00:02Z",
+                "source_line": 1,
+                "expanded_only": false
+              },
+              {
+                "callsign": "TEST",
+                "state": "CA",
+                "city": "Los Angeles",
+                "show_name": "News",
+                "show_name_missing": false,
+                "speaker_id": "S0",
+                "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "parent_audio_id": "2018-10-31/TEST/16_00_00",
+                "context_id": "c0",
+                "id": "s1",
+                "content": "weather",
+                "segment_start_time": "2018-10-31T16:00:02Z",
+                "segment_end_time": "2018-10-31T16:00:04Z",
+                "source_line": 2,
+                "expanded_only": true
+              }
+            ]
+          },
+          "source_snippets": [
+            {
+              "callsign": "TEST",
+              "state": "CA",
+              "city": "Los Angeles",
+              "show_name": "News",
+              "show_name_missing": false,
+              "speaker_id": "S0",
+              "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "parent_audio_id": "2018-10-31/TEST/16_00_00",
+              "context_id": "c0",
+              "id": "s0",
+              "content": "alpha alpha alpha",
+              "segment_start_time": "2018-10-31T16:00:00Z",
+              "segment_end_time": "2018-10-31T16:00:02Z",
+              "source_line": 1
+            },
+            {
+              "callsign": "TEST",
+              "state": "CA",
+              "city": "Los Angeles",
+              "show_name": "News",
+              "show_name_missing": false,
+              "speaker_id": "S0",
+              "source_object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "parent_audio_id": "2018-10-31/TEST/16_00_00",
+              "context_id": "c0",
+              "id": "s1",
+              "content": "weather",
+              "segment_start_time": "2018-10-31T16:00:02Z",
+              "segment_end_time": "2018-10-31T16:00:04Z",
+              "source_line": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "request": {
+      "query": "alpha",
+      "measurements": [
+        {
+          "id": "term_1",
+          "type": "term",
+          "text": "alpha"
+        }
+      ],
+      "start": "2018-10-31T16:00:00Z",
+      "end": "2018-11-01T00:00:00Z",
+      "filters": {},
+      "interval": "hour",
+      "excerpt_limit": 5,
+      "seconds_before": 60,
+      "seconds_after": 60
+    },
+    "request_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "build_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  }
+}
