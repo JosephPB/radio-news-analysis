@@ -1,0 +1,4 @@
+{"content":"before","segment_start_time":1541001599.9,"segment_end_time":1541001600.0}
+{"content":"at start café","segment_start_time":1541001600.0,"segment_end_time":1541001601.0,"show_name":null}
+{"content":"at end excluded","segment_start_time":1541030400.0,"segment_end_time":1541030401.0}
+{"content":"late in file but inside","segment_start_time":1541001602.0,"segment_end_time":1541001603.0,"extra":{"preserve":true}}

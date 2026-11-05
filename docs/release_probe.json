@@ -1,0 +1,212 @@
+{
+  "files": [
+    {
+      "Key": "v1.0/models/radiotalk_kaldi_model_20191106.tgz",
+      "LastModified": "2019-11-06T20:33:44.000Z",
+      "ETag": "\"f519f166bd42c808bdbf2f966a539ae1-229\"",
+      "Size": "1913606859",
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "v1.0/monthly/2018_10.json.gz",
+      "LastModified": "2019-07-02T03:42:59.000Z",
+      "ETag": "\"eb935c05448dd405402f185ede9252e8-188\"",
+      "Size": "1569145129",
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "v1.0/monthly/2018_11.json.gz",
+      "LastModified": "2019-07-02T03:42:59.000Z",
+      "ETag": "\"0461f4ca95d5d664e86757d2c3a13bc6-185\"",
+      "Size": "1546700760",
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "v1.0/monthly/2018_12.json.gz",
+      "LastModified": "2019-07-02T03:42:59.000Z",
+      "ETag": "\"a176514d17fbdde36027bbfb4a105784-196\"",
+      "Size": "1636294163",
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "v1.0/monthly/2018_9.json.gz",
+      "LastModified": "2019-07-02T03:42:59.000Z",
+      "ETag": "\"ca46d2c888e1dafbea09da5b0253d4b7\"",
+      "Size": "7815895",
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "v1.0/monthly/2019_1.json.gz",
+      "LastModified": "2019-07-02T03:42:59.000Z",
+      "ETag": "\"7144e28a0af841e3c729598cfcca501b-204\"",
+      "Size": "1704759342",
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "v1.0/monthly/2019_2.json.gz",
+      "LastModified": "2019-07-02T03:42:59.000Z",
+      "ETag": "\"23c89212a8f74e09d9ec0b93e299f39b-185\"",
+      "Size": "1547845112",
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "v1.0/monthly/2019_3.json.gz",
+      "LastModified": "2019-07-02T03:44:14.000Z",
+      "ETag": "\"8e6ebf62082745ea6f8fb84a65781288-200\"",
+      "Size": "1669349284",
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "v1.0/radiotalk.json.gz",
+      "LastModified": "2019-07-02T03:45:24.000Z",
+      "ETag": "\"6c6782e0a5c4705439849818c8b954a1-1180\"",
+      "Size": "9893499993",
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "v1.0/word2vec/radiotalk.model",
+      "LastModified": "2019-09-04T03:10:35.000Z",
+      "ETag": "\"31c32149b56ddc1716f9bc8193821d01\"",
+      "Size": "3480035",
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "v1.0/word2vec/radiotalk.model.trainables.syn1neg.npy",
+      "LastModified": "2019-09-04T03:10:35.000Z",
+      "ETag": "\"543e385f180a5128018112e1bbd49318-8\"",
+      "Size": "64761728",
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "v1.0/word2vec/radiotalk.model.wv.vectors.npy",
+      "LastModified": "2019-09-04T03:10:35.000Z",
+      "ETag": "\"0e59a16f319da4b852901d744bddd65b-8\"",
+      "Size": "64761728",
+      "StorageClass": "STANDARD"
+    }
+  ],
+  "probes": [
+    {
+      "key": "v1.0/monthly/2018_10.json.gz",
+      "etag": "\"eb935c05448dd405402f185ede9252e8-188\"",
+      "compressed_bytes_read": 8388608,
+      "complete_lines": 104988,
+      "observed_types": {
+        "content": {
+          "str": 104988
+        },
+        "callsign": {
+          "str": 104988
+        },
+        "city": {
+          "str": 104988
+        },
+        "state": {
+          "str": 104988
+        },
+        "show_name": {
+          "str": 88892
+        },
+        "signature": {
+          "str": 96463
+        },
+        "studio_or_telephone": {
+          "str": 104988
+        },
+        "guessed_gender": {
+          "str": 104988
+        },
+        "segment_start_time": {
+          "float": 104988
+        },
+        "segment_end_time": {
+          "float": 104988
+        },
+        "speaker_id": {
+          "str": 104988
+        },
+        "audio_chunk_id": {
+          "str": 104988
+        },
+        "mean_word_confidence": {
+          "float": 6443
+        }
+      },
+      "first_record_metadata": {
+        "callsign": "KABC",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "The Drive Home With Jillian Barberie & John Phillips",
+        "signature": "dcbd6cd5",
+        "studio_or_telephone": "T",
+        "guessed_gender": "M",
+        "segment_start_time": 1540944205.0,
+        "segment_end_time": 1540944215.7,
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/KABC/00_03_25/0"
+      },
+      "note": "Incomplete gzip prefix; last incomplete line discarded intentionally. Not a complete-file schema guarantee."
+    },
+    {
+      "key": "v1.0/radiotalk.json.gz",
+      "etag": "\"6c6782e0a5c4705439849818c8b954a1-1180\"",
+      "compressed_bytes_read": 262144,
+      "complete_lines": 2909,
+      "observed_types": {
+        "content": {
+          "str": 2909
+        },
+        "callsign": {
+          "str": 2909
+        },
+        "city": {
+          "str": 2909
+        },
+        "state": {
+          "str": 2909
+        },
+        "show_name": {
+          "str": 2688
+        },
+        "signature": {
+          "str": 2866
+        },
+        "studio_or_telephone": {
+          "str": 2909
+        },
+        "guessed_gender": {
+          "str": 2909
+        },
+        "segment_start_time": {
+          "float": 2909
+        },
+        "segment_end_time": {
+          "float": 2909
+        },
+        "speaker_id": {
+          "str": 2909
+        },
+        "audio_chunk_id": {
+          "str": 2909
+        },
+        "mean_word_confidence": {
+          "float": 13
+        }
+      },
+      "first_record_metadata": {
+        "callsign": "KABC",
+        "city": "Los Angeles",
+        "state": "CA",
+        "show_name": "The Drive Home With Jillian Barberie & John Phillips",
+        "signature": "dcbd6cd5",
+        "studio_or_telephone": "T",
+        "guessed_gender": "M",
+        "segment_start_time": 1540944205.0,
+        "segment_end_time": 1540944215.7,
+        "speaker_id": "S0",
+        "audio_chunk_id": "2018-10-31/KABC/00_03_25/0"
+      },
+      "note": "Incomplete gzip prefix; last incomplete line discarded intentionally. Not a complete-file schema guarantee."
+    }
+  ]
+}

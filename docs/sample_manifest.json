@@ -1,0 +1,13 @@
+{
+  "source": "data/2018_10.json.gz",
+  "source_sha256": "5f683e4431ea7ba1a70dde2a3d76635d9289fdb61887d30dc9f925416c756395",
+  "source_bytes": 1569145129,
+  "source_records_scanned": 19780229,
+  "start_inclusive_utc": "2018-10-31T16:00:00+00:00",
+  "end_exclusive_utc": "2018-11-01T00:00:00+00:00",
+  "records": 224669,
+  "sample_sha256": "e90a6fcc2ec78df72fde52dbc72ddddc70081dcfbbe7c7f6a78f619083bbc524",
+  "sample_bytes": 97325521,
+  "source_lines_sha256": "aed8d4889c98f31a62d87fa2e8636ccb019784739278d042b14a3c6968a803b9",
+  "selection": "segment_start_time in [start,end); entire source scanned; original order and fields preserved"
+}

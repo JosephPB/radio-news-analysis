@@ -1,0 +1,477 @@
+{
+  "records": 224669,
+  "categorical": {
+    "studio_or_telephone": {
+      "S": 204212,
+      "T": 20457
+    },
+    "guessed_gender": {
+      "M": 165152,
+      "F": 59517
+    },
+    "signature_length": {
+      "8": 209290
+    },
+    "mean_word_confidence": {
+      "-1.0": 11244
+    }
+  },
+  "context_examples": [
+    {
+      "sample_line": 1,
+      "callsign": "KABC",
+      "city": "Los Angeles",
+      "state": "CA",
+      "show_name": "McIntyre In the Morning",
+      "segment_start_time": 1541001607.14,
+      "segment_end_time": 1541001615.16,
+      "speaker_id": "S1",
+      "audio_chunk_id": "2018-10-31/KABC/15_59_59/0"
+    },
+    {
+      "sample_line": 2,
+      "callsign": "KABC",
+      "city": "Los Angeles",
+      "state": "CA",
+      "show_name": "McIntyre In the Morning",
+      "segment_start_time": 1541001616.45,
+      "segment_end_time": 1541001619.0,
+      "speaker_id": "S1",
+      "audio_chunk_id": "2018-10-31/KABC/15_59_59/1"
+    },
+    {
+      "sample_line": 3,
+      "callsign": "KABC",
+      "city": "Los Angeles",
+      "state": "CA",
+      "show_name": "McIntyre In the Morning",
+      "segment_start_time": 1541001619.0,
+      "segment_end_time": 1541001621.49,
+      "speaker_id": "S24",
+      "audio_chunk_id": "2018-10-31/KABC/15_59_59/2"
+    },
+    {
+      "sample_line": 4,
+      "callsign": "KABC",
+      "city": "Los Angeles",
+      "state": "CA",
+      "show_name": "McIntyre In the Morning",
+      "segment_start_time": 1541001621.91,
+      "segment_end_time": 1541001632.72,
+      "speaker_id": "S4",
+      "audio_chunk_id": "2018-10-31/KABC/15_59_59/3"
+    },
+    {
+      "sample_line": 5,
+      "callsign": "KABC",
+      "city": "Los Angeles",
+      "state": "CA",
+      "show_name": "McIntyre In the Morning",
+      "segment_start_time": 1541001632.72,
+      "segment_end_time": 1541001635.63,
+      "speaker_id": "S22",
+      "audio_chunk_id": "2018-10-31/KABC/15_59_59/4"
+    },
+    {
+      "sample_line": 6,
+      "callsign": "KABC",
+      "city": "Los Angeles",
+      "state": "CA",
+      "show_name": "McIntyre In the Morning",
+      "segment_start_time": 1541001635.63,
+      "segment_end_time": 1541001643.61,
+      "speaker_id": "S4",
+      "audio_chunk_id": "2018-10-31/KABC/15_59_59/5"
+    }
+  ],
+  "schema": {
+    "content": {
+      "null": 0,
+      "types": {
+        "str": 224669
+      },
+      "example": "Election day which is actually the scary than a calendar that people are afraid of Halloween place s",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "null_pct": 0.0
+    },
+    "callsign": {
+      "null": 0,
+      "types": {
+        "str": 224669
+      },
+      "example": "KABC",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "null_pct": 0.0
+    },
+    "city": {
+      "null": 0,
+      "types": {
+        "str": 224669
+      },
+      "example": "Los Angeles",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "null_pct": 0.0
+    },
+    "state": {
+      "null": 0,
+      "types": {
+        "str": 224669
+      },
+      "example": "CA",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "null_pct": 0.0
+    },
+    "show_name": {
+      "null": 0,
+      "types": {
+        "str": 181755
+      },
+      "example": "McIntyre In the Morning",
+      "missing": 42914,
+      "missing_pct": 19.100988565400655,
+      "null_pct": 0.0
+    },
+    "signature": {
+      "null": 0,
+      "types": {
+        "str": 209290
+      },
+      "example": "05736744",
+      "missing": 15379,
+      "missing_pct": 6.845181133133632,
+      "null_pct": 0.0
+    },
+    "studio_or_telephone": {
+      "null": 0,
+      "types": {
+        "str": 224669
+      },
+      "example": "S",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "null_pct": 0.0
+    },
+    "guessed_gender": {
+      "null": 0,
+      "types": {
+        "str": 224669
+      },
+      "example": "M",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "null_pct": 0.0
+    },
+    "segment_start_time": {
+      "null": 0,
+      "types": {
+        "float": 224669
+      },
+      "example": 1541001607.14,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "null_pct": 0.0
+    },
+    "segment_end_time": {
+      "null": 0,
+      "types": {
+        "float": 224669
+      },
+      "example": 1541001615.16,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "null_pct": 0.0
+    },
+    "speaker_id": {
+      "null": 0,
+      "types": {
+        "str": 224669
+      },
+      "example": "S1",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "null_pct": 0.0
+    },
+    "audio_chunk_id": {
+      "null": 0,
+      "types": {
+        "str": 224669
+      },
+      "example": "2018-10-31/KABC/15_59_59/0",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "null_pct": 0.0
+    },
+    "mean_word_confidence": {
+      "null": 0,
+      "types": {
+        "float": 11244
+      },
+      "example": -1.0,
+      "missing": 213425,
+      "missing_pct": 94.99530420307208,
+      "null_pct": 0.0
+    }
+  },
+  "issues": {
+    "empty_content": 11244,
+    "short_content_le_2_words": 20980,
+    "long_content_gt_200_words": 0,
+    "content_gt_1000_chars": 0,
+    "replacement_character_records": 0,
+    "control_character_records": 0,
+    "surrogate_character_records": 0,
+    "non_ascii_records": 0,
+    "duplicate_complete_records_excess": 0,
+    "chunk_callsign_path_mismatch": 0,
+    "negative_duration": 0,
+    "zero_duration": 0,
+    "outside_2018_2019": 0,
+    "global_start_regressions": 2373,
+    "station_transitions": 158,
+    "chunk_transitions": 224668,
+    "chunk_reentry_after_other_chunk": 0,
+    "confidence_field_with_nonempty_content": 0,
+    "station_reentry_after_other_station": 0,
+    "show_name_missing_or_null": 42914,
+    "duplicate_signature_values": 21249,
+    "duplicate_signature_excess_records": 76547,
+    "chunks_multiple_callsigns": 0,
+    "chunks_multiple_show_values_including_null": 0,
+    "chunks_multiple_speakers": 0,
+    "speaker_labels_reused_across_chunks": 130
+  },
+  "unique": {
+    "callsign": 159,
+    "city": 122,
+    "state": 35,
+    "show_name": 187,
+    "speaker_id": 131,
+    "audio_chunk_id": 224669
+  },
+  "values": {
+    "state": [
+      "AL",
+      "AZ",
+      "CA",
+      "CO",
+      "CT",
+      "DC",
+      "FL",
+      "GA",
+      "IA",
+      "ID",
+      "MA",
+      "MI",
+      "MN",
+      "MO",
+      "MS",
+      "MT",
+      "ND",
+      "NE",
+      "NH",
+      "NM",
+      "NV",
+      "NY",
+      "OH",
+      "OK",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VA",
+      "WA",
+      "WI",
+      "WV"
+    ],
+    "speaker_id": [
+      "S0",
+      "S1",
+      "S10",
+      "S100",
+      "S101",
+      "S102",
+      "S103",
+      "S104",
+      "S105",
+      "S106",
+      "S107",
+      "S108",
+      "S109",
+      "S11",
+      "S110",
+      "S111",
+      "S112",
+      "S113",
+      "S114",
+      "S115",
+      "S116",
+      "S117",
+      "S118",
+      "S119",
+      "S12",
+      "S120",
+      "S121",
+      "S122",
+      "S123",
+      "S124",
+      "S126",
+      "S127",
+      "S128",
+      "S13",
+      "S130",
+      "S131",
+      "S134",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S2",
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S24",
+      "S25",
+      "S26",
+      "S27",
+      "S28",
+      "S29",
+      "S3",
+      "S30",
+      "S31",
+      "S32",
+      "S33",
+      "S34",
+      "S35",
+      "S36",
+      "S37",
+      "S38",
+      "S39",
+      "S4",
+      "S40",
+      "S41",
+      "S42",
+      "S43",
+      "S44",
+      "S45",
+      "S46",
+      "S47",
+      "S48",
+      "S49",
+      "S5",
+      "S50",
+      "S51",
+      "S52",
+      "S53",
+      "S54",
+      "S55",
+      "S56",
+      "S57",
+      "S58",
+      "S59",
+      "S6",
+      "S60",
+      "S61",
+      "S62",
+      "S63",
+      "S64",
+      "S65",
+      "S66",
+      "S67",
+      "S68",
+      "S69",
+      "S7",
+      "S70",
+      "S71",
+      "S72",
+      "S73",
+      "S74",
+      "S75",
+      "S76",
+      "S77",
+      "S78",
+      "S79",
+      "S8",
+      "S80",
+      "S81",
+      "S82",
+      "S83",
+      "S84",
+      "S85",
+      "S86",
+      "S87",
+      "S88",
+      "S89",
+      "S9",
+      "S90",
+      "S91",
+      "S92",
+      "S93",
+      "S94",
+      "S95",
+      "S96",
+      "S97",
+      "S98",
+      "S99"
+    ]
+  },
+  "characters": {
+    "mean": 137.21721287761108,
+    "median": 123,
+    "p90": 278,
+    "p95": 310,
+    "p99": 360,
+    "min": 0,
+    "max": 531
+  },
+  "words_whitespace_split": {
+    "mean": 25.694906729455333,
+    "median": 23,
+    "p90": 52,
+    "p95": 58,
+    "p99": 68,
+    "min": 0,
+    "max": 96
+  },
+  "duration_seconds": {
+    "mean": 9.116050277968537,
+    "median": 8.309999942779541,
+    "p90": 16.980000019073486,
+    "p95": 18.34999990463257,
+    "p99": 19.640000104904175,
+    "min": 1.5,
+    "max": 20.0
+  },
+  "same_chunk_gap_seconds": {},
+  "records_per_chunk": {
+    "mean": 1,
+    "median": 1,
+    "p90": 1,
+    "p95": 1,
+    "p99": 1,
+    "min": 1,
+    "max": 1
+  },
+  "earliest_start_utc": "2018-10-31T16:00:00+00:00",
+  "latest_end_utc": "2018-10-31T23:50:18.790000+00:00",
+  "hourly_start_counts": {
+    "2018-10-31T16": 32844,
+    "2018-10-31T17": 27489,
+    "2018-10-31T18": 27588,
+    "2018-10-31T19": 27750,
+    "2018-10-31T20": 26694,
+    "2018-10-31T21": 26087,
+    "2018-10-31T22": 27854,
+    "2018-10-31T23": 28363
+  },
+  "method": "Nearest-rank percentiles; duplicate excess excludes first; null signatures excluded; sample only"
+}

@@ -1,0 +1,198 @@
+{
+  "records": 224669,
+  "candidate_parent_definition": "audio_chunk_id.rsplit('/',1)[0]; empirical grouping only, not a validated broadcast identity",
+  "unique_parents": 11443,
+  "issues": {
+    "same_station_start_regressions": 2215,
+    "same_parent_adjacent_pairs": 213226,
+    "same_parent_start_regressions": 0,
+    "same_parent_suffix_not_increment_one": 28,
+    "same_parent_negative_gap": 0,
+    "same_parent_zero_gap": 157924,
+    "same_parent_positive_gap": 55302,
+    "parent_reentry": 0,
+    "parents_multiple_callsigns": 0,
+    "parents_multiple_show_values_including_null": 4,
+    "parents_multiple_speakers": 10417,
+    "speaker_labels_in_multiple_parents": 128,
+    "signature_values_with_distinct_text": 16882
+  },
+  "records_per_parent": {
+    "mean": 19.63374989076291,
+    "median": 16,
+    "p90": 43,
+    "p95": 50,
+    "p99": 60,
+    "min": 1,
+    "max": 84
+  },
+  "parent_span_seconds": {
+    "mean": 192.83297299084458,
+    "median": 153.75999999046326,
+    "p90": 419.74000000953674,
+    "p95": 481.19000005722046,
+    "p99": 547.9500000476837,
+    "min": 1.5099999904632568,
+    "max": 786.3499999046326
+  },
+  "same_parent_adjacent_gap_seconds": {
+    "mean": 0.7433137142436729,
+    "median": 0.0,
+    "p90": 1.0800001621246338,
+    "p95": 3.049999952316284,
+    "p99": 13.22000002861023,
+    "min": 0.0,
+    "max": 613.210000038147
+  },
+  "same_station_adjacent_gap_seconds": {
+    "mean": 10.661909982178036,
+    "median": 0.0,
+    "p90": 1.679999828338623,
+    "p95": 5.450000047683716,
+    "p99": 599.7699999809265,
+    "min": -608.6600000858307,
+    "max": 3001.8300001621246
+  },
+  "parent_examples": [
+    {
+      "source_sample_lines": [
+        1,
+        2
+      ],
+      "before": {
+        "audio_chunk_id": "2018-10-31/KABC/15_59_59/0",
+        "speaker_id": "S1",
+        "callsign": "KABC",
+        "show_name": "McIntyre In the Morning",
+        "segment_start_time": 1541001607.14,
+        "segment_end_time": 1541001615.16
+      },
+      "after": {
+        "audio_chunk_id": "2018-10-31/KABC/15_59_59/1",
+        "speaker_id": "S1",
+        "callsign": "KABC",
+        "show_name": "McIntyre In the Morning",
+        "segment_start_time": 1541001616.45,
+        "segment_end_time": 1541001619.0
+      },
+      "gap_seconds": 1.2899999618530273
+    },
+    {
+      "source_sample_lines": [
+        2,
+        3
+      ],
+      "before": {
+        "audio_chunk_id": "2018-10-31/KABC/15_59_59/1",
+        "speaker_id": "S1",
+        "callsign": "KABC",
+        "show_name": "McIntyre In the Morning",
+        "segment_start_time": 1541001616.45,
+        "segment_end_time": 1541001619.0
+      },
+      "after": {
+        "audio_chunk_id": "2018-10-31/KABC/15_59_59/2",
+        "speaker_id": "S24",
+        "callsign": "KABC",
+        "show_name": "McIntyre In the Morning",
+        "segment_start_time": 1541001619.0,
+        "segment_end_time": 1541001621.49
+      },
+      "gap_seconds": 0.0
+    },
+    {
+      "source_sample_lines": [
+        3,
+        4
+      ],
+      "before": {
+        "audio_chunk_id": "2018-10-31/KABC/15_59_59/2",
+        "speaker_id": "S24",
+        "callsign": "KABC",
+        "show_name": "McIntyre In the Morning",
+        "segment_start_time": 1541001619.0,
+        "segment_end_time": 1541001621.49
+      },
+      "after": {
+        "audio_chunk_id": "2018-10-31/KABC/15_59_59/3",
+        "speaker_id": "S4",
+        "callsign": "KABC",
+        "show_name": "McIntyre In the Morning",
+        "segment_start_time": 1541001621.91,
+        "segment_end_time": 1541001632.72
+      },
+      "gap_seconds": 0.4200000762939453
+    }
+  ],
+  "regression_examples": [
+    {
+      "source_sample_lines": [
+        53,
+        54
+      ],
+      "before": {
+        "audio_chunk_id": "2018-10-31/KABC/15_59_59/52",
+        "speaker_id": "S58",
+        "callsign": "KABC",
+        "show_name": "McIntyre In the Morning",
+        "segment_start_time": 1541002103.64,
+        "segment_end_time": 1541002110.38
+      },
+      "after": {
+        "audio_chunk_id": "2018-10-31/KABC/16_00_00/0",
+        "speaker_id": "S1",
+        "callsign": "KABC",
+        "show_name": "McIntyre In the Morning",
+        "segment_start_time": 1541001607.29,
+        "segment_end_time": 1541001615.32
+      },
+      "same_parent": false
+    },
+    {
+      "source_sample_lines": [
+        147,
+        148
+      ],
+      "before": {
+        "audio_chunk_id": "2018-10-31/KABC/16_17_02/46",
+        "speaker_id": "S75",
+        "callsign": "KABC",
+        "show_name": "McIntyre In the Morning",
+        "segment_start_time": 1541003126.25,
+        "segment_end_time": 1541003132.39
+      },
+      "after": {
+        "audio_chunk_id": "2018-10-31/KABC/16_17_03/18",
+        "speaker_id": "S21",
+        "callsign": "KABC",
+        "show_name": "McIntyre In the Morning",
+        "segment_start_time": 1541002809.75,
+        "segment_end_time": 1541002822.19
+      },
+      "same_parent": false
+    },
+    {
+      "source_sample_lines": [
+        1566,
+        1567
+      ],
+      "before": {
+        "audio_chunk_id": "2018-10-31/KABC/23_45_02/30",
+        "speaker_id": "S46",
+        "callsign": "KABC",
+        "show_name": "The Drive Home With Jillian Barberie & John Phillips",
+        "segment_start_time": 1541029792.55,
+        "segment_end_time": 1541029805.59
+      },
+      "after": {
+        "audio_chunk_id": "2018-10-31/KABQ/16_00_51/0",
+        "speaker_id": "S0",
+        "callsign": "KABQ",
+        "show_name": "The Thom Hartmann Program",
+        "segment_start_time": 1541001651.0,
+        "segment_end_time": 1541001652.96
+      },
+      "same_parent": false
+    }
+  ]
+}
