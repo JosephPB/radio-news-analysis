@@ -2,6 +2,7 @@ data/*
 !data/.gitkeep
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 .venv/
@@ -27,3 +28,5 @@ htmlcov/
 .ruff_cache/
 
 .streamlit/secrets.toml
+
+.local/

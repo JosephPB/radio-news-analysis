@@ -1,153 +1,154 @@
 # RadioTalk research search
 
-This project supports research searches over MIT RadioTalk, with separate measurements for matching transcript snippets, matching contextual windows, and actual analyzed word/phrase occurrences. The intended research period is October 2018–March 2019.
+A Python/OpenSearch research tool for MIT RadioTalk (intended period October
+2018–March 2019), with a Streamlit interface for raw Boolean queries, date/metadata
+filters, timelines, summaries, highlighted excerpts, surrounding context and
+CSV/JSON exports. Matching snippets, matching context windows, constituent snippets
+and actual word/phrase occurrences are separately named scientific measurements.
 
-**Current checkpoint: Phase 5A.** A local Streamlit research interface now wraps the tested programmatic API, with raw Boolean queries, UTC dates, metadata filters, separate match/occurrence counts, timelines, summaries, highlighted excerpts, surrounding context and CSV/JSON export.
+**Current checkpoint: Phase 5B.** Deployment/configuration documentation now covers
+Apple Silicon, a conventional Linux VM, and institutional/HPC processing. The
+existing search API and UI are unchanged. The approved local corpus contains
+224,669 snippets and 46,406 context windows; later source coverage is not automatic.
+
+- [Deployment and installation](docs/deployment.md): platforms, configuration,
+  sample acquisition, index/ingest lifecycle, persistent services and HPC jobs.
+- [Scaling and recovery](docs/scaling.md): measured baseline, cautious capacity
+  estimates, batching, durable state and limits.
+- [Research interface](docs/phase5a.md) and [Python API](docs/phase4.md).
+- [Data evidence](docs/data_notes.md), [architecture](docs/architecture.md),
+  [search semantics](docs/search_semantics.md), and [saved events](docs/saved_events.md).
+
+Read [AGENTS.md](AGENTS.md) and the persistent research documentation before making
+changes. Keep a complete Git checkout: current schemas/mappings/policies are read
+from the checkout. Deploy an editable install and run commands from its root.
+
+## Environment setup
+
+Use Python 3.12 on the target OS/CPU; do not reuse another machine's virtualenv.
+The UI/development lock requires >=3.12; the core package supports >=3.11.
 
 ```sh
-.venv/bin/python -m streamlit run streamlit_app.py
-```
-
-Open **http://127.0.0.1:8501**. See [the interface guide and validation](docs/phase5a.md), [Phase 5A evidence](docs/phase5a_validation.json), and the existing [Python API](docs/phase4.md). The existing indexed development corpus is used. Read [AGENTS.md](AGENTS.md), [data notes](docs/data_notes.md), [architecture](docs/architecture.md), and [search semantics](docs/search_semantics.md) before continuing.
-
-## Python environment
-
-Commands run from `/Users/er26343/Documents/radio_topic_analysis`. Phase 3A used Python 3.12.14 and a local venv. The current UI/development lock requires Python >=3.12; the core package supports Python >=3.11; this Mac's system Python 3.9.6 is unsuitable. `uv` was not available when the environment was established.
-
-```sh
-PYTHON=/Users/er26343/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3
-"$PYTHON" -m venv .venv
+python3.12 -m venv .venv
 .venv/bin/python -m pip install pip==26.0.1
 .venv/bin/python -m pip install -r requirements-dev.lock
-.venv/bin/python -m pip install -e '.[ui]'
+.venv/bin/python -m pip install --no-build-isolation --no-deps -e '.[ui]'
+.venv/bin/python -m pip check
+(umask 077; test -e .env || cp .env.example .env)
+# Edit your trusted .env before loading it:
+set -a
+. ./.env
+set +a
+.venv/bin/python -m scripts.configure_profile
 ```
 
-The HTTP client and ingestion pipeline use Python's standard library, including SQLite for disposable external sorting. JSON Schema and RFC format validators are pinned dependencies for event definitions; pytest is a development dependency.
+The application does not auto-load `.env`. The offline helper renders a new
+`.local/opensearch.json` from an existing profile, alias/shard settings, and
+credential environment references; it refuses overwriting. `.env` and `.local/`
+are ignored; `.env.example` is a non-secret template. Use CLI `--config` explicitly
+and `RADIOTALK_UI_CONFIG` for the UI. URL/auth/CA are read by the existing API client.
 
-## Native local node
+## Start the backend service
 
-The installed and tested native Homebrew package is **OpenSearch 3.7.0**, **Lucene 10.4.0**, with **OpenJDK 25.0.4**. Docker is not required. Native installation used:
+The persistent backend is **OpenSearch 3.7.0 / Lucene 10.4.0**. The Python search
+API is a library/CLI; there is no additional HTTP backend daemon to start.
+
+On the existing compatible Apple Silicon Homebrew installation:
 
 ```sh
-HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 /opt/homebrew/bin/brew install opensearch
-```
-
-Homebrew's available version can change. Client configuration rejects a different engine/Lucene pair; do not silently change the pins or upgrade a research index without conformance testing.
-
-```sh
-.venv/bin/python -m scripts.local_opensearch start
+.venv/bin/python -m scripts.local_opensearch start \
+  --home "$(brew --prefix opensearch)/libexec" \
+  --java-home "$(brew --prefix openjdk@25)/libexec/openjdk.jdk/Contents/Home"
 .venv/bin/python -m scripts.local_opensearch status
-# When finished using the node:
-.venv/bin/python -m scripts.local_opensearch stop
 ```
 
-The optional lifecycle helper runs one launchd job in the current GUI login session. It uses a 1 GiB heap, four JVM-visible processors, `discovery.type: single-node`, and loopback HTTP/transport addresses. It does not add a login-startup file or start additional nodes. State/data/config/logs are under `~/Library/Application Support/RadioTalk/opensearch`; a JVM temporary path without spaces is under `~/Library/Caches/RadioTalk/tmp`. `RADIOTALK_NODE_HOME`, `--home`, `--java-home`, and `--heap` configure the helper. Homebrew's JVM GC-log path remains its default.
+A fresh Homebrew formula may offer another version; do not silently change pins.
+See the [Mac/Linux deployment recipes](docs/deployment.md) for verified native
+artifact selection and persistent services. The optional Mac helper is launchd-
+specific. Linux/HPC clients use the same configured endpoint API. Persistent
+OpenSearch/UI services belong on approved service hosts, not ordinary Slurm jobs
+or shared login nodes. No Docker is required.
 
-The actual client profile is [local.json](config/opensearch/local.json): `http://127.0.0.1:9200`, an explicit loopback-only HTTP opt-in with no credentials. Other HTTP hosts and disabled TLS verification are rejected. HTTPS [local](config/opensearch/local.example.json) and [remote](config/opensearch/remote.example.json) examples support CA/credential environment variables. The application uses only the configured endpoint; it does not depend on Homebrew, launchd, or the OpenSearch data directory.
+## Obtain the development sample
 
-## Ingest the existing development sample
-
-The sample and provenance sidecars already exist locally. This is the Phase 3A ingestion command:
-
-```sh
-.venv/bin/python -m scripts.ingest \
-  --config config/opensearch/local.json \
-  --input data/dev_sample.jsonl \
-  --corpus-id oct31-dev-v1
-```
-
-Both read aliases are published together after count validation and write blocking: `radiotalk_snippets` and `radiotalk_context`. The sample produces **224,669 snippets and 46,406 contexts**. An identical completed build is validated and reused. A failed unpublished build requires `--resume`, which replays that exact input/build idempotently; it does not resume from a guessed source line. Source changes or policy/code changes produce a different build. No ingestion command downloads data.
-
-Input reading supports plain UTF-8 JSONL and `.gz`. It validates source hashes and the sample's source-line sidecar, parses precise timestamps, stages records on disk, and streams sorted rows into bounded context/bulk buffers. SQLite's page cache is capped at 32 MiB and temporary sorting uses disk. No complete corpus is loaded into Python memory. Records that cannot be indexed are reported and prevent publication; malformed JSON/gzip also fails the build.
-
-Build manifests and disposable sort files are under `data/builds/<build_id>/`. Completed builds can reuse the manifest after `sort.sqlite` is removed. Failed staging can only be replaced by an explicit `--resume`. Retired physical indexes are retained by the general command; inspect alias/build identity before removing an old build. Downloaded sources, generated samples, staging, and manifests under `data/` are ignored by Git.
-
-The same command accepts multiple explicit monthly paths, or one complete corpus file, in a later authorized phase. **Templates only; not executed in Phase 3A:**
+If the approved sample already exists, retain it with both `.manifest.json` and
+`.lines.txt` sidecars and skip recreation. Otherwise, select the one official
+October source explicitly:
 
 ```sh
-.venv/bin/python -m scripts.ingest --input data/monthly/2018_10.json.gz --corpus-id october-v1
-.venv/bin/python -m scripts.ingest --input data/monthly/*.json.gz --corpus-id monthly-corpus-v1
-.venv/bin/python -m scripts.ingest --input data/radiotalk.json.gz --corpus-id full-corpus-v1
-```
-
-Do not mix the monolithic release with monthly files, duplicate source objects, or a sample with its source. File naming does not replace timestamp validation. Other months/full-corpus ingestion and capacity have not been tested here.
-
-## Complete search and analysis
-
-```sh
-.venv/bin/python -m scripts.analyze_query \
-  --query '(Trump OR president) AND border NOT Canada' \
-  --term Trump --term president --term border --interval hour --limit 2 \
-  --output data/analysis.json
-```
-
-The Python entry point is `radiotalk.analysis.RadioTalkSearch`. Explicit measurement targets keep occurrence counts meaningful. See [the full API contract and saved-event examples](docs/phase4.md). `scripts.analyze_query --help` lists geographic/show/time filters and display options.
-
-## Lower-level search and count
-
-```sh
-.venv/bin/python -m scripts.search --query '"election day"' --limit 1
-.venv/bin/python -m scripts.search \
-  --query '(election OR midterm*) AND (vote OR voting) AND NOT sports' \
-  --start 2018-10-31T16:00:00Z --end 2018-11-01T00:00:00Z \
-  --breakdowns --limit 0
-.venv/bin/python -m scripts.search \
-  --query '"election day"' --term election --phrase 'election day' \
-  --limit 0 --output data/phrase_search.json
-.venv/bin/python -m scripts.search \
-  --event examples/events/development_election.json \
-  --breakdowns --limit 0 --output data/event_search.json
-```
-
-Default scope is `both`; `--scope snippets` or `--scope context` selects one. Date boundaries are UTC and half-open. Context eligibility requires every member's start to be in range. `--callsign` can be repeated. Timeline intervals are `hour`, `day`, or `week`; other metadata filters are available through event JSON or the Python API.
-
-`matching_document_count` is labelled by scope. Occurrence totals are separate under `matching_snippets`, `matching_contexts`, and `snippets_in_matching_contexts`. Counts exhaust the matching population under PIT pagination and use stored engine positions; they are not limited by the excerpt count. Wildcard expansion is bounded before execution. Partial/failed searches are errors, never final exact totals. Query/count execution is synchronous in Phase 3A; durable background counting jobs and per-occurrence exports/timelines remain later work.
-
-The saved example is illustrative, not a validated historical-event definition. Prefix measurements accept literal ASCII letters/digits; unsupported normalization fails explicitly. Other dialect limits and cross-snippet behavior are specified in [search semantics](docs/search_semantics.md).
-
-The Python API exposes `SearchBackend.source_snippets(context_id)` and `expand(snippet_id)`. Expansion is same-parent display context and never changes search/count results. Highlights are presentation hints, not occurrence evidence.
-
-## Verification and tests
-
-```sh
-# Independent synthetic tests; local-data/live-engine tests skip unless enabled.
-.venv/bin/python -m pytest -q
-# Complete suite, including real sample and live engine conformance.
-RADIOTALK_SAMPLE=data/dev_sample.jsonl \
-RADIOTALK_OPENSEARCH_TEST_CONFIG=config/opensearch/local.json \
-RADIOTALK_REAL_ANALYSIS_CONFIG=config/opensearch/local.json \
-RADIOTALK_STREAMLIT_TEST_CONFIG=config/opensearch/local.json \
-  .venv/bin/python -m pytest -q
-# Small aggregate report from the real indexed sample; does not ingest.
-.venv/bin/python -m scripts.verify_backend --local-resources
-```
-
-Live tests use random isolated synthetic index/alias names and remove those indexes afterward. They exercise gzip streaming, every Phase 2 Boolean fixture, cross-snippet phrase/NOT behavior, exact counts, forced multi-page enumeration, metadata/time boundaries, analyzer/UTF-16 behavior, immutable publication, source retrieval, policy drift, and build reuse. They do not ingest a month.
-
-## Phase 1 source/sample reproduction
-
-Official [repository](https://github.com/mit-ccc/RadioTalk) and [public inventory](https://radio-talk.s3.amazonaws.com/?list-type=2&prefix=v1.0/). The one October source file is already local; skip download when it exists.
-
-```sh
-.venv/bin/python -m scripts.download --month 2018_10 --output data/2018_10.json.gz
+.venv/bin/python -m scripts.download --month 2018_10 --output "$RADIOTALK_SOURCE"
 .venv/bin/python -m scripts.create_sample \
-  --input data/2018_10.json.gz --output data/dev_sample.jsonl \
-  --start 2018-10-31T16:00:00Z --end 2018-11-01T00:00:00Z
+  --input "$RADIOTALK_SOURCE" --output "$RADIOTALK_SAMPLE" \
+  --start "$RADIOTALK_SAMPLE_START" --end "$RADIOTALK_SAMPLE_END"
 ```
 
-Download resumes an ETag-validated partial transfer and refuses to replace a complete destination. Sampling scans to EOF because the source is not globally time ordered; existing sample/sidecars require deliberate `--overwrite`. The `.lines.txt` sidecar preserves original 1-based source lines; `.manifest.json` records hashes, bounds, and counts. Never substitute sample line numbers as original-source provenance.
+Download and sampling refuse existing completed outputs. The sampler streams the
+entire source to retain all qualifying records in the interval; it does not ingest
+a month. Copy approved manifests unchanged when relocating data. Regenerating a
+manifest at another source path can change its hash and therefore its event binding.
+[Exact data findings and hashes](docs/data_notes.md).
 
-Phase 1 inspection/audit scripts remain available; their measured findings and exact reproduction commands are in [data notes](docs/data_notes.md). No next phase starts automatically.
-
-## Phase 3B: saved research events
-
-Portable saved-event definitions now include event ID/name/date, raw Boolean query, query version, UTC search bounds, optional geography/metadata filters and notes, and explicit occurrence targets/scopes. Validate or bind one without OpenSearch:
+## Create indexes and ingest the sample
 
 ```sh
-.venv/bin/python -m radiotalk.events examples/events/saved_election.json
-.venv/bin/python -m radiotalk.events examples/events/saved_election.json \
-  --settings examples/events/execution_settings.json \
-  --output data/saved_election_binding.json
+.venv/bin/python -m scripts.ingest --config "$RADIOTALK_CONFIG" \
+  --input "$RADIOTALK_SAMPLE" --corpus-id "$RADIOTALK_CORPUS_ID" \
+  --work-dir "$RADIOTALK_BUILD_DIR"
 ```
 
-The output file must not already exist. A binding receipt retains the full curated definition and both definition hashes. Its `execution_definition` member follows the existing backend event schema; the complete wrapper is not a `scripts.search --event` input. See [saved-event documentation and exact fixture answers](docs/saved_events.md) for the schema, provenance contract, and 23 new synthetic scenarios. Installation and ingestion are unchanged. Phase 3B tests run offline; no new live search or ingestion is required.
+Ingestion owns index creation, validation, write blocking and atomic alias
+publication; there is no standalone empty-index command. It never downloads data.
+The input is streamed and sorted on disk. Use a distinct work directory for each
+new endpoint/alias namespace; an old build manifest does not transfer server
+indexes. Exact completed builds reuse their matching original work directory.
+`--resume` is limited to an exact failed unpublished build. No new ingestion or
+full-month download was performed for Phase 5B.
+
+## Start the UI or use Python/CLI
+
+```sh
+RADIOTALK_UI_CONFIG="$RADIOTALK_CONFIG" .venv/bin/python -m streamlit run streamlit_app.py
+```
+
+Open **http://127.0.0.1:8501**. The UI uses the existing API. Source selection,
+explicit measurement targets, exact requests and export scope are documented in
+[the interface guide](docs/phase5a.md). Aggregates are complete; transcript exports
+contain the bounded returned excerpts.
+
+In a separate shell with the same environment:
+
+```sh
+.venv/bin/python -m scripts.analyze_query --config "$RADIOTALK_CONFIG" \
+  --query '(Trump OR president) AND border NOT Canada' \
+  --term Trump --term president --term border --limit 2 \
+  --output "$RADIOTALK_OUTPUT_DIR/analysis.json"
+```
+
+`RadioTalkSearch` is the programmatic entry point. Saved events and binding receipts
+are supported by the API/CLI. Raw Boolean expressions have no single occurrence
+count: supply the terms/phrases/prefixes being measured explicitly. [API contract](docs/phase4.md).
+
+## Tests
+
+Offline tests, even in a shell that loaded `.env`:
+
+```sh
+env -u RADIOTALK_SAMPLE -u RADIOTALK_OPENSEARCH_TEST_CONFIG \
+  -u RADIOTALK_REAL_ANALYSIS_CONFIG -u RADIOTALK_STREAMLIT_TEST_CONFIG \
+  .venv/bin/python -m pytest -q
+```
+
+Full validation requires the approved development sample and a dedicated writable
+OpenSearch test/dev endpoint (synthetic indexes are created and removed):
+
+```sh
+RADIOTALK_SAMPLE="$RADIOTALK_SAMPLE" \
+RADIOTALK_OPENSEARCH_TEST_CONFIG="$RADIOTALK_CONFIG" \
+RADIOTALK_REAL_ANALYSIS_CONFIG="$RADIOTALK_CONFIG" \
+RADIOTALK_STREAMLIT_TEST_CONFIG="$RADIOTALK_CONFIG" \
+  .venv/bin/python -m pytest -q
+```
+
+All source data, generated outputs, environments and secrets remain local/ignored.
+Historical phase reports retain observed machine paths as evidence; the installation
+workflow above requires no user-specific path or Codex-managed interpreter.
