@@ -65,7 +65,8 @@ def write_json(path, data):
 def parse_time(value):
     """Timezone-aware ISO input to integer nanoseconds, without float rounding."""
     match = re.fullmatch(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:\d{2})", value)
-    if not match:
+    if not match or (match[3] != "Z" and
+                     (int(match[3][1:3]) > 23 or int(match[3][4:6]) > 59)):
         raise ValueError("Expected timezone-aware ISO timestamp with at most nine fractional digits")
     base = datetime.fromisoformat(match[1] + match[3].replace("Z", "+00:00"))
     delta = base.astimezone(timezone.utc)-datetime(1970,1,1,tzinfo=timezone.utc)

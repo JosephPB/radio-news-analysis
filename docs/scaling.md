@@ -150,3 +150,11 @@ and timeline sums using the existing fixtures. Confirm connectivity from actual
 batch nodes and the persistent UI host, TLS trust, permissions and recovery paths.
 Only then choose capacity and approve another coverage step. None was run in
 Phase 5B; no cluster, infrastructure component or container was created.
+
+## Phase 6 gate
+
+The [independent pre-release audit](phase6.md) gives a **GO for a controlled,
+single-user one-month scale test**, with fresh namespace and measured resource/
+correctness gates. Its sample replay took 64.75 seconds and representative complete
+analysis medians ranged from 0.045 to 9.799 seconds. These are development
+observations, not month predictions. No full-month download or ingestion was run.

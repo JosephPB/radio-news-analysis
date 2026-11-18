@@ -122,3 +122,13 @@ The [complete analysis API](phase4.md) implements occurrence timelines and metad
 ## Phase 5A interface contract
 
 The [research interface](phase5a.md) keeps matching snippets, matching context windows, constituent snippets and scoped occurrence counts distinct. Choosing the displayed unit changes presentation only; both populations remain measured. Explicit count targets are never inferred from a query. UTC chart tooltips are timezone-independent. Expansion is display-only. Exact executed arguments and provenance accompany exports; all aggregates are complete while excerpt exports contain only the labelled returned subset. Failed submissions clear stale results. No search/count semantics were changed.
+
+## Phase 6 audit clarification
+
+[Independent verification](phase6.md) confirms that document frequency and actual
+occurrences differ on the development corpus. Use an explicit target and named
+scope when reporting “mentions”; never rename a matching-document count as an
+occurrence count. Invalid supplied bounds, including blank strings and malformed
+numeric timezone offsets, now fail in the lower-level backend as well as the
+complete API. No supported query or count definition changed. See the separate
+[sampling/ASR limitations](data_notes.md#sampling-and-asr-limitations--phase-6-review).

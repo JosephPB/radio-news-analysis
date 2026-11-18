@@ -50,6 +50,11 @@ def test_timestamp_decimal_and_timezone():
     with pytest.raises(ValueError):epoch_ns('1541001600.0000000001')
 
 
+@pytest.mark.parametrize('offset', ['+00:60', '-01:99', '+24:00'])
+def test_invalid_timezone_offsets_are_not_silently_normalized(offset):
+    with pytest.raises(ValueError):parse_time('2018-10-31T16:00:00'+offset)
+
+
 def test_gzip_stream_and_source_lines(tmp_path):
     p=tmp_path/'2018_10.json.gz'
     with gzip.open(p,'wt') as out:

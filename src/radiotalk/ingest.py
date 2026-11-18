@@ -212,7 +212,12 @@ def ingest(client, paths, corpus_id, *, work_dir, release="v1.0", resume=False, 
         report = load_json(report_path)
         for name, expected in zip(names,[report["indexed_snippets"],report["indexed_contexts"]]):
             mapping = client.request("GET", f"/{name}/_mapping")[name]
-            if mapping["mappings"]["_meta"].get("build_hash") != build_hash or client.request("GET",f"/{name}/_count")["count"] != expected:
+            settings = client.request("GET", f"/{name}/_settings")[name]["settings"]["index"]
+            count = client.request("GET",f"/{name}/_count")
+            if (mapping["mappings"]["_meta"].get("build_hash") != build_hash
+                or settings["uuid"] != report["index_uuids"][name]
+                or (report["status"] == "complete" and str(settings.get("blocks",{}).get("write",False)).lower() != "true")
+                or count.get("_shards",{}).get("failed",0) or count["count"] != expected):
                 raise ValueError("Existing build failed identity/count validation")
         for name in names:
             client.request("PUT",f"/{name}/_settings",{"index.blocks.write":True})

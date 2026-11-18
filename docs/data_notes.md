@@ -154,3 +154,32 @@ Skip download when the source already exists. Add `--overwrite` to the sampling 
 The local environment and documented setup/acquisition/sampling/audit/test commands were exercised. The final suite has 32 passing tests with the real-data option enabled (31 pass and one integration test skips by default). Tests use small committed synthetic fixtures plus the optional local sample; no corpus download is performed by tests. No unresolved test failures remain.
 
 Only source code, tests, instructions, dependency pins, and small evidence reports belong in the Phase 1 commit. No OpenSearch/Elasticsearch/Docker installation, index, database, UI, Boolean engine, embedding, LLM transcript processing, or final context-window algorithm was created. `docs/architecture.md` and `docs/search_semantics.md` are intentionally deferred to Phase 2. Stop after the Phase 1 Git checkpoint.
+
+## Sampling and ASR limitations — Phase 6 review
+
+The RadioTalk paper describes a release containing alternating ten-minute periods
+per station, approximately 50% of utterances, rather than uninterrupted coverage.
+It distinguishes an initial random panel of 50 stations from 242 later additions
+focused on research interests and not intended to be nationally representative.
+The reported ASR word error rate was approximately 13.1% on a particular held-out
+human-transcribed evaluation set. This is not a measured error rate for our
+sample, every station, or every query term. [RadioTalk paper, sections 3–4](https://arxiv.org/pdf/1907.07073).
+
+The initial selection excluded stations without online streams, Alaska/Hawaii,
+and low-power FM stations, then stratified the eligible stations by band, region,
+city station density and battleground-state status. Some original stations later
+stopped streaming or changed format. [Official sampling description](https://github.com/mit-ccc/RadioTalk#initial-station-sample).
+
+Our October 31 eight-hour selection adds another restriction. Raw transcript counts
+cannot be treated as nationally representative radio attention or audience exposure.
+Missing intervals are not zero discussion; multiplying counts by two does not
+repair station composition, outages, syndicated repetitions, overlapping captures,
+or ASR errors. Appropriate denominators, weights, coverage validation and query
+precision/recall work are separate research tasks. Geography describes stations,
+not necessarily speakers or audiences. A lexical match does not prove discussion
+of a curated event, and absence of a match does not prove silence about it.
+
+The [Phase 6 audit](phase6.md) independently reconciled all approved sample records
+and windows, re-ran ingestion in an isolated namespace, and verified selected
+transcripts directly against the source archive. That establishes implementation
+correctness under the documented lexical contract, not acoustic ground truth.

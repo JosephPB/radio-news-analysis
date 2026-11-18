@@ -6,15 +6,19 @@ filters, timelines, summaries, highlighted excerpts, surrounding context and
 CSV/JSON exports. Matching snippets, matching context windows, constituent snippets
 and actual word/phrase occurrences are separately named scientific measurements.
 
-**Current checkpoint: Phase 5B.** Deployment/configuration documentation now covers
-Apple Silicon, a conventional Linux VM, and institutional/HPC processing. The
-existing search API and UI are unchanged. The approved local corpus contains
-224,669 snippets and 46,406 context windows; later source coverage is not automatic.
+**Current checkpoint: Phase 6.** The [independent pre-release audit](docs/phase6.md)
+reconciled all 224,669 snippets and 46,406 context windows, replayed development
+ingestion, verified source transcripts and exports, and passed 346 live tests in a
+fresh Python environment. Invalid date bounds and completed-build reuse validation
+were corrected. **GO for a controlled one-month scale test**; month-scale capacity
+is still unmeasured. No month was downloaded or ingested in this audit.
 
 - [Deployment and installation](docs/deployment.md): platforms, configuration,
   sample acquisition, index/ingest lifecycle, persistent services and HPC jobs.
 - [Scaling and recovery](docs/scaling.md): measured baseline, cautious capacity
   estimates, batching, durable state and limits.
+- [Phase 6 evidence and limitations](docs/phase6.md): all 20 audit areas,
+  independent counts, benchmarks, source checks and the scale-test gate.
 - [Research interface](docs/phase5a.md) and [Python API](docs/phase4.md).
 - [Data evidence](docs/data_notes.md), [architecture](docs/architecture.md),
   [search semantics](docs/search_semantics.md), and [saved events](docs/saved_events.md).

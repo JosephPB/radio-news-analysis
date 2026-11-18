@@ -133,6 +133,26 @@ def test_live_exact_build_reuse(live):
     assert reused['indexed_snippets']==report['indexed_snippets']
 
 
+@pytest.mark.parametrize('failure', ['uuid', 'write_block', 'failed_count_shard'])
+def test_completed_build_reuse_rejects_invalid_snapshot(live, monkeypatch, failure):
+    backend, report = live
+    folder = Path(report['source_inputs'][0]['path']).parent
+    request = backend.client.request
+    def altered(method, path, *args, **kwargs):
+        assert path != '/_aliases', 'Invalid build must never be republished'
+        response = request(method, path, *args, **kwargs)
+        if path.endswith('/_settings') and method == 'GET':
+            settings = next(iter(response.values()))['settings']['index']
+            if failure == 'uuid':settings['uuid'] = 'replacement'
+            if failure == 'write_block':settings['blocks']['write'] = 'false'
+        if path.endswith('/_count') and failure == 'failed_count_shard':
+            response['_shards']['failed'] = 1
+        return response
+    monkeypatch.setattr(backend.client, 'request', altered)
+    with pytest.raises(ValueError, match='identity/count'):
+        ingest(backend.client, [s['path'] for s in report['source_inputs']], report['corpus_id'], work_dir=folder/'builds')
+
+
 def test_live_policy_drift_fails_before_search(live,tmp_path):
     backend,report=live
     config=copy.deepcopy(backend.client.config)

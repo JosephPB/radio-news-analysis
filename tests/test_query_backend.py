@@ -1,7 +1,7 @@
 import pytest
 from radiotalk.common import ROOT,load_json
 from radiotalk.query import validate_query
-from radiotalk.search import count_spans, successful, vector_tokens
+from radiotalk.search import SearchBackend, count_spans, successful, vector_tokens
 
 POLICY=load_json(ROOT/'config/query_policy.json')
 
@@ -35,3 +35,12 @@ def test_actual_occurrences_not_document_frequency():
 @pytest.mark.parametrize('response',[{'timed_out':True},{'_shards':{'failed':1}}, {'hits':{'total':{'value':10000,'relation':'gte'}}}])
 def test_partial_results_cannot_be_called_exact(response):
     with pytest.raises(RuntimeError):successful(response)
+
+
+@pytest.mark.parametrize('bound', ['', False, 0, '2018-10-31T16:00:00+00:60'])
+@pytest.mark.parametrize('key', ['start', 'end'])
+def test_lower_level_backend_rejects_invalid_bounds_before_network(key, bound):
+    backend = SearchBackend.__new__(SearchBackend)
+    backend.indexes = {'snippets':'unused'}
+    with pytest.raises(ValueError):
+        backend.query_body('Trump', 'snippets', **{key:bound})

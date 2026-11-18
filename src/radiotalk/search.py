@@ -73,6 +73,12 @@ class SearchBackend:
 
     def query_body(self,query,scope,*,start=None,end=None,filters=None):
         if scope not in self.indexes:raise ValueError("Invalid scope")
+        for bound in (start, end):
+            if bound is not None:
+                if not isinstance(bound, str):raise ValueError("Time bounds must be ISO timestamp strings")
+                parse_time(bound)
+        if start is not None and end is not None and parse_time(start)>=parse_time(end):
+            raise ValueError("Start must precede end")
         patterns=validate_query(query,self.policy)
         index=self.indexes[scope]
         guard_expansions(self.client,index,patterns,self.policy["limits"]["max_expanded_terms_per_wildcard"])
@@ -92,7 +98,6 @@ class SearchBackend:
             clauses.append({"term":{"show_name_missing":filters["show_name_missing"]}})
         if start:clauses.append({"range":{"segment_start_time":{"gte":iso_ns(parse_time(start))}}})
         if end:clauses.append({"range":{"max_snippet_start_time" if scope=="context" else "segment_start_time":{"lt":iso_ns(parse_time(end))}}})
-        if start and end and parse_time(start)>=parse_time(end):raise ValueError("Start must precede end")
         return {"bool":{"must":[{"query_string":{"query":query,**self.policy["query_string"]}}],"filter":clauses}}
 
     def search(self,query,scope,*,limit=10,start=None,end=None,filters=None,breakdowns=False,interval="hour"):

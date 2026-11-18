@@ -1,0 +1,1137 @@
+{
+  "phase": 6,
+  "assessment": "GO for a controlled single-user one-month scale test; month capacity unmeasured",
+  "measurement_date": "2026-11-06",
+  "closure_date": "2026-11-18",
+  "month_downloaded_or_ingested": false,
+  "existing_development_build_audit": {
+    "audit": "phase6",
+    "checked_at_utc": "2026-11-06T08:18:51.573975+00:00",
+    "platform": "macOS-26.7.2-arm64-arm-64bit",
+    "python": "3.12.14",
+    "sample_sha256": "e90a6fcc2ec78df72fde52dbc72ddddc70081dcfbbe7c7f6a78f619083bbc524",
+    "source_sha256": "5f683e4431ea7ba1a70dde2a3d76635d9289fdb61887d30dc9f925416c756395",
+    "build_hash": "4e8c19bca40989fd0a024dfd6651df15b4c8f6251f06554f3d0a1b2215961a1e",
+    "index_uuids": {
+      "snippets": "MjwvDWmKSSO-VOVvJSSapQ",
+      "context": "0Eat9wDUQNKHKMvwsh6yAg"
+    },
+    "execution_code_hash": "d460b118abba522c8a41d9f32a4a94a5ca76c0044fcbc41bcf2b667ec117c63e",
+    "engine": {
+      "distribution": "opensearch",
+      "number": "3.7.0",
+      "build_type": "tar",
+      "build_hash": "72121f014083f9ca010fd5a7da83b2ec4886027f",
+      "build_date": "2026-06-03T16:58:21Z",
+      "build_snapshot": false,
+      "lucene_version": "10.4.0",
+      "minimum_wire_compatibility_version": "2.19.0",
+      "minimum_index_compatibility_version": "2.0.0"
+    },
+    "source_records_verified": 224669,
+    "contexts_verified": 46406,
+    "empty_records": 11244,
+    "source_vocabulary_forms": 39846,
+    "archive_example_records_verified": 33,
+    "manual_examples": [
+      {
+        "reason": "repeated_trump",
+        "context_id": "edbf47f30f2e9a433ccb65ad1a4ac082d1ff3662ee2581d59999b29f039713ee",
+        "records": [
+          {
+            "content": "Kelly and said I couldn't have done this without him meaning George campaigning are they now moved to Washington in eight million dollar house a George was originally under consideration by Trump even run the Justice Department's civil division of service your solicitor general but he withdrew his name from consideration",
+            "callsign": "KABC",
+            "city": "Los Angeles",
+            "state": "CA",
+            "show_name": "The Peter Tilden Show",
+            "signature": "277c7ff5",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541008916.7,
+            "segment_end_time": 1541008932.71,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABC/17_55_33/38",
+            "_id": "e6a849b4b84e6c739bf63cad370564f424bf3bc3c4f28024c50f81411d27dd31",
+            "_line": 1301,
+            "_parent": "2018-10-31/KABC/17_55_33"
+          },
+          {
+            "content": "He turned down an offer after Trump fired James Comey according to a friend's George did not want to be part of a Justice Department that found so targeted by the president when Trump vented about the striking down to the travel ban Conway criticized Trump's approach by suggesting Trump tweets would ultimately be hurt the president's case",
+            "callsign": "KABC",
+            "city": "Los Angeles",
+            "state": "CA",
+            "show_name": "The Peter Tilden Show",
+            "signature": "9cbc3065",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541008932.71,
+            "segment_end_time": 1541008949.67,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABC/17_55_33/39",
+            "_id": "bcfc2531ee8f55465c23d6cd79fd7ea5374469ed3dd9aa6240fb86f428f2ade2",
+            "_line": 1302,
+            "_parent": "2018-10-31/KABC/17_55_33"
+          },
+          {
+            "content": "And on and on and on and he's been attacking and attacking attacking and I don't know how this couple stays together but an interesting thing when I was looking up Kellyanne Conway is past 'cause I knew it'd be talking about this what I found she was born",
+            "callsign": "KABC",
+            "city": "Los Angeles",
+            "state": "CA",
+            "show_name": "The Peter Tilden Show",
+            "signature": "0a297e87",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541008949.67,
+            "segment_end_time": 1541008962.9,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABC/17_55_33/40",
+            "_id": "dd76a88b69f4ea3b4af45c80ca8a8420d81d1cbe891d1ea9f7e77b2da0973248",
+            "_line": 1303,
+            "_parent": "2018-10-31/KABC/17_55_33"
+          },
+          {
+            "content": "In ... New Jersey which is near the famous actor race weight and what I didn't know she was abandoned by her father when she was a child and her parents divorced when she was three she was raised by your mother grandmother and two ... but",
+            "callsign": "KABC",
+            "city": "Los Angeles",
+            "state": "CA",
+            "show_name": "The Peter Tilden Show",
+            "signature": "b18c61e7",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541008962.9,
+            "segment_end_time": 1541008975.88,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABC/17_55_33/41",
+            "_id": "6381e1bf55923c8c3ae653935381fcc34a23e9941854ad2e17d68d4e6165ead0",
+            "_line": 1304,
+            "_parent": "2018-10-31/KABC/17_55_33"
+          },
+          {
+            "content": "A Nineteen Ninety two New Jersey organized crime commission report identified Conway's grandfather Jimmy the brute Dina tally as a mob associate the Philadelphia crime family he didn't reside with Congress grandmother",
+            "callsign": "KABC",
+            "city": "Los Angeles",
+            "state": "CA",
+            "show_name": "The Peter Tilden Show",
+            "signature": "508cba6b",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541008975.88,
+            "segment_end_time": 1541008989.34,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABC/17_55_33/42",
+            "_id": "fad19910d511a33605ec746ff6c5009bd94a517712bf634f5c7b37c564ae6643",
+            "_line": 1305,
+            "_parent": "2018-10-31/KABC/17_55_33"
+          },
+          {
+            "content": "Um and ... and the rest of her family and on and on about how about that that to her grandfather was ... was mobbed up she also won a pack and she won the world champion blueberry packing competition",
+            "callsign": "KABC",
+            "city": "Los Angeles",
+            "state": "CA",
+            "show_name": "The Peter Tilden Show",
+            "signature": "899a351e",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541008989.34,
+            "segment_end_time": 1541009002.18,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABC/17_55_33/43",
+            "_id": "e5faffd5f7e6edbd5cffb9cc3d9479ee51da72b8e1f595c98ee8d5b5216a03a1",
+            "_line": 1306,
+            "_parent": "2018-10-31/KABC/17_55_33"
+          },
+          {
+            "content": "Or in in New Jersey and it was the blueberry princess also in New Jersey so a little background on her but man I don't know how in this world today",
+            "callsign": "KABC",
+            "city": "Los Angeles",
+            "state": "CA",
+            "show_name": "The Peter Tilden Show",
+            "signature": "8112e7a7",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541009002.18,
+            "segment_end_time": 1541009011.94,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABC/17_55_33/44",
+            "_id": "0a252cd4f92d49a8e1ad01de7b86e3f00000edba1645116293355354ee05e84b",
+            "_line": 1307,
+            "_parent": "2018-10-31/KABC/17_55_33"
+          },
+          {
+            "content": "George calmly goes on and attacks the president consistently on the optics of that when Kellyanne Conway is standing out there and she actually said last time it happened I only get the quote about why she's so mad at him for tweeting ...",
+            "callsign": "KABC",
+            "city": "Los Angeles",
+            "state": "CA",
+            "show_name": "The Peter Tilden Show",
+            "signature": "d82d9e1c",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541009011.94,
+            "segment_end_time": 1541009026.55,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABC/17_55_33/45",
+            "_id": "2b0957bb00d7e4ef13faf8af9b4ebc6d6913de03b4b0956c6de13d3573b5116d",
+            "_line": 1308,
+            "_parent": "2018-10-31/KABC/17_55_33"
+          }
+        ]
+      },
+      {
+        "reason": "neighbor_negates_context",
+        "context_id": "6760674bb174a1865246b53cddd75ca0ce73b364b41348112a37e90edb1f22f2",
+        "records": [
+          {
+            "content": "And ... they have a New Year's not your friend [noise] or North Dakota tribes",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "95c58ae2",
+            "studio_or_telephone": "S",
+            "guessed_gender": "F",
+            "segment_start_time": 1541001943.18,
+            "segment_end_time": 1541001948.59,
+            "speaker_id": "S11",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/32",
+            "_id": "455ea8898c29c268e20105b11c6af2e865f31fe81412179a454d8ce3477d15e6",
+            "_line": 3180,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          },
+          {
+            "content": "In race against time to to provide new voter IDs after the law is upheld this is of course just got [noise] a health if you can give money go help on the ground if you panned the Standing Rock and other",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "1c21ac3a",
+            "studio_or_telephone": "S",
+            "guessed_gender": "F",
+            "segment_start_time": 1541001948.59,
+            "segment_end_time": 1541001962.74,
+            "speaker_id": "S41",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/33",
+            "_id": "0fe6d7402be9a2e40a60aa4307a82d96ff5e4fee3f33f3da4493440919f207e7",
+            "_line": 3181,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          },
+          {
+            "content": "Tribes there are trying to uh and they're obviously trying to get people to write id since you know they don't have a dry up yo boxes like um one activist there said voter suppression is a very real thing but it's a testament to the power of the boat that they're trying so hard to suppress it when you suppress the people they rise up",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "085d4cf6",
+            "studio_or_telephone": "S",
+            "guessed_gender": "F",
+            "segment_start_time": 1541001962.74,
+            "segment_end_time": 1541001979.89,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/34",
+            "_id": "ad62180472913a3ff60b723cf94cb9abee75f1a1eaae8662db4fcce3c526e93f",
+            "_line": 3182,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          },
+          {
+            "content": "The price up [noise] I agree",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "9adb6c2c",
+            "studio_or_telephone": "S",
+            "guessed_gender": "F",
+            "segment_start_time": 1541001979.89,
+            "segment_end_time": 1541001982.39,
+            "speaker_id": "S11",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/35",
+            "_id": "e00a27757ef27d4f2ef5bd1c0bdcfe843dab1c0cc544bd586c74a2b03eadd9a8",
+            "_line": 3183,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          },
+          {
+            "content": "I agree I'm hoping the oldest is voter suppression makes people so mad whether it's in Georgia Texas on North Dakota Indiana right",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "0e2eb461",
+            "studio_or_telephone": "S",
+            "guessed_gender": "F",
+            "segment_start_time": 1541001982.39,
+            "segment_end_time": 1541001990.46,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/36",
+            "_id": "3913adbeb94fd06beeb97a71c3dc9cf43ca749f624797e2d815c4644c2e862c1",
+            "_line": 3184,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          },
+          {
+            "content": "We are not afraid of the other side voting that's the difference between the both sides argument and the IQ above terrified of its voting we've got audio about",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "0db84a53",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541001990.46,
+            "segment_end_time": 1541001997.51,
+            "speaker_id": "S44",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/37",
+            "_id": "dbdb7c5548a344107657f049462cca23cd5d22be62d1b0280c04c1dc07d6c2a9",
+            "_line": 3185,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          },
+          {
+            "content": "Thank you thank you yes Louis terrified you might get my exercise their right to vote rule that'd be Halloween or become educated that was ... nightmare oh Trump is a given his two doors meant up for the second time to the wrong candidate somewhere in Canada",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "97e5744b",
+            "studio_or_telephone": "S",
+            "guessed_gender": "F",
+            "segment_start_time": 1541001997.51,
+            "segment_end_time": 1541002013.8,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/38",
+            "_id": "b4d6c749b9d4456e9a61c558c524af074f012d9247f811787fad1f4a406b14ac",
+            "_line": 3186,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          },
+          {
+            "content": "A Trump delivered its total endorsement not the Republican lawmakers seeking ... election and the twelfth district of the Buckeye State of Ohio but to a a guy from British Columbia where to go to Tony ...",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "557fb7f8",
+            "studio_or_telephone": "S",
+            "guessed_gender": "F",
+            "segment_start_time": 1541002013.8,
+            "segment_end_time": 1541002025.32,
+            "speaker_id": "S10",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/39",
+            "_id": "19ef2e9569ed1d5b857f763383e2944cc3185938b7b8c511ed951ad6c0103a73",
+            "_line": 3187,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          },
+          {
+            "content": "[noise] yes so pleased by all means vote for the only guy in British Columbia and also",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "05fa11a1",
+            "studio_or_telephone": "S",
+            "guessed_gender": "F",
+            "segment_start_time": 1541002025.32,
+            "segment_end_time": 1541002032.46,
+            "speaker_id": "S31",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/40",
+            "_id": "4723140075b386aa31ff26b38bf4fecce9afa30b28fe13a0c11425f1e22d5057",
+            "_line": 3188,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          },
+          {
+            "content": "[noise] [laughter]",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "3ad9572b",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541002032.46,
+            "segment_end_time": 1541002037.49,
+            "speaker_id": "S14",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/41",
+            "_id": "7484403f4da4f5fba8f611f634708ef005faf68762f42cdcb0eaac3ade85bb19",
+            "_line": 3189,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          },
+          {
+            "content": "Okay I'm ... I'm a cardio in",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "d9a1fca8",
+            "studio_or_telephone": "S",
+            "guessed_gender": "F",
+            "segment_start_time": 1541002037.49,
+            "segment_end_time": 1541002041.06,
+            "speaker_id": "S63",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/42",
+            "_id": "04c02db65e397fc2c33e2f694e83d6246d0d632eb00d5e2fac6026703dd5b902",
+            "_line": 3190,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          },
+          {
+            "content": "... San jose hello hello how are you good go ahead oh you do any good go ahead",
+            "callsign": "KABQ",
+            "city": "Albuquerque",
+            "state": "NM",
+            "show_name": "The Thom Hartmann Program",
+            "signature": "78b0fbd7",
+            "studio_or_telephone": "S",
+            "guessed_gender": "F",
+            "segment_start_time": 1541002041.06,
+            "segment_end_time": 1541002048.27,
+            "speaker_id": "S64",
+            "audio_chunk_id": "2018-10-31/KABQ/16_00_51/43",
+            "_id": "098f1dae5f4653f0abce5832551095f818d1b1fa080873b646a81eb450a17b6b",
+            "_line": 3191,
+            "_parent": "2018-10-31/KABQ/16_00_51"
+          }
+        ]
+      },
+      {
+        "reason": "cross_snippet_election_day",
+        "context_id": "debbfbfbb58818a236cea7f88d806e7c00ee558f9c8888e627b81aecd8432f27",
+        "records": [
+          {
+            "content": "See ... read it never went by employees in the U.S try it now for free at ... dot com slash free that zip recruiter dot com slash free the smartest way to hire me to understand the reading of hiring factor that we went out to reduce",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "7fe88673",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016002.0,
+            "segment_end_time": 1541016013.94,
+            "speaker_id": "S0",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/0",
+            "_id": "060c31961b9180c5b9ad8a1f1bdca444cab5ee4bd3c2d263a52e7c02782e38ec",
+            "_line": 181638,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "The Sean Hannity show rolls on across the basin right here on AM nine twenty K V E L news talk sports",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "bd851f77",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016013.94,
+            "segment_end_time": 1541016021.98,
+            "speaker_id": "S3",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/1",
+            "_id": "9cea636cd71176f0ef1f8e55d7eaeb14c80bd89df53959ff06f53fe9badbd76e",
+            "_line": 181639,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "One of her point five and am nice wanting to talk about where the patient comes to talk news starts now",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "46ce05b7",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016021.98,
+            "segment_end_time": 1541016032.17,
+            "speaker_id": "S4",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/2",
+            "_id": "3082ed27182e8d8ddb9b1e660e42ecaa7c8f87fd8c043030f3a8169fcd63d12c",
+            "_line": 181640,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "[noise]",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "58cd5b2a",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016032.17,
+            "segment_end_time": 1541016035.15,
+            "speaker_id": "S22",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/3",
+            "_id": "a22dc184646eccc37a0a6393112e555c69c1b181085b4961fdfc109dbc7a5646",
+            "_line": 181641,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "He's just our from town hold on come on by Washington we don't do stunts and this departments",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "db32c1dc",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016036.48,
+            "segment_end_time": 1541016042.11,
+            "speaker_id": "S22",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/4",
+            "_id": "caa91293531eebcb2232c0bc9c179771ad2a3c4fdd21951bf4ebd2f6661940e1",
+            "_line": 181642,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "That's defense secretary Jim Mattis rejecting suggestions from reporters moved to spend thousands of active duty troops to the southwest border is nothing more than empty gesture were there and support of the secretary of homeland security meanwhile constitutional scholars coming out in support of the Trump White house for reconsidering the application of the fourteenth amendment a hundred",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "f1f17cc5",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016042.11,
+            "segment_end_time": 1541016060.36,
+            "speaker_id": "S15",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/5",
+            "_id": "4cbc3c3445dc9b44dcf7ac088033a7067a1def807cf2432f4b39b3ff464f9267",
+            "_line": 181643,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "And fifty years ago when the fourteenth amendment was ratified there were no illegal aliens",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "24fed9b0",
+            "studio_or_telephone": "T",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016060.36,
+            "segment_end_time": 1541016066.21,
+            "speaker_id": "S8",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/6",
+            "_id": "58e8482668c95f244e9c15dd3489b13a419cbc4e1b4eb5ff9ca255d9904f8f59",
+            "_line": 181644,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "And that's why market Korea with the center for Immigration Studies says it makes no sense to take an amendment that was meant to screw the rights of fried us slaves would apply to those who cross the border illegally something was up until the Nineteen sixties President Trump says the financial markets will drop of Democrats do well on election",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "de6be84a",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016066.21,
+            "segment_end_time": 1541016082.81,
+            "speaker_id": "S15",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/7",
+            "_id": "fa6be5be6acc85719eb8a052d50416cd5e15c1187403155661330f69d15ea123",
+            "_line": 181645,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "Day at a White House event touting job creation and a strong economy the president warned of the tough times could be around the corner",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "6cf63e8c",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016082.81,
+            "segment_end_time": 1541016090.11,
+            "speaker_id": "S11",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/8",
+            "_id": "7edf2aa5c6439c4a88e791b470752927811153735b93469dbd29348afb279ff3",
+            "_line": 181646,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "In the midterms for some reason don't do so well for Republicans I think you're all going to lose a lot of money",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "a678e79b",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016090.11,
+            "segment_end_time": 1541016095.87,
+            "speaker_id": "S12",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/9",
+            "_id": "224dbd23951585ce16126337785e72cbd6a9884bb4c6988becc5dcdcad0fe7c8",
+            "_line": 181647,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "But he predicted continued growth of Republicans do well in the midterms",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "2a90bb01",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016095.87,
+            "segment_end_time": 1541016100.12,
+            "speaker_id": "S11",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/10",
+            "_id": "0c5c1a632494f45105f7b831b6c5d36c749d91fe66a20766f1123b87800baba9",
+            "_line": 181648,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "If it comes out good I think the market's gonna continue to go through a period that like we've never seen before",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "5bf2bf37",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016100.12,
+            "segment_end_time": 1541016106.08,
+            "speaker_id": "S12",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/11",
+            "_id": "6e3ba438c6bd7f66e097ed0d26019550d5e3acd589a21151ef56966277933980",
+            "_line": 181649,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          },
+          {
+            "content": "... and the White House U.S companies that are two hundred and twenty seven thousand jobs this month",
+            "callsign": "KVEL",
+            "city": "Vernal",
+            "state": "UT",
+            "signature": "118f323b",
+            "studio_or_telephone": "S",
+            "guessed_gender": "M",
+            "segment_start_time": 1541016106.08,
+            "segment_end_time": 1541016111.24,
+            "speaker_id": "S15",
+            "audio_chunk_id": "2018-10-31/KVEL/20_00_02/12",
+            "_id": "c6145cc6fb59e350f9863e1167db1a33ff90ea53f6ad2a590f8d6f149fb3bfeb",
+            "_line": 181650,
+            "_parent": "2018-10-31/KVEL/20_00_02"
+          }
+        ]
+      }
+    ],
+    "queries": [
+      {
+        "query": "Trump",
+        "matching_snippet_count": 7212,
+        "matching_context_count": 4634,
+        "snippets_in_matching_contexts_count": 40930,
+        "occurrence_counts": {
+          "matching_snippets": {
+            "trump": 8554
+          },
+          "matching_contexts": {
+            "trump": 8554
+          },
+          "snippets_in_matching_contexts": {
+            "trump": 8554
+          }
+        },
+        "complete_analysis_seconds": [
+          7.09333970802254,
+          5.6550117079750635,
+          5.708662916003959
+        ],
+        "analysis_median_seconds": 5.708662916003959,
+        "document_search_pair_seconds": [
+          0.052938709006411955,
+          0.02124041601200588,
+          0.01676541700726375
+        ],
+        "csv_aggregate_rows": 2862,
+        "document_search_pair_median_seconds": 0.02124041601200588
+      },
+      {
+        "query": "\"Donald Trump\"",
+        "matching_snippet_count": 975,
+        "matching_context_count": 850,
+        "snippets_in_matching_contexts_count": 7918,
+        "occurrence_counts": {
+          "matching_snippets": {
+            "phrase": 1024
+          },
+          "matching_contexts": {
+            "phrase": 1024
+          },
+          "snippets_in_matching_contexts": {
+            "phrase": 1024
+          }
+        },
+        "complete_analysis_seconds": [
+          1.0188175830116961,
+          0.9851274169923272,
+          1.0188627500028815
+        ],
+        "analysis_median_seconds": 1.0188175830116961,
+        "document_search_pair_seconds": [
+          0.05001170898322016,
+          0.0158175420074258,
+          0.01970025000628084
+        ],
+        "csv_aggregate_rows": 2322,
+        "document_search_pair_median_seconds": 0.01970025000628084
+      },
+      {
+        "query": "Trump OR president",
+        "matching_snippet_count": 11547,
+        "matching_context_count": 6398,
+        "snippets_in_matching_contexts_count": 55455,
+        "occurrence_counts": {
+          "matching_snippets": {
+            "trump": 8554,
+            "president": 8090
+          },
+          "matching_contexts": {
+            "trump": 8554,
+            "president": 8090
+          },
+          "snippets_in_matching_contexts": {
+            "trump": 8554,
+            "president": 8090
+          }
+        },
+        "complete_analysis_seconds": [
+          9.47194720801781,
+          9.798520582990022,
+          10.560100709000835
+        ],
+        "analysis_median_seconds": 9.798520582990022,
+        "document_search_pair_seconds": [
+          0.025589416996808723,
+          0.023850291006965563,
+          0.02176791601232253
+        ],
+        "csv_aggregate_rows": 4380,
+        "document_search_pair_median_seconds": 0.023850291006965563
+      },
+      {
+        "query": "Trump AND border",
+        "matching_snippet_count": 311,
+        "matching_context_count": 530,
+        "snippets_in_matching_contexts_count": 5106,
+        "occurrence_counts": {
+          "matching_snippets": {
+            "trump": 318,
+            "border": 338
+          },
+          "matching_contexts": {
+            "trump": 831,
+            "border": 1032
+          },
+          "snippets_in_matching_contexts": {
+            "trump": 831,
+            "border": 1032
+          }
+        },
+        "complete_analysis_seconds": [
+          0.8133117500110529,
+          0.7785666249983478,
+          0.8247996249992866
+        ],
+        "analysis_median_seconds": 0.8133117500110529,
+        "document_search_pair_seconds": [
+          0.05349724998814054,
+          0.023062124993884936,
+          0.027375125006074086
+        ],
+        "csv_aggregate_rows": 3201,
+        "document_search_pair_median_seconds": 0.027375125006074086
+      },
+      {
+        "query": "(Trump OR president) AND border NOT Canada",
+        "matching_snippet_count": 602,
+        "matching_context_count": 832,
+        "snippets_in_matching_contexts_count": 7827,
+        "occurrence_counts": {
+          "matching_snippets": {
+            "trump": 318,
+            "border": 690
+          },
+          "matching_contexts": {
+            "trump": 827,
+            "border": 1631
+          },
+          "snippets_in_matching_contexts": {
+            "trump": 827,
+            "border": 1631
+          }
+        },
+        "complete_analysis_seconds": [
+          1.2251505000167526,
+          1.1611404159921221,
+          1.1504236250184476
+        ],
+        "analysis_median_seconds": 1.1611404159921221,
+        "document_search_pair_seconds": [
+          0.025522040989017114,
+          0.021914583019679412,
+          0.0235815409978386
+        ],
+        "csv_aggregate_rows": 3389,
+        "document_search_pair_median_seconds": 0.0235815409978386
+      },
+      {
+        "query": "\"election day\"",
+        "matching_snippet_count": 749,
+        "matching_context_count": 702,
+        "snippets_in_matching_contexts_count": 6648,
+        "occurrence_counts": {
+          "matching_snippets": {
+            "phrase": 794
+          },
+          "matching_contexts": {
+            "phrase": 800
+          },
+          "snippets_in_matching_contexts": {
+            "phrase": 794
+          }
+        },
+        "complete_analysis_seconds": [
+          1.1230266249913257,
+          0.9567856249923352,
+          0.8696887079859152
+        ],
+        "analysis_median_seconds": 0.9567856249923352,
+        "document_search_pair_seconds": [
+          0.029787750012474135,
+          0.01444704199093394,
+          0.019916042016120628
+        ],
+        "csv_aggregate_rows": 2274,
+        "document_search_pair_median_seconds": 0.019916042016120628
+      },
+      {
+        "query": "elect*",
+        "matching_snippet_count": 6476,
+        "matching_context_count": 4615,
+        "snippets_in_matching_contexts_count": 41583,
+        "occurrence_counts": {
+          "matching_snippets": {
+            "prefix": 7244
+          },
+          "matching_contexts": {
+            "prefix": 7244
+          },
+          "snippets_in_matching_contexts": {
+            "prefix": 7244
+          }
+        },
+        "complete_analysis_seconds": [
+          6.469209250004496,
+          5.230805583996698,
+          5.033254499983741
+        ],
+        "analysis_median_seconds": 5.230805583996698,
+        "document_search_pair_seconds": [
+          0.11843895900528878,
+          0.032665166014339775,
+          0.020253208000212908
+        ],
+        "csv_aggregate_rows": 2958,
+        "document_search_pair_median_seconds": 0.032665166014339775
+      },
+      {
+        "query": "zzzznonexistentphase6",
+        "matching_snippet_count": 0,
+        "matching_context_count": 0,
+        "snippets_in_matching_contexts_count": 0,
+        "occurrence_counts": {
+          "matching_snippets": {
+            "absent": 0
+          },
+          "matching_contexts": {
+            "absent": 0
+          },
+          "snippets_in_matching_contexts": {
+            "absent": 0
+          }
+        },
+        "complete_analysis_seconds": [
+          0.0445099999778904,
+          0.04466383298859,
+          0.04388558299979195
+        ],
+        "analysis_median_seconds": 0.0445099999778904,
+        "document_search_pair_seconds": [
+          0.045372916996711865,
+          0.00926766701741144,
+          0.008134832984069362
+        ],
+        "csv_aggregate_rows": 6,
+        "document_search_pair_median_seconds": 0.00926766701741144
+      }
+    ],
+    "benchmark_method": "Sequential warm development node; no cache flush; complete API with one excerpt per population and default 60s expansion; document-only pair includes full metadata aggregations; no concurrency or month extrapolation."
+  },
+  "fresh_sample_build": {
+    "status": "complete",
+    "build_id": "b1d5ad6ee69453aa",
+    "build_hash": "b1d5ad6ee69453aa8678b0a6e123b4874689a563ba12ff7a3b014afed7d74194",
+    "corpus_id": "oct31-dev-v1",
+    "physical_indexes": [
+      "rt_phase6_dev_snippets--oct31-dev-v1--b1d5ad6ee69453aa",
+      "rt_phase6_dev_context--oct31-dev-v1--b1d5ad6ee69453aa"
+    ],
+    "aliases": [
+      "rt_phase6_dev_snippets",
+      "rt_phase6_dev_context"
+    ],
+    "source_inputs": [
+      {
+        "path": "/Users/er26343/Documents/radio_topic_analysis/data/dev_sample.jsonl",
+        "input_sha256": "e90a6fcc2ec78df72fde52dbc72ddddc70081dcfbbe7c7f6a78f619083bbc524",
+        "input_bytes": 97325521,
+        "source_object_sha256": "5f683e4431ea7ba1a70dde2a3d76635d9289fdb61887d30dc9f925416c756395",
+        "source_uri": "s3://radio-talk/v1.0/monthly/2018_10.json.gz",
+        "source_release": "v1.0",
+        "layout": "sample",
+        "source_lines": "/Users/er26343/Documents/radio_topic_analysis/data/dev_sample.jsonl.lines.txt",
+        "coverage": [
+          "2018-10-31T16:00:00+00:00",
+          "2018-11-01T00:00:00+00:00"
+        ],
+        "expected_records": 224669,
+        "input_manifest_sha256": "093a8d88586f1a710415285854aca14ca910284f441bd2009bcf66a289c418aa"
+      }
+    ],
+    "engine": {
+      "distribution": "opensearch",
+      "number": "3.7.0",
+      "build_type": "tar",
+      "build_hash": "72121f014083f9ca010fd5a7da83b2ec4886027f",
+      "build_date": "2026-06-03T16:58:21Z",
+      "build_snapshot": false,
+      "lucene_version": "10.4.0",
+      "minimum_wire_compatibility_version": "2.19.0",
+      "minimum_index_compatibility_version": "2.0.0"
+    },
+    "policy_sha256": "ff84024076a560ff1a8442c1151ca53f49679a82866ded176aeccc177d366b1d",
+    "query_policy_sha256": "0d65cae0b0db4a9bf4ebb0d9de18d61f6cf623f1b3da783fe32ec2aa45dc794b",
+    "mapping_sha256": [
+      "60882b1465b4f003b0945015f29f237e194b3fc5feec0f0b19131e68952237ae",
+      "66eef6f04624642736f1286a44d3ae3d5a6ee77cb3386e179e82d2c47b58b427"
+    ],
+    "code_hash": "e0151137dbbc5a037de0327f990c9c04df744b3c44bf60a06b638f1ceb2b6290",
+    "code_commit": "34fbe6e53b47982a7ad791b3a6ee4ea4fb7629d8",
+    "code_worktree_dirty": true,
+    "indexed_snippets": 224669,
+    "indexed_contexts": 46406,
+    "quarantined": 0,
+    "break_after_counts": {
+      "span_cap": 8281,
+      "gap": 9360,
+      "partition_end": 10700,
+      "empty_content": 18062,
+      "metadata": 3
+    },
+    "elapsed_seconds": 64.749998083018,
+    "validate_stage_seconds": 6.272538750024978,
+    "stage_bytes": 513351680,
+    "ingest_process_max_rss_bytes": 112787456,
+    "index_sizes_bytes": {
+      "rt_phase6_dev_snippets--oct31-dev-v1--b1d5ad6ee69453aa": 264455780,
+      "rt_phase6_dev_context--oct31-dev-v1--b1d5ad6ee69453aa": 183756239
+    },
+    "index_uuids": {
+      "rt_phase6_dev_snippets--oct31-dev-v1--b1d5ad6ee69453aa": "x-y346JYSaqJ76wGnpih4Q",
+      "rt_phase6_dev_context--oct31-dev-v1--b1d5ad6ee69453aa": "1JwdEIgWRZucanioICZtLg"
+    }
+  },
+  "fresh_sample_verification": {
+    "audit": "phase6",
+    "checked_at_utc": "2026-11-06T08:49:35.544584+00:00",
+    "platform": "macOS-26.7.2-arm64-arm-64bit",
+    "python": "3.12.14",
+    "sample_sha256": "e90a6fcc2ec78df72fde52dbc72ddddc70081dcfbbe7c7f6a78f619083bbc524",
+    "source_sha256": "5f683e4431ea7ba1a70dde2a3d76635d9289fdb61887d30dc9f925416c756395",
+    "build_hash": "b1d5ad6ee69453aa8678b0a6e123b4874689a563ba12ff7a3b014afed7d74194",
+    "index_uuids": {
+      "snippets": "x-y346JYSaqJ76wGnpih4Q",
+      "context": "1JwdEIgWRZucanioICZtLg"
+    },
+    "execution_code_hash": "d460b118abba522c8a41d9f32a4a94a5ca76c0044fcbc41bcf2b667ec117c63e",
+    "engine": {
+      "distribution": "opensearch",
+      "number": "3.7.0",
+      "build_type": "tar",
+      "build_hash": "72121f014083f9ca010fd5a7da83b2ec4886027f",
+      "build_date": "2026-06-03T16:58:21Z",
+      "build_snapshot": false,
+      "lucene_version": "10.4.0",
+      "minimum_wire_compatibility_version": "2.19.0",
+      "minimum_index_compatibility_version": "2.0.0"
+    },
+    "source_records_verified": 224669,
+    "contexts_verified": 46406,
+    "empty_records": 11244,
+    "source_vocabulary_forms": 39846,
+    "archive_example_records_verified": 33,
+    "benchmark_method": "Sequential warm development node; no cache flush; complete API with one excerpt per population and default 60s expansion; document-only pair includes full metadata aggregations; no concurrency or month extrapolation."
+  },
+  "fresh_sample_query_counts_identical": true,
+  "completed_build_reused": true,
+  "reuse_fault_injection": [
+    {
+      "failure": "uuid",
+      "implementation": "before",
+      "outcome": "would_republish_invalid_snapshot"
+    },
+    {
+      "failure": "uuid",
+      "implementation": "after",
+      "outcome": "Existing build failed identity/count validation"
+    },
+    {
+      "failure": "write_block",
+      "implementation": "before",
+      "outcome": "would_republish_invalid_snapshot"
+    },
+    {
+      "failure": "write_block",
+      "implementation": "after",
+      "outcome": "Existing build failed identity/count validation"
+    },
+    {
+      "failure": "count_shard",
+      "implementation": "before",
+      "outcome": "would_republish_invalid_snapshot"
+    },
+    {
+      "failure": "count_shard",
+      "implementation": "after",
+      "outcome": "Existing build failed identity/count validation"
+    }
+  ],
+  "manual_id_restricted_query_checks": [
+    {
+      "reason": "repeated_trump",
+      "query": "Trump",
+      "source_line": 1302,
+      "counts": {
+        "snippets": 1,
+        "context": 1
+      }
+    },
+    {
+      "reason": "cross_snippet_election_day",
+      "query": "\"election day\"",
+      "source_line": 181645,
+      "counts": {
+        "snippets": 0,
+        "context": 1
+      }
+    },
+    {
+      "reason": "neighbor_negates_context",
+      "query": "Trump NOT Canada",
+      "source_line": 3187,
+      "counts": {
+        "snippets": 1,
+        "context": 0
+      }
+    }
+  ],
+  "browser_exports": {
+    "request_sha256": "39b6aa35ff3672fab21ccb40d5bfc9e34d83354f2835bcb87505e56443018c9b",
+    "counts": [
+      311,
+      530,
+      5106
+    ],
+    "occurrence_counts": {
+      "matching_snippets": {
+        "term_1": 318,
+        "term_2": 338
+      },
+      "matching_contexts": {
+        "term_1": 831,
+        "term_2": 1032
+      },
+      "snippets_in_matching_contexts": {
+        "term_1": 831,
+        "term_2": 1032
+      }
+    },
+    "aggregate_rows": 3201,
+    "excerpt_rows": 5,
+    "files": {
+      "radiotalk-39b6aa35ff36 (1).json": {
+        "bytes": 991484,
+        "sha256": "d04f4bc43535fd5b6f1cb6a44a5fd0823d1d83140effcce2784e4887ae96b877"
+      },
+      "radiotalk-39b6aa35ff36-aggregates (1).csv": {
+        "bytes": 911592,
+        "sha256": "aaa774b0e8423d17e867c7c893945633bc95da544af6e437b507cb66bdd24587"
+      },
+      "radiotalk-39b6aa35ff36-context-excerpts.csv": {
+        "bytes": 16270,
+        "sha256": "27d97e6082b79dda858a7d7110f570a823a4f85ab09fde7874464f96701887bd"
+      }
+    }
+  },
+  "cleanup": {
+    "checked_at_utc": "2026-11-18T17:31:49.974529+00:00",
+    "deleted_audit_indexes": [
+      "rt_phase6_dev_snippets--oct31-dev-v1--b1d5ad6ee69453aa",
+      "rt_phase6_dev_context--oct31-dev-v1--b1d5ad6ee69453aa"
+    ],
+    "preserved_development_indexes": {
+      "snippets": {
+        "index": "radiotalk_snippets--oct31-dev-v1--4e8c19bca40989fd",
+        "uuid": "MjwvDWmKSSO-VOVvJSSapQ",
+        "count": 224669
+      },
+      "context": {
+        "index": "radiotalk_context--oct31-dev-v1--4e8c19bca40989fd",
+        "uuid": "0Eat9wDUQNKHKMvwsh6yAg",
+        "count": 46406
+      }
+    }
+  },
+  "tests": {
+    "baseline_live_passed": 332,
+    "fresh_environment_live_passed": 346,
+    "fresh_environment_live_skipped": 0,
+    "offline_passed": 275,
+    "offline_optional_skipped": 71,
+    "fresh_environment": "Python 3.12.14, pip 26.0.1, requirements-dev.lock, editable .[ui] without dependency resolution/build isolation",
+    "pip_check": "No broken requirements found",
+    "closure_live_rerun": {
+      "date": "2026-11-18",
+      "passed": 346,
+      "skipped": 0,
+      "elapsed_seconds": 63.08,
+      "log_sha256": "fce597e4d76ccc1a77174b6f0ed26fe24822e605dd1992b6f4bd946ea3a23806"
+    }
+  },
+  "evidence_files": {
+    "data/phase6/audit.json": {
+      "bytes": 33890,
+      "sha256": "514ded9974aeea8636d0e56164f44470228c708cf0d8939733984f4843abd8d9"
+    },
+    "data/phase6/rebuild-audit/audit.json": {
+      "bytes": 32971,
+      "sha256": "25c5bafe3502d3e6de4012f884dd5c206f54cea70afd45fe9ae58ce72c7c4bf4"
+    },
+    "data/phase6/builds/b1d5ad6ee69453aa/build.json": {
+      "bytes": 2857,
+      "sha256": "eef4e8fa654573302dd7753aae203ad20347c397a12cb221034ef82719ba8646"
+    },
+    "data/phase6/reuse.json": {
+      "bytes": 2875,
+      "sha256": "f1b276553416baf1f11ecdc3529361fdab615b4d6bbe8084eb1c943954e1361a"
+    },
+    "data/phase6/reuse-fault-injection.json": {
+      "bytes": 757,
+      "sha256": "786caa9b7726471e45138232695f4a3041145ca18ef21b2a59fab73ed179f59e"
+    },
+    "data/phase6/manual-query-checks.json": {
+      "bytes": 499,
+      "sha256": "29779d6ac4f0acf0d40650251a28594bd0d319b3123393034c59425a58ca7ae8"
+    },
+    "data/phase6/browser_exports.json": {
+      "bytes": 952,
+      "sha256": "169c3386ef471d5b8f22468d4bc38016f8f43ab5af8e74a6762c329bf551e1b1"
+    },
+    "data/phase6/browser-audit.png": {
+      "bytes": 70015,
+      "sha256": "0db7e938cb19a63ada19c7702301b91150e52d9653a7f2a4d1532c7722073d89"
+    },
+    "data/phase6/cleanup.json": {
+      "bytes": 565,
+      "sha256": "02fa622185768fecb3c61b427d3f78dc117e88db5537a95663e541b857109622"
+    }
+  },
+  "audit_script_sha256": "c58212d13daa8b5b59cd28c8bb4e07046254d3a5e59d43028b9fc8b8b4aabd75"
+}

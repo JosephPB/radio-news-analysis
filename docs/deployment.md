@@ -480,3 +480,13 @@ syntax, links/paths and the complete Mac test suite: **332 passed**, including
 real-sample, live-backend and Streamlit integration tests. Linux service, systemd and
 HPC examples require site administrator review and were not deployed. Official
 policies/artifact availability were checked on 2026-11-06; confirm them before use.
+
+## Phase 6 installation and reuse verification
+
+The [independent audit](phase6.md) installed this lock and editable UI package in a
+fresh Python 3.12 environment on the existing Mac, passed `pip check`, and ran all
+346 tests successfully. It reused the installed native engine; Linux/HPC and fresh
+engine installation remain unverified. Completed-build reuse now also checks the
+recorded index UUIDs, completed-build write blocks, and failed count shards before
+republishing. Recreated indexes with copied metadata are not the original build;
+restore/rebuild deliberately rather than editing a manifest to bypass the checks.
