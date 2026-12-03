@@ -18,7 +18,7 @@ from scripts import run_monthly_corpus as runner
 
 
 @pytest.mark.integration
-def test_monthly_runner_and_cross_month_search(tmp_path, monkeypatch):
+def test_monthly_runner_and_cross_month_search(tmp_path, monkeypatch, capsys):
     endpoint = os.environ.get('RADIOTALK_OPENSEARCH_TEST_CONFIG')
     if not endpoint:
         pytest.skip('Set RADIOTALK_OPENSEARCH_TEST_CONFIG for the monthly end-to-end test')
@@ -57,8 +57,12 @@ def test_monthly_runner_and_cross_month_search(tmp_path, monkeypatch):
     monkeypatch.setattr(runner, 'inventory', lambda: inventory)
     monkeypatch.setattr(runner, 'month_config', scoped_config)
     downloads = []
+    progress = []
 
     def download(month, destination, *, expected):
+        progress.append(capsys.readouterr().out)
+        assert progress[-1].splitlines()[-1] == f'{month}: downloading {month}.json.gz'
+        assert f'({month})' in progress[-1]
         assert expected == inventory[f'v1.0/monthly/{month}.json.gz']
         if downloads:
             assert load_json(next((args.work_dir / downloads[-1]).glob('*/build.json')))['status'] == 'complete'
@@ -74,6 +78,16 @@ def test_monthly_runner_and_cross_month_search(tmp_path, monkeypatch):
     try:
         original = ingest(client, [october], 'oct-test', work_dir=args.october_builds)
         runner.run(args)
+        progress.append(capsys.readouterr().out)
+        banners = [line for line in ''.join(progress).splitlines() if '/6]' in line]
+        assert banners == [
+            '[1/6] October 2018 (2018_10)',
+            '[2/6] November 2018 (2018_11)',
+            '[3/6] December 2018 (2018_12)',
+            '[4/6] January 2019 (2019_1)',
+            '[5/6] February 2019 (2019_2)',
+            '[6/6] March 2019 (2019_3)',
+        ]
         assert downloads == list(runner.MONTHS[1:])
         assert not list(args.work_dir.glob('*/*/sort.sqlite'))
         assert list(args.october_builds.glob('*/sort.sqlite'))

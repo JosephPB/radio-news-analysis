@@ -1,5 +1,6 @@
 """Download and index one RadioTalk month at a time and publish a pinned search profile."""
 import argparse
+from calendar import month_name
 from copy import deepcopy
 import fcntl
 from pathlib import Path
@@ -85,7 +86,9 @@ def run(args):
     Client(admin).version()
     listing = inventory()
     members = []
-    for month in MONTHS:
+    for position, month in enumerate(MONTHS, 1):
+        year, number = month.split('_')
+        print(f'[{position}/{len(MONTHS)}] {month_name[int(number)]} {year} ({month})', flush=True)
         october = month == MONTHS[0]
         path = args.data_dir / f'{month}.json.gz'
         size, etag = listing[f'v1.0/monthly/{month}.json.gz']
@@ -96,9 +99,10 @@ def run(args):
             manifest, report = read_month_report(folder)
         else:
             manifest, report = None, None
-        if october and (not report or report['status'] != 'complete'):
+        already_indexed = report is not None and report['status'] == 'complete'
+        if october and not already_indexed:
             raise ValueError('Finish the existing October build before adding further months')
-        if not report or report['status'] != 'complete':
+        if not already_indexed:
             if report and not args.resume:
                 raise ValueError(f'{month}: prior build is {report["status"]}; review it, then use --resume')
             remaining = shutil.disk_usage(args.work_dir).free
@@ -106,13 +110,14 @@ def run(args):
                 raise ValueError(f'{month}: {remaining / GIB:.1f} GiB free; need the configured '
                                  f'{args.min_free_gib} GiB at {args.work_dir}')
             if not path.exists():
+                print(f'{month}: downloading {path.name}', flush=True)
                 download(month, path, expected=(size, etag))
         if not path.is_file() or path.stat().st_size != size:
             raise ValueError(f'{path}: missing or size differs from the release inventory')
         checksum = file_hash(path)
         if october and checksum != SOURCE_SHA:
             raise ValueError('October archive checksum differs from the pinned release')
-        if not report or report['status'] != 'complete':
+        if not already_indexed:
             if report and (len(report['source_inputs']) != 1
                            or report['source_inputs'][0]['input_sha256'] != checksum):
                 raise ValueError(f'{month}: archive differs from the interrupted build')
@@ -121,6 +126,8 @@ def run(args):
             report = ingest(client, [path], f'rt-{month}-v1', work_dir=folder, resume=args.resume,
                             expected_build_hash=report['build_hash'] if report else None)
             manifest = folder / report['build_id'] / 'build.json'
+        print(f'{month}: verifying {"the existing build" if already_indexed else "the indexed build"}',
+              flush=True)
         members.append(check_month(config, month, report, checksum))
         if not october and args.reclaim_staging:
             (manifest.parent / 'sort.sqlite').unlink(missing_ok=True)

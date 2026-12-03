@@ -11,8 +11,18 @@ the source archives, and enough free space for OpenSearch merges and watermarks.
 This workflow needs staging for one month at a time when you use
 `--reclaim-staging`.
 
-After fetching your updated remote, check out `feature/monthly-corpus` on EC2.
-From your repository checkout, run this inside a `tmux` session:
+Update the checkout on EC2 before starting. Use the same copy of the repository
+that you used to build October:
+
+```bash
+cd ~/radio-news-analysis
+git switch main
+git pull --ff-only origin main
+sudo systemctl start radiotalk-opensearch
+tmux new -s radiotalk-months
+```
+
+Inside tmux, activate the environment and start the runner:
 
 ```bash
 conda activate radio-news-analysis
@@ -35,8 +45,11 @@ in the EC2 guide. If you keep them on separate volumes, check each independently
 One writer at a time limits disk and merge contention. OpenSearch handles work
 on its own threads, including searches across the monthly shards.
 
-The command reports progress directly in tmux. Detach with **Ctrl-B, D** and
-reattach later. On failure, inspect the error and the affected month’s
+The runner prints a heading such as `[2/6] November 2018 (2018_11)` before
+starting work on that month, followed by download, indexing and verification
+messages as applicable. October counts as month one because it is verified and
+reused. Detach with **Ctrl-B, D** and reattach with
+`tmux attach -t radiotalk-months`. On failure, inspect the error and the affected month’s
 `build.json` and `quarantine.jsonl` if present. Rerunning the command rechecks
 completed months and starts with the first unfinished month. For an interrupted
 unpublished build, use the same command with `--resume` after investigating the
