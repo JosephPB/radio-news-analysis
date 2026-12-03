@@ -1,5 +1,11 @@
 # Scaling and operational boundaries
 
+**Phase 7 handoff, 3 December 2026:** the local month experiment was interrupted
+and is not a measured full-month result. The user requested executable scripts
+and an AWS setup guide instead of further local runs. Use [aws.md](aws.md) for the
+private one-month EC2 setup and staged measurements. Six-month estimates must wait
+for completed results; no partial ingest is presented as full-month evidence.
+
 The same code supports an explicitly selected sample, a month, or an approved
 source set. This document plans capacity and placement; it does not authorize or
 claim a full-month/corpus ingest. Preserve the context/analyzer/occurrence contracts

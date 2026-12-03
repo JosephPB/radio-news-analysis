@@ -1,5 +1,8 @@
 # Deployment and installation — Phase 5B
 
+For the current private AWS experiment, follow [the detailed EC2 runbook](aws.md).
+It includes the portable Python helpers and cost-control/shutdown instructions.
+
 This runbook keeps the existing search API, UI, mappings and ingestion behavior.
 The supported runtime pins are OpenSearch **3.7.0**, Lucene **10.4.0**, and the
 checked-in Python dependency lock on **Python 3.12**. Commands run from a complete

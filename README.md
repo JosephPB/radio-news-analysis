@@ -13,6 +13,11 @@ fresh Python environment. Invalid date bounds and completed-build reuse validati
 were corrected. **GO for a controlled one-month scale test**; month-scale capacity
 is still unmeasured. No month was downloaded or ingested in this audit.
 
+**AWS handoff:** follow [the step-by-step EC2 guide](docs/aws.md) to copy this
+repository and run the one-month experiment yourself. The local Phase 7 run was
+interrupted; it has not produced an accepted full-month benchmark. No further
+local experiment is being run. The new runner is October-only.
+
 - [Deployment and installation](docs/deployment.md): platforms, configuration,
   sample acquisition, index/ingest lifecycle, persistent services and HPC jobs.
 - [Scaling and recovery](docs/scaling.md): measured baseline, cautious capacity
