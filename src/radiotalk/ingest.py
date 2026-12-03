@@ -187,9 +187,11 @@ def publish(client, names, aliases):
     client.request("POST", "/_aliases", {"actions":actions})
 
 
-def ingest(client, paths, corpus_id, *, work_dir, release="v1.0", resume=False, bulk_actions=500):
+def ingest(client, paths, corpus_id, *, work_dir, release="v1.0", resume=False, bulk_actions=500, expected_build_hash=None):
     if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", corpus_id):
         raise ValueError("corpus_id must be a lowercase index-safe identifier")
+    if "monthly_collection" in client.config:
+        raise ValueError("A monthly collection profile is for searches only")
     started = time.perf_counter()
     version = client.version()
     sources = inputs_for(paths, release)
@@ -200,6 +202,8 @@ def ingest(client, paths, corpus_id, *, work_dir, release="v1.0", resume=False, 
     spec = {"corpus_id":corpus_id, "inputs":sources, "policy":policy, "query_policy":query_policy, "mappings":mappings,
             "engine":version["version"], "index_settings":client.config["index_settings"], "code_hash":code_hash}
     build_hash = identity(spec)
+    if expected_build_hash is not None and build_hash != expected_build_hash:
+        raise ValueError("Build identity changed. Retry with the original checkout, inputs and settings.")
     build_id = build_hash[:16]
     aliases = [client.config["indexes"][key] for key in ("snippets_alias","context_alias")]
     names = [client.config["indexes"]["physical_name_pattern"].format(alias=a,corpus_id=corpus_id,build_id=build_id) for a in aliases]
@@ -244,13 +248,14 @@ def ingest(client, paths, corpus_id, *, work_dir, release="v1.0", resume=False, 
                 selection_coverage=sources[0]["coverage"] if len(sources)==1 else None)
             client.request("PUT",f"/{name}",body)
     try:
-        commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
-    except subprocess.CalledProcessError:
-        commit = None
+        commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
+        dirty = bool(subprocess.check_output(["git","status","--porcelain"],cwd=ROOT,text=True))
+    except (OSError, subprocess.CalledProcessError):
+        commit, dirty = None, None
     report = {"status":"running","build_id":build_id,"build_hash":build_hash,"corpus_id":corpus_id,
               "physical_indexes":names,"aliases":aliases,"source_inputs":sources,"engine":version["version"],
               "policy_sha256":identity(policy),"query_policy_sha256":identity(query_policy),"mapping_sha256":[identity(m) for m in mappings],"code_hash":code_hash,"code_commit":commit,
-              "code_worktree_dirty":bool(subprocess.check_output(["git","status","--porcelain"],cwd=ROOT,text=True))}
+              "code_worktree_dirty":dirty}
     write_json(report_path,report)
     staging = work / "sort.sqlite"
     if staging.exists():

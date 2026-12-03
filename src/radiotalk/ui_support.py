@@ -19,7 +19,8 @@ def connect_api(path):
 
 def metadata_options(api):
     """Use the existing complete bucket retrieval; never search/filter locally."""
-    dsl = {'bool': {'filter': [{'term': {'corpus_id': api.backend.corpus_id}}]}}
+    # The backend already limits requests to the pinned physical indexes.
+    dsl = {'match_all': {}}
     return {field: [bucket['key'][field] for bucket in api.backend.buckets('snippets', dsl, field)
                     if bucket['key'][field] is not None] for field in FIELDS}
 

@@ -23,10 +23,12 @@ class RadioTalkSearch:
 
     def _verify_snapshot(self):
         backend = self.backend
-        for scope, index in backend.indexes.items():
-            settings = backend.client.request('GET', f'/{index}/_settings')[index]['settings']['index']
-            if settings['uuid'] != backend.index_uuids[scope] or str(settings.get('blocks', {}).get('write')).lower() != 'true':
-                raise RuntimeError('Indexed snapshot changed during analysis; result is incomplete')
+        for scope, names in backend.indexes.items():
+            for index in names.split(','):
+                expected = backend.index_uuids.get(index) if hasattr(backend, 'corpus_ids') else backend.index_uuids[scope]
+                settings = backend.client.request('GET', f'/{index}/_settings')[index]['settings']['index']
+                if settings['uuid'] != expected or str(settings.get('blocks', {}).get('write')).lower() != 'true':
+                    raise RuntimeError('Indexed snapshot changed during analysis; result is incomplete')
 
     @staticmethod
     def _in_selection(source, start, end, filters):
@@ -42,7 +44,7 @@ class RadioTalkSearch:
 
     def _decorate(self, hit, scope, before, after, start, end, filters):
         backend = self.backend
-        sources = backend.source_snippets(hit['_id']) if scope == 'context' else [hit['_source']]
+        sources = backend.source_snippets(hit['_id'], hit.get('_index')) if scope == 'context' else [hit['_source']]
         if scope == 'context':
             hit['source_snippets'] = sources
         left = backend.expand(sources[0]['id'], before, 0)

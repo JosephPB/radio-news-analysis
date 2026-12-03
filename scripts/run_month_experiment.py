@@ -101,7 +101,12 @@ def main():
         else:
             command = [py, '-m', 'scripts.benchmark_scale', '--config', str(args.config), '--output', str(root/args.stage),
                        '--mode', args.stage, '--runs', '3' if args.stage == 'documents' else '2']
-    subprocess.run([py, '-m', 'scripts.measure_process', '--output', str(root/(args.stage+'-process')), '--', *command], check=True)
+    process_dir = root / (args.stage + '-process')
+    try:
+        subprocess.run([py, '-m', 'scripts.measure_process', '--output', str(process_dir), '--', *command],
+                       check=True)
+    except subprocess.CalledProcessError as exc:
+        parser.exit(exc.returncode, f'{args.stage} failed. See {process_dir / "stdout.log"} for the child output.\n')
 
 
 if __name__ == '__main__':

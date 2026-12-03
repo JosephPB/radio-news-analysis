@@ -8,7 +8,7 @@ from pathlib import Path
 BASE = "https://radio-talk.s3.amazonaws.com/v1.0/monthly/"
 
 
-def download(month, destination):
+def download(month, destination, *, expected=None):
     if not re.fullmatch(r"2018_(9|10|11|12)|2019_[123]", month):
         raise ValueError("Choose one released month: 2018_9 .. 2018_12 or 2019_1 .. 2019_3")
     destination = Path(destination)
@@ -19,6 +19,8 @@ def download(month, destination):
     with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=60) as response:
         size = int(response.headers["Content-Length"])
         etag = response.headers["ETag"]
+    if expected is not None and (size, etag) != expected:
+        raise ValueError("Remote object size or ETag differs from the release inventory")
     partial = destination.with_name(destination.name + ".part")
     validator = partial.with_name(partial.name + ".etag")
     offset = partial.stat().st_size if partial.exists() else 0

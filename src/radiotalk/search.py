@@ -1,4 +1,5 @@
 """Pinned-snapshot searches and exact positional occurrence counts; no web framework."""
+from collections import defaultdict
 from contextlib import contextmanager
 import re
 from urllib.parse import quote
@@ -37,20 +38,26 @@ def count_spans(tokens,target):
 
 
 class SearchBackend:
-    def __init__(self,client):
+    def __init__(self,client, *, pinned=None):
         self.client=client
         self.version=client.version()["version"]
         self.policy=load_json(ROOT/client.config["policies"]["query"])
+        if pinned is None and 'monthly_collection' in client.config:
+            self._load_collection(client.config['monthly_collection'])
+            self._set_execution_hash()
+            return
         aliases=[client.config["indexes"][k] for k in ("snippets_alias","context_alias")]
-        resolved=client.request("GET",f"/_alias/{','.join(aliases)}")
+        resolved = None if pinned else client.request("GET",f"/_alias/{','.join(aliases)}")
         self.indexes={}
         hashes=set()
         self.meta={}
         self.index_uuids={}
         for scope,alias in zip(("snippets","context"),aliases):
-            names=[name for name,data in resolved.items() if alias in data["aliases"]]
+            names = [pinned[scope]] if pinned else [name for name,data in resolved.items() if alias in data["aliases"]]
             if len(names)!=1:raise ValueError("Each alias must resolve to one immutable index")
             name=names[0]
+            if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", name):
+                raise ValueError("Invalid physical index name")
             mapping=client.request("GET",f"/{name}/_mapping")[name]["mappings"]
             meta=mapping["_meta"]
             hashes.add(meta["build_hash"])
@@ -69,6 +76,35 @@ class SearchBackend:
         self.build_hash=hashes.pop()
         self.corpus_id=self.meta["snippets"]["corpus_id"]
         self.coverage=self.meta["snippets"].get("selection_coverage")
+        self._set_execution_hash()
+
+    def _load_collection(self, collection):
+        members = collection['months']
+        if not members or len({m['source_sha256'] for m in members}) != len(members):
+            raise ValueError('Monthly collection requires distinct source archives')
+        self.corpus_id = collection['corpus_id']
+        self.build_hash = identity(collection)
+        self.coverage = None  # monthly filenames do not establish UTC coverage
+        self.indexes = {}
+        self.index_uuids = {}
+        self.corpus_ids = []
+        self.meta = {scope: {'input_manifest_sha256': self.build_hash, 'months': {}}
+                     for scope in ('snippets', 'context')}
+        names = defaultdict(list)
+        for member in members:
+            backend = SearchBackend(self.client, pinned=member['indexes'])
+            if backend.build_hash != member['build_hash'] or backend.index_uuids != member['index_uuids']:
+                raise ValueError(f"Monthly snapshot changed: {member['month']}")
+            self.corpus_ids.append(backend.corpus_id)
+            for scope, name in backend.indexes.items():
+                if name in self.index_uuids:
+                    raise ValueError('Duplicate physical index in monthly collection')
+                self.index_uuids[name] = backend.index_uuids[scope]
+                names[scope].append(name)
+                self.meta[scope]['months'][member['month']] = {**member, 'indexed_metadata': backend.meta[scope]}
+        self.indexes = {scope: ','.join(indexes) for scope, indexes in names.items()}
+
+    def _set_execution_hash(self):
         self.execution_code_hash=identity({name:file_hash(ROOT/'src/radiotalk'/name) for name in ('common.py','client.py','query.py','search.py','metrics.py','analysis.py','events.py')})
 
     def query_body(self,query,scope,*,start=None,end=None,filters=None):
@@ -82,7 +118,8 @@ class SearchBackend:
         patterns=validate_query(query,self.policy)
         index=self.indexes[scope]
         guard_expansions(self.client,index,patterns,self.policy["limits"]["max_expanded_terms_per_wildcard"])
-        clauses=[{"term":{"corpus_id":self.corpus_id}}]
+        clauses = ([{"terms": {"corpus_id": self.corpus_ids}}] if hasattr(self, 'corpus_ids')
+                   else [{"term": {"corpus_id": self.corpus_id}}])
         filters=filters or {}
         allowed={"callsigns":"callsign","states":"state","cities":"city","show_names":"show_name",
                  "speaker_scope_ids":"speaker_scope_id" if scope=="snippets" else "speaker_scope_ids"}
@@ -151,7 +188,7 @@ class SearchBackend:
     @contextmanager
     def pages(self,scope,dsl):
         keep=self.client.config["request"]["pit_keep_alive"]
-        created=self.client.request("POST",f"/{self.indexes[scope]}/_search/point_in_time?keep_alive={keep}")
+        created=self.client.request("POST",f"/{self.indexes[scope]}/_search/point_in_time?keep_alive={keep}&allow_partial_pit_creation=false")
         state={"id":created["pit_id"]}
         def iterate():
             after=None;seen=0;expected=None
@@ -188,12 +225,34 @@ class SearchBackend:
             kind,text=value["type"],value["text"]
             if kind not in self.policy["supported_measurements"] or not text or utf16_length(text)>512:raise ValueError("Invalid measurement")
             if kind=="prefix" and not re.fullmatch(r"[A-Za-z0-9]{2,}",text):raise ValueError("Prefix measurement must be an ASCII letter/digit literal of at least two characters")
-            response=self.client.request("POST",f"/{self.indexes['snippets']}/_analyze",{"analyzer":self.policy["analyzer"],"text":text},retry=True)
+            response=self.client.request("POST",f"/{self.indexes['snippets'].split(',')[0]}/_analyze",{"analyzer":self.policy["analyzer"],"text":text},retry=True)
             analyzed=response["tokens"]
             if not analyzed or len(analyzed)>16 or (kind in ("term","prefix") and len(analyzed)!=1):raise ValueError("Target analyzes to an unsupported token sequence")
             if [x["position"] for x in analyzed]!=list(range(len(analyzed))):raise ValueError("Target is not a linear consecutive token sequence")
             targets.append({**value,"tokens":[x["token"] for x in analyzed]})
         return targets
+
+    def _term_vectors(self, scope, batch):
+        groups = defaultdict(list)
+        physical = self.indexes[scope].split(',')
+        for hit in batch:
+            index = hit.get('_index', physical[0])
+            if index not in physical:
+                raise RuntimeError('Unexpected index in search hit')
+            groups[index].append(hit['_id'])
+        by_id = {}
+        for index, ids in groups.items():
+            response = self.client.request('POST', f'/{index}/_mtermvectors?realtime=false',
+                {'ids': ids, 'parameters': {'fields': ['content'], 'positions': True, 'offsets': True,
+                 'payloads': False, 'term_statistics': False, 'field_statistics': False}}, retry=True)
+            vectors = response.get('docs', [])
+            if len(vectors) != len(ids):
+                raise RuntimeError('Term-vector response count mismatch')
+            entries = {vector.get('_id'): vector for vector in vectors}
+            if len(entries) != len(ids) or set(entries) != set(ids) or by_id.keys() & entries.keys():
+                raise RuntimeError('Term-vector identity mismatch')
+            by_id.update(entries)
+        return by_id
 
     def occurrences(self,query,scope,definitions,*,start=None,end=None,filters=None,aggregations=False,interval="hour"):
         targets=self.measurements(definitions)
@@ -211,14 +270,7 @@ class SearchBackend:
                 pages_count+=1
                 for offset in range(0,len(page),batch_size):
                     batch=page[offset:offset+batch_size]
-                    response=self.client.request("POST",f"/{self.indexes[scope]}/_mtermvectors?realtime=false",
-                        {"ids":[hit["_id"] for hit in batch],"parameters":{"fields":["content"],"positions":True,"offsets":True,
-                         "payloads":False,"term_statistics":False,"field_statistics":False}},retry=True)
-                    vectors=response.get("docs",[])
-                    if len(vectors)!=len(batch):raise RuntimeError("Term-vector response count mismatch")
-                    by_id={vector.get("_id"):vector for vector in vectors}
-                    if len(by_id)!=len(batch) or set(by_id)!={hit["_id"] for hit in batch}:
-                        raise RuntimeError("Term-vector identity mismatch")
+                    by_id = self._term_vectors(scope, batch)
                     for hit in batch:
                         vector=by_id[hit["_id"]]
                         source=hit["_source"]
@@ -265,17 +317,33 @@ class SearchBackend:
             if member_metrics is not None:result["constituent_aggregations"]=member_metrics.result()
         return result
 
-    def source_snippets(self,context_id):
-        context_id=quote(context_id,safe="")
-        context=self.client.request("GET",f"/{self.indexes['context']}/_doc/{context_id}")["_source"]
-        docs=self.client.request("POST",f"/{self.indexes['snippets']}/_mget",{"ids":context["snippet_ids"]})["docs"]
+    def _get_source(self, scope, doc_id, physical_index=None):
+        indexes = self.indexes[scope]
+        if physical_index is not None:
+            if physical_index not in indexes.split(','):
+                raise RuntimeError('Document index is outside the pinned snapshot')
+            indexes = physical_index
+        if ',' not in indexes:
+            hit = self.client.request('GET', f"/{indexes}/_doc/{quote(doc_id, safe='')}")
+        else:
+            result = successful(self.client.request('POST', f'/{indexes}/_search?allow_partial_search_results=false',
+                {'query': {'ids': {'values': [doc_id]}}, 'size': 1, 'track_total_hits': True}, retry=True))
+            if result['hits']['total']['value'] != 1:
+                raise RuntimeError('Document missing or duplicated in the monthly collection')
+            hit = result['hits']['hits'][0]
+        return hit['_source'], hit.get('_index', indexes)
+
+    def source_snippets(self,context_id, physical_index=None):
+        context, index = self._get_source('context', context_id, physical_index)
+        snippet_index = self.indexes['snippets'].split(',')[self.indexes['context'].split(',').index(index)]
+        docs=self.client.request("POST",f"/{snippet_index}/_mget",{"ids":context["snippet_ids"]})["docs"]
         indexed={doc["_id"]:doc for doc in docs if doc.get("found")}
         if len(indexed)!=len(context["snippet_ids"]):raise RuntimeError("Missing source snippet")
         return [indexed[doc_id]["_source"] for doc_id in context["snippet_ids"]]
 
     def expand(self,snippet_id,seconds_before=60,seconds_after=60):
         if not 0<=seconds_before<=300 or not 0<=seconds_after<=300:raise ValueError("Expansion limit is 300 seconds")
-        snippet=self.client.request("GET",f"/{self.indexes['snippets']}/_doc/{quote(snippet_id,safe='')}")["_source"]
+        snippet, _ = self._get_source("snippets", snippet_id)
         lower=parse_time(snippet["segment_start_time"])-seconds_before*10**9
         upper=parse_time(snippet["segment_end_time"])+seconds_after*10**9
         dsl={"bool":{"filter":[{"term":{"parent_audio_id":snippet["parent_audio_id"]}},

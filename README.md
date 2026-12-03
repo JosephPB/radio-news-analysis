@@ -508,6 +508,12 @@ need a tested restoration procedure; a live directory copy is not a database
 backup. Snapshots cost money too. Review remaining volumes, snapshots and any
 Elastic IPs after cleanup. Never delete your only index/source copy inadvertently.
 
+## October–March search
+
+After validating October on EC2, the [monthly corpus guide](docs/monthly_corpus.md)
+explains the single command to download and verify subsequent months in sequence
+and switch the frontend to the combined search profile.
+
 ## Tests and further documentation
 
 Offline tests in the activated Conda environment:

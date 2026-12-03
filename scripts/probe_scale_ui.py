@@ -11,6 +11,13 @@ from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
 from radiotalk.analysis import RadioTalkSearch
+from radiotalk.common import ROOT
+
+
+def require_success(app, phase):
+    errors = [str(item.value) for item in (*app.exception, *app.error)]
+    if errors:
+        raise RuntimeError(f'{phase}: ' + ' | '.join(errors))
 
 
 def main():
@@ -27,8 +34,8 @@ def main():
     report={}
     with patch.object(RadioTalkSearch,'search',measured):
         begin=time.perf_counter()
-        app=AppTest.from_file('streamlit_app.py',default_timeout=1800).run()
-        assert not app.exception and not app.error
+        app=AppTest.from_file(str(ROOT / 'streamlit_app.py'),default_timeout=1800).run()
+        require_success(app, "Initial connection")
         report['initial_connection_and_render_seconds']=time.perf_counter()-begin
         app.selectbox(key='interval').select('day')
         app.number_input(key='excerpt_limit').set_value(1)
@@ -36,7 +43,7 @@ def main():
         app.text_input(key='exact_end').set_value('2018-11-02T00:00:00Z')
         begin=time.perf_counter()
         next(button for button in app.button if button.label=='Execute search').click().run()
-        assert not app.exception and not app.error
+        require_success(app, "Search submission")
         report['submit_and_render_seconds']=time.perf_counter()-begin
         result=app.session_state['result']
         report['api_wall_seconds']=app.session_state['wall_seconds']
@@ -46,7 +53,7 @@ def main():
         report['view_switch_seconds']=[]
         for view in ['Context windows','Snippets','Context windows']:
             begin=time.perf_counter();app.radio(key='focus').set_value(view).run()
-            assert not app.exception and not app.error
+            require_success(app, f"Switch to {view}")
             assert app.session_state['result']['provenance']['request_sha256']==result['provenance']['request_sha256']
             report['view_switch_seconds'].append(time.perf_counter()-begin)
         assert len(calls)==1
