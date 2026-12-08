@@ -22,6 +22,7 @@ protobuf==7.36.2
 pyarrow==26.0.1
 pydeck==0.9.3
 Pygments==2.21.0
+PyYAML==6.0.3
 pytest==9.0.2
 python-dateutil==4.0.0
 python-multipart==0.0.33

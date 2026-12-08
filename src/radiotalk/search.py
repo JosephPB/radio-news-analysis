@@ -186,7 +186,7 @@ class SearchBackend:
             after=group["after_key"]
 
     @contextmanager
-    def pages(self,scope,dsl):
+    def pages(self,scope,dsl, *, source_fields=None):
         keep=self.client.config["request"]["pit_keep_alive"]
         created=self.client.request("POST",f"/{self.indexes[scope]}/_search/point_in_time?keep_alive={keep}&allow_partial_pit_creation=false")
         state={"id":created["pit_id"]}
@@ -195,10 +195,14 @@ class SearchBackend:
             while True:
                 body={"pit":{"id":state["id"],"keep_alive":keep},"query":dsl,"size":self.client.config["request"]["page_size"],
                       "track_total_hits":True,"sort":[{"segment_start_time":"asc"},{"id":"asc"}]}
+                if source_fields is not None:
+                    body["_source"] = source_fields
+                    body["track_total_hits"] = expected is None
                 if after:body["search_after"]=after
                 response=successful(self.client.request("POST","/_search?allow_partial_search_results=false",body,retry=True))
                 state["id"]=response.get("pit_id",state["id"])
-                total=response["hits"]["total"]["value"]
+                total = response["hits"]["total"]["value"] if body["track_total_hits"] else expected
+                if total is None:raise RuntimeError("Missing exact PIT population")
                 if expected is None:expected=total
                 if expected!=total:raise RuntimeError("PIT population changed")
                 hits=response["hits"]["hits"]

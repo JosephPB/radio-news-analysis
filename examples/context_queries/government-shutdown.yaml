@@ -1,0 +1,4 @@
+title: Government shutdown
+start_date: "2018-12-01"
+end_date: "2019-02-01"
+query: '("government shutdown" OR (shutdown AND congress)) AND NOT sports'

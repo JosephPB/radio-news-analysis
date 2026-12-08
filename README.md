@@ -535,3 +535,35 @@ provenance, context construction and operational constraints. RadioTalk sampling
 ASR errors, repeat captures and context boundaries limit interpretation: these
 counts are not nationally representative audience exposure or unique broadcasts.
 All sources, indexes, staging files, environments and credentials remain outside Git.
+
+## Batch context searches from YAML
+
+On EC2, activate the project environment and run these commands from the checkout.
+The default profile is the published six-month collection at
+`.local/ec2/october-march.json`. OpenSearch must be running.
+
+```bash
+conda activate radio-news-analysis
+cd ~/radio-news-analysis
+python -m pip install --no-build-isolation -e '.[batch]'
+python -m scripts.run_context_queries examples/context_queries/*.yaml
+```
+
+Copy either example and edit its four fields. Quote both dates. Use uppercase
+Boolean operators, parentheses for grouping and double quotes for phrases.
+Each file runs as one context query. All member snippet starts must fall on or
+after the UTC start date and before the UTC end date. Terms can match across
+snippets in a context.
+
+The runner writes `analysis-output/<title>/` after the complete query succeeds.
+Each folder contains the original YAML, `contexts.csv` (one full transcript row
+per matching context, with physical index, source hash, ordered snippet IDs and
+source lines), `daily.csv`, `snippets.png` and `minutes.png`. Both timelines
+include zero-match days. They count all constituent snippets and sum their
+individual recorded durations, including a snippet's full duration on its UTC
+start day. Gaps contribute zero minutes. These figures measure sampled
+transcript coverage in selected contexts. They do not measure keyword mentions
+or time spent speaking specifically about the topic.
+
+Use `--config PATH` for another indexed profile or `--output-dir PATH` for a fresh
+destination when repeating a title. Multiple YAML files run sequentially.
