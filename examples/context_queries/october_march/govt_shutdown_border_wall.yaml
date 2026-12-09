@@ -1,0 +1,4 @@
+title: govt_shutdown_border_wall
+start_date: "2018-10-01"
+end_date: "2019-04-01"
+query: '(shutdown AND (government OR federal) AND ("border wall" OR furlough* OR "federal workers"))'

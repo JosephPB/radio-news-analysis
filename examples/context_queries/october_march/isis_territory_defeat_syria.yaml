@@ -1,0 +1,4 @@
+title: isis_territory_defeat_syria
+start_date: "2018-10-01"
+end_date: "2019-04-01"
+query: '((ISIS OR "Islamic State") AND (Baghuz OR "territorial defeat" OR caliphate) AND Syria)'

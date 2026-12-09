@@ -1,0 +1,4 @@
+title: syria_troop_withdrawal_mattis_resignation
+start_date: "2018-10-01"
+end_date: "2019-04-01"
+query: '((Syria AND (withdraw* OR "pull out") AND troops) OR (Mattis AND resign*) OR (McGurk AND resign*))'

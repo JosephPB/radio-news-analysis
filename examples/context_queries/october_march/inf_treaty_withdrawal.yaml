@@ -1,0 +1,4 @@
+title: inf_treaty_withdrawal
+start_date: "2018-10-01"
+end_date: "2019-04-01"
+query: '("INF Treaty" OR "Intermediate-Range Nuclear Forces")'

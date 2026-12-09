@@ -1,0 +1,4 @@
+title: california_wildfires_camp_woolsey
+start_date: "2018-10-01"
+end_date: "2019-04-01"
+query: '("Camp Fire" OR "Woolsey Fire" OR (Paradise AND wildfire) OR (California AND wildfire*))'

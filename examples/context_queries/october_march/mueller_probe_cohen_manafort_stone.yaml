@@ -1,0 +1,4 @@
+title: mueller_probe_cohen_manafort_stone
+start_date: "2018-10-01"
+end_date: "2019-04-01"
+query: '(Mueller OR "special counsel") AND (Cohen OR Manafort OR "Roger Stone" OR Russia*)'

@@ -1,0 +1,4 @@
+title: polar_vortex
+start_date: "2018-10-01"
+end_date: "2019-04-01"
+query: '("polar vortex" OR (cold AND snap AND Midwest))'

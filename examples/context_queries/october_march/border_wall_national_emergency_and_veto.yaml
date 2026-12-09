@@ -1,0 +1,4 @@
+title: border_wall_national_emergency_and_veto
+start_date: "2018-10-01"
+end_date: "2019-04-01"
+query: '("national emergency" AND (border OR wall)) OR (veto AND "border wall")'

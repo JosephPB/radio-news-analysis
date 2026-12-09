@@ -1,0 +1,4 @@
+title: alabama_tornado
+start_date: "2018-10-01"
+end_date: "2019-04-01"
+query: '(tornado* AND (Alabama OR "Lee County"))'
