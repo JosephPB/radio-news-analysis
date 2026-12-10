@@ -9,7 +9,7 @@ import math
 import re
 
 TOKENIZER = "unicode-words-apostrophes-lower-v1"
-METHOD = "boolean-topic-spans-v2"
+METHOD = "boolean-topic-spans-v3"
 WORD = re.compile(r"\w+(?:['’]\w+)*", re.UNICODE)
 BOUNDARY = re.compile(r"[.!?;]+(?:[ \t]+|$)|\n+", re.MULTILINE)
 
@@ -221,25 +221,33 @@ def text_units(text):
     return spans
 
 
-def chunk_text(text, query, config=None, *, units=None, relevance_scorer=None):
+def chunk_text(text, query, config=None, *, units=None, relevance_scorer=None,
+               parent_selected=False):
     """Select full input using Boolean logic, then extract coherent topical spans.
 
     A scorer takes a list of unit texts and returns one similarity per unit.
     It may expand relevance but cannot admit a Boolean-negative parent.
     Extracted passages may lose one AND operand: local truth is always reported.
     No text rewriting, sentence deduplication, or fixed-length truncation occurs.
+    parent_selected=True is an explicit caller assertion of upstream selection;
+    export adapters must verify its provenance. Local parent truth is diagnostic.
     """
     if not isinstance(text, str):
         raise TypeError("text must be a string")
+    if type(parent_selected) is not bool:
+        raise TypeError("parent_selected must be a Boolean")
     config = config or ChunkConfig()
     query = query if isinstance(query, BooleanQuery) else BooleanQuery(query)
     occurrences = query.occurrences(text)
     parent_match = query.evaluate(occurrences)
-    active_atoms = query.positive if parent_match else set()
-    result = {"parent_query_matches": parent_match, "chunks": [], "rejected_chunks": [], "units": [],
+    accepted_parent = parent_selected or parent_match
+    active_atoms = query.positive if accepted_parent else set()
+    result = {"parent_query_matches": parent_match, "parent_selected": accepted_parent,
+              "parent_selection_authority": "upstream" if parent_selected else "local",
+              "chunks": [], "rejected_chunks": [], "units": [],
               "matching_level": config.effective_matching_level,
               "method": METHOD, "tokenizer": TOKENIZER, "config": asdict(config)}
-    if not parent_match:
+    if not accepted_parent:
         result["status"] = "parent_query_mismatch"
         return result
     spans = text_units(text) if units is None else list(units)

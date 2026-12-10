@@ -20,8 +20,10 @@ the reusable core has no RadioTalk, CSV, pandas, spaCy or search-service depende
 
 ## What the method does
 
-1. Evaluate the **complete nested Boolean query on the parent text only**. Metadata
-   cannot satisfy a text query. Semantic relevance cannot override this selection.
+1. Select the parent using the **complete nested Boolean query**. For verified
+   OpenSearch exports, upstream selection is authoritative; the local check is
+   diagnostic only. Raw/offline inputs use local evaluation. Metadata cannot
+   satisfy a text query, and semantic relevance cannot override parent selection.
 2. Split the text into sentence/semicolon/newline units. RadioTalk's joined snippet
    boundaries are therefore usable even where ASR punctuation is missing. The
    core also accepts externally supplied exact unit offsets. It does not claim to
@@ -43,7 +45,8 @@ the reusable core has no RadioTalk, CSV, pandas, spaCy or search-service depende
    the resulting fragments can still qualify at the flattened level. Rejected
    candidates and their flags remain in `contexts.jsonl`.
 
-The full Boolean requirement on the **parent context never changes**. Flattening
+The full Boolean requirement on the **parent context never changes**; the indexed
+workflow applies it in OpenSearch, without a second local gate. Flattening
 means OR over positive atoms, not over individual words inside phrases, and not
 turning excluded terms into keywords. For example, `"border wall" AND furlough*
 AND NOT sports` flattens to `"border wall" OR furlough*` only for chunk matching.
@@ -86,8 +89,9 @@ The 17 existing October–March event expressions are accepted.
 
 **This tokenizer is not certified equivalent to OpenSearch/Lucene.** The original
 OpenSearch retrieval and counts remain unchanged. A selected exported context
-that fails the local query is retained in `contexts.jsonl` with
-`parent_query_mismatch`; the manifest reports this attrition. Do not silently
+that fails the local query is retained and counted as a diagnostic disagreement
+when a retrieval receipt is supplied. Without a verified receipt, local selection
+remains mandatory: a mismatch is audited as `parent_query_mismatch`. Do not silently
 interpret the local evaluator as a replacement for the indexed occurrence counter.
 
 Chunk and evidence offsets are half-open **Unicode code points** into unchanged
@@ -240,3 +244,100 @@ context, topic transitions and fragmentation. Report observed length distributio
 without treating equal length as the definition of comparability. Keep original
 source units, curated query definitions and extraction versions for sensitivity
 analysis.
+
+## YAML → OpenSearch contexts → both chunk CSVs
+
+This is the normal indexed-data workflow:
+
+```sh
+python -m scripts.run_chunking_queries \
+  examples/context_queries/october_march/*.yaml \
+  --config .local/ec2/october-march.json \
+  --output-dir analysis-output/topic-chunks
+```
+
+Use the existing project environment with the `batch` dependencies installed.
+`--config` is the OpenSearch profile; `--chunk-config` optionally supplies the
+extraction settings JSON. Optional `--semantic-config` enables the pinned semantic
+scorer; `--review-limit` controls only the HTML preview. All YAML files are validated
+before retrieval and duplicate titles/existing destination folders fail explicitly.
+
+For each title, the runner writes:
+
+```text
+<title>/
+  query.yaml
+  contexts.csv
+  retrieval_manifest.json
+  manifest.json
+  chunks/
+    chunks_flattened_boolean.csv
+    chunks_full_boolean.csv
+    chunks.jsonl
+    contexts.jsonl
+    manifest.json
+    query.yaml
+    review.html
+```
+
+OpenSearch applies the complete query and date bounds to the fixed contexts. The
+runner streams every selected context through the existing exact PIT pagination,
+checks pinned index UUIDs/write blocks before and after retrieval, and stores the
+query DSL, engine/Lucene versions, indexed metadata/analyzer policy, build IDs,
+row count, timestamps and file hashes in `retrieval_manifest.json`. No metadata
+credentials or connection profile are copied into it.
+
+The chunker verifies the receipt against the CSV and original YAML, then treats
+**OpenSearch parent selection as authoritative**. Local parent truth remains in
+`parent_query_matches`, but is diagnostic only in this mode. Disagreements are
+counted as `local_parent_disagreements`; they do not discard selected contexts.
+A selected parent can still yield no lexical chunks, which is recorded separately.
+Raw inputs and older exports without a receipt retain the local parent gate.
+This receipt detects accidental modification or mismatched queries; it is not a
+signed attestation against maliciously forged files.
+
+Extraction runs **once per context**, including semantic scoring if enabled. Both
+CSV files are written from the same passages, with identical IDs and rows for
+shared chunks. The full file is the strict subset. Chunk-level full/flattened
+matching still uses the named local tokenizer, not a claim of Lucene equivalence.
+The runner always emits both levels, regardless of a legacy matching-level flag
+in the supplied chunk config.
+
+CSV provenance includes run/retrieval/chunk/context IDs, physical index, source
+checksum, station/show/geography, exact text offsets, source-text checksum,
+context/chunk snippet IDs, structured member overlaps, snippet timing envelopes,
+matching evidence and original source metadata. JSON-valued columns preserve
+structure. Full and flattened populations overlap and must not be added together.
+`chunks.jsonl` contains the flattened population with both flags; `contexts.jsonl`
+also retains zero-output contexts and rejected candidates. Paths in the nested
+manifest/audit are relative to the `chunks/` directory, so moving a complete event
+folder preserves references. The top-level manifest hashes every event artifact.
+
+An event folder is published only when retrieval and chunking both succeed; a
+failed event leaves no completed folder. Earlier successful titles remain if a
+later query fails. Existing results are never overwritten. There is no full-corpus
+load or new index construction.
+
+To re-chunk an existing export from this runner without querying OpenSearch again:
+
+```sh
+python -m chunking.pilot \
+  --input analysis-output/topic-chunks/midterm_elections/contexts.csv \
+  --query-file analysis-output/topic-chunks/midterm_elections/query.yaml \
+  --retrieval-manifest analysis-output/topic-chunks/midterm_elections/retrieval_manifest.json \
+  --both-levels \
+  --output-dir analysis-output/midterm-rechunked
+```
+
+Fast handoff tests:
+
+```sh
+python -m pytest -q tests/test_chunking.py tests/test_chunking_fixtures.py tests/test_chunking_runner.py
+```
+
+These use the six committed real contexts plus synthetic cases and mocked search
+responses. They test authoritative upstream selection, unchanged local defaults,
+shared IDs/subset output, query/date forwarding, multi-index snapshots, failed
+pagination, changed snapshots, tampered receipts/CSV/query files, empty results,
+atomic publication and source provenance. They do not execute the full October
+corpus or assert live OpenSearch tokenization behavior.

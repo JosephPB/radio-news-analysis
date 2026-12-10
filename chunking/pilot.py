@@ -1,17 +1,20 @@
 """Stream RadioTalk exports into auditable chunks and a bounded HTML review."""
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 from dataclasses import asdict
 import html
 import importlib.metadata
 import json
 from pathlib import Path
 import platform
+import os
 import tempfile
 from dataclasses import replace
 
 from .chunking import BooleanQuery, ChunkConfig, METHOD, TOKENIZER, chunk_text
-from .utils import chunk_provenance, digest, file_sha256, read_analysis_json, read_contexts_csv
+from .utils import (CHUNK_CSV_COLUMNS, chunk_csv_row, chunk_provenance, digest, file_sha256,
+                    read_analysis_json, read_contexts_csv, verify_retrieval_export)
 
 
 def load_query(path):
@@ -46,7 +49,8 @@ def review_card(record, chunk, provenance):
             f'<pre>{html.escape(json.dumps(provenance, ensure_ascii=False, indent=2))}</pre></details></article>')
 
 
-def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None, review_limit=100):
+def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None, review_limit=100,
+              retrieval_manifest=None, both_levels=False, relative_paths=False):
     config = config or ChunkConfig()
     if type(review_limit) is not int or review_limit < 0:
         raise ValueError("review_limit must be nonnegative")
@@ -55,6 +59,15 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
         raise FileExistsError(f"Refusing to overwrite {output_dir}")
     definition = load_query(query_file)
     query = BooleanQuery(definition["query"])
+    receipt = None
+    if retrieval_manifest is not None:
+        if input_path.suffix.lower() != '.csv':
+            raise ValueError('Upstream selection requires a context CSV export')
+        receipt = verify_retrieval_export(input_path, query_file, retrieval_manifest, definition)
+    if both_levels and config.effective_matching_level != 'flattened_boolean':
+        raise ValueError('Both-level output requires flattened candidate acceptance')
+    input_reference = os.path.relpath(input_path.resolve(), output_dir.resolve()) if relative_paths else str(input_path.resolve())
+    query_reference = os.path.relpath(query_file.resolve(), output_dir.resolve()) if relative_paths else str(query_file.resolve())
     scorer = None
     if semantic:
         from .semantic import minilm_scorer
@@ -68,6 +81,8 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
         except importlib.metadata.PackageNotFoundError: pass
     settings = {"method": METHOD, "tokenizer": TOKENIZER, "config": asdict(config),
                 "matching_level": config.effective_matching_level,
+                "parent_selection_authority": "OpenSearch" if receipt else "local",
+                "retrieval": receipt,
                 "semantic": semantic, "code_sha256": code, "python": platform.python_version(),
                 "dependencies": versions, "input_sha256": file_sha256(input_path),
                 "query_file_sha256": file_sha256(query_file), "definition": definition}
@@ -76,23 +91,30 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
     counts = Counter({key: 0 for key in ("input_contexts", "chunks", "locally_matching_chunks",
                      "topic_fragment_chunks", "full_boolean_chunks", "flattened_boolean_chunks",
                      "rejected_chunks", "no_chunks_at_matching_level",
-                     "parent_query_mismatch", "no_relevant_units", "extracted")})
+                     "parent_query_mismatch", "local_parent_disagreements", "no_relevant_units", "extracted")})
     cards = []
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="chunk-pilot-", dir=output_dir.parent) as temp:
         stage = Path(temp) / "result"
         stage.mkdir()
         import csv
-        with (stage / "chunks.jsonl").open("w", encoding="utf-8") as chunks_file, \
+        with ExitStack() as stack, (stage / "chunks.jsonl").open("w", encoding="utf-8") as chunks_file, \
              (stage / "contexts.jsonl").open("w", encoding="utf-8") as contexts_file, \
-             (stage / "chunks.csv").open("w", newline="", encoding="utf-8") as csv_file:
-            writer = csv.DictWriter(csv_file, fieldnames=["chunk_id", "source_id", "callsign", "start", "end",
-                "query_matches", "full_boolean_match", "flattened_boolean_match",
-                "token_count", "text", "provenance_precision", "chunk_snippet_ids_json"])
+             (stage / ("chunks_flattened_boolean.csv" if both_levels else "chunks.csv")).open("w", newline="", encoding="utf-8") as csv_file:
+            writer = csv.DictWriter(csv_file, fieldnames=CHUNK_CSV_COLUMNS)
             writer.writeheader()
+            strict_writer = None
+            if both_levels:
+                strict_file = stack.enter_context((stage/'chunks_full_boolean.csv').open('w', newline='', encoding='utf-8'))
+                strict_writer = csv.DictWriter(strict_file, fieldnames=CHUNK_CSV_COLUMNS)
+                strict_writer.writeheader()
             for record in reader(input_path):
-                extraction = chunk_text(record["text"], query, config, relevance_scorer=scorer)
+                record['input_file'] = input_reference
+                extraction = chunk_text(record["text"], query, config, relevance_scorer=scorer,
+                                        parent_selected=receipt is not None)
                 counts["input_contexts"] += 1
+                if receipt and not extraction['parent_query_matches']:
+                    counts['local_parent_disagreements'] += 1
                 counts[extraction["status"]] += 1
                 counts["rejected_chunks"] += len(extraction["rejected_chunks"])
                 counts[record["provenance_precision"]] += 1
@@ -102,14 +124,14 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
                 for chunk in extraction["chunks"]:
                     provenance = chunk_provenance(record, chunk)
                     chunk_id = digest([run_id, record["id"], provenance["source_text_sha256"], chunk["start"], chunk["end"]])
-                    result = {"chunk_id": chunk_id, "run_id": run_id, **chunk, "provenance": provenance}
+                    result = {"chunk_id": chunk_id, "run_id": run_id,
+                              "retrieval_id": receipt['retrieval_id'] if receipt else None,
+                              **chunk, "provenance": provenance}
                     chunks_file.write(json.dumps(result, ensure_ascii=False, allow_nan=False) + "\n")
-                    writer.writerow({"chunk_id": chunk_id, "source_id": record["id"],
-                        "callsign": record["source"].get("callsign", ""),
-                        **{k: chunk[k] for k in ("start", "end", "query_matches", "full_boolean_match",
-                                               "flattened_boolean_match", "token_count", "text")},
-                        "provenance_precision": provenance["provenance_precision"],
-                        "chunk_snippet_ids_json": json.dumps(provenance["chunk_snippet_ids"])})
+                    row = chunk_csv_row(record, chunk, provenance, chunk_id, run_id, result['retrieval_id'])
+                    writer.writerow(row)
+                    if strict_writer is not None and chunk['full_boolean_match']:
+                        strict_writer.writerow(row)
                     counts["chunks"] += 1
                     counts["full_boolean_chunks"] += chunk["full_boolean_match"]
                     counts["flattened_boolean_chunks"] += chunk["flattened_boolean_match"]
@@ -119,8 +141,15 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
         # Fail rather than publish a result against files modified during streaming.
         if file_sha256(input_path) != settings["input_sha256"] or file_sha256(query_file) != settings["query_file_sha256"]:
             raise ValueError("Input or query file changed during extraction")
+        if receipt:
+            if counts['input_contexts'] != receipt['row_count']:
+                raise ValueError('Processed row count differs from upstream selection')
+            if verify_retrieval_export(input_path, query_file, retrieval_manifest, definition) != receipt:
+                raise ValueError('Retrieval manifest changed during extraction')
         manifest = {"status": "complete", "run_id": run_id, **settings,
-            "input_file": str(input_path.resolve()), "query_file": str(query_file.resolve()),
+            "input_file": input_reference, "query_file": query_reference,
+            "path_base": "output_directory" if relative_paths else "absolute",
+            "output_matching_levels": ["flattened_boolean", "full_boolean"] if both_levels else [config.effective_matching_level],
             "counts": dict(counts), "reviewed_preview_count": len(cards),
             "review_selection": "first N chunks in input order; not representative sampling",
             "offset_unit": "half-open Unicode code points; member original offsets are UTF-16",
@@ -138,7 +167,7 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
             'mark{background:#ffdf86}summary{cursor:pointer}</style>'
             f'<h1>{heading}</h1><p>Topic-coherent extraction pilot · {"semantic + lexical" if semantic else "lexical Boolean baseline"}</p>'
             f'<p>Chunk matching level: {html.escape(config.effective_matching_level)}. '
-            'Parent selection always requires the full Boolean query.</p>'
+            f'Parent selection authority: {"OpenSearch (verified export)" if receipt else "local full Boolean"}.</p>'
             f'<pre>{html.escape(definition["query"])}</pre>'
             f'<p>{counts["input_contexts"]} input contexts; {counts["chunks"]} chunks. '
             f'Showing the first {len(cards)} chunks. Source context is preserved below each passage.</p>'
@@ -163,13 +192,16 @@ def main():
     parser.add_argument("--review-limit", type=int, default=100)
     parser.add_argument("--matching-level", choices=("full_boolean", "flattened_boolean"),
                         help="Chunk acceptance level; overrides config and legacy require_chunk_query")
+    parser.add_argument('--retrieval-manifest', type=Path, help='Use verified OpenSearch parent selection')
+    parser.add_argument('--both-levels', action='store_true', help='Write both chunk CSVs in one pass')
     args = parser.parse_args()
     config = ChunkConfig(**json.loads(args.config.read_text())) if args.config else ChunkConfig()
     if args.matching_level:
         config = replace(config, matching_level=args.matching_level, require_chunk_query=False)
     semantic = json.loads(args.semantic_config.read_text()) if args.semantic_config else None
     manifest = run_pilot(args.input, args.query_file, args.output_dir, config=config,
-                         semantic=semantic, review_limit=args.review_limit)
+                         semantic=semantic, review_limit=args.review_limit,
+                         retrieval_manifest=args.retrieval_manifest, both_levels=args.both_levels)
     print(json.dumps({"output": str(args.output_dir), "counts": manifest["counts"]}, indent=2))
 
 

@@ -150,3 +150,115 @@ def chunk_provenance(record, chunk):
             "chunk_time_start": min(m["segment_start_time"] for m in overlaps) if overlaps else None,
             "chunk_time_end": max(m["segment_end_time"] for m in overlaps) if overlaps else None,
             "source_metadata": {k: v for k, v in record["source"].items() if k != "content"}}
+
+
+def verify_context_snapshot(backend):
+    """Check that the already-pinned context indexes remain immutable and identical."""
+    for index in backend.indexes['context'].split(','):
+        expected = backend.index_uuids[index] if hasattr(backend, 'corpus_ids') else backend.index_uuids['context']
+        settings = backend.client.request('GET', f'/{index}/_settings')[index]['settings']['index']
+        if settings['uuid'] != expected or str(settings.get('blocks', {}).get('write')).lower() != 'true':
+            raise RuntimeError('Context snapshot changed; retrieval is incomplete')
+
+
+def export_selected_contexts(backend, raw_query, spec, folder):
+    """Stream one complete pinned OpenSearch query into an enriched CSV + receipt.
+
+    Call in a staging directory. SearchBackend.pages enforces exact PIT enumeration
+    and rejects timeout/shard/partial results. No local text selection is performed.
+    """
+    from datetime import datetime, timezone
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    csv_path = folder / 'contexts.csv'
+    receipt_path = folder / 'retrieval_manifest.json'
+    if any((folder / name).exists() for name in ('contexts.csv', 'query.yaml', 'retrieval_manifest.json')):
+        raise FileExistsError('Refusing to overwrite retrieval artifacts')
+    verify_context_snapshot(backend)
+    started = datetime.now(timezone.utc).isoformat()
+    dsl = backend.query_body(spec['query'], 'context', start=spec['start_date']+'T00:00:00Z',
+                             end=spec['end_date']+'T00:00:00Z')
+    snapshot = {'indexes': backend.indexes, 'index_uuids': backend.index_uuids,
+                'build_hash': backend.build_hash, 'corpus_id': backend.corpus_id,
+                'engine_version': backend.version['number'], 'lucene_version': backend.version['lucene_version'],
+                'indexed_metadata': backend.meta['context'], 'query_policy': backend.policy,
+                'execution_code_hash': backend.execution_code_hash}
+    columns = ('id', 'callsign', 'state', 'city', 'show_name', 'parent_audio_id',
+               'source_object_sha256', 'segment_start_time', 'segment_end_time', 'content')
+    rows = 0
+    with csv_path.open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream, lineterminator='\n')
+        writer.writerow(['index', *columns, 'snippet_count', 'snippet_ids', 'source_lines',
+                         'members_json', 'context_metadata_json'])
+        with backend.pages('context', dsl) as pages:
+            for page in pages:
+                for hit in page:
+                    if hit['_index'] not in backend.indexes['context'].split(','):
+                        raise ValueError('Hit came from an unpinned index')
+                    source = hit['_source']
+                    if hit['_id'] != source['id']:
+                        raise ValueError('Hit ID differs from source ID')
+                    normalized = normalize_context(source, origin=csv_path, row_number=rows+1)
+                    if normalized['provenance_precision'] != 'member_offsets':
+                        raise ValueError('Retrieved contexts require member offsets and timestamps')
+                    members = source['members']
+                    writer.writerow([hit['_index'], *(source.get(k) for k in columns), len(members),
+                        ' '.join(source['snippet_ids']), ' '.join(str(m['source_line']) for m in members),
+                        json.dumps(members, ensure_ascii=False),
+                        json.dumps({k:v for k,v in source.items() if k not in ('content','members')}, ensure_ascii=False)])
+                    rows += 1
+    verify_context_snapshot(backend)
+    (folder/'query.yaml').write_bytes(raw_query)
+    manifest = {'schema': 'radiotalk-context-retrieval-v1', 'status': 'complete',
+                'selection_authority': 'OpenSearch', 'scope': 'context', 'definition': spec,
+                'query_dsl': dsl, 'snapshot': snapshot, 'row_count': rows,
+                'contexts_sha256': file_sha256(csv_path), 'query_sha256': file_sha256(folder/'query.yaml'),
+                'started_at': started, 'completed_at': datetime.now(timezone.utc).isoformat(),
+                'enumeration': 'SearchBackend exact PIT population; exhausted without partial results',
+                'export_code_sha256': file_sha256(__file__)}
+    manifest['retrieval_id'] = digest(manifest)
+    receipt_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
+    return manifest
+
+
+def verify_retrieval_export(input_path, query_path, manifest_path, definition):
+    """Verify integrity/binding of a completed export; not a cryptographic signature."""
+    with open(manifest_path, encoding='utf-8') as stream:
+        receipt = json.load(stream)
+    if (receipt.get('schema') != 'radiotalk-context-retrieval-v1' or receipt.get('status') != 'complete'
+            or receipt.get('selection_authority') != 'OpenSearch' or receipt.get('scope') != 'context'):
+        raise ValueError('Expected a complete OpenSearch context retrieval manifest')
+    if receipt.get('retrieval_id') != digest({k:v for k,v in receipt.items() if k != 'retrieval_id'}):
+        raise ValueError('Retrieval manifest integrity check failed')
+    if receipt.get('definition') != definition or receipt.get('query_sha256') != file_sha256(query_path):
+        raise ValueError('Query does not match upstream selection')
+    if receipt.get('contexts_sha256') != file_sha256(input_path):
+        raise ValueError('Context CSV differs from upstream selection')
+    if type(receipt.get('row_count')) is not int or receipt['row_count'] < 0:
+        raise ValueError('Invalid upstream row count')
+    if not receipt.get('snapshot', {}).get('indexes', {}).get('context'):
+        raise ValueError('Missing upstream snapshot identity')
+    return receipt
+
+
+def chunk_csv_row(record, chunk, provenance, chunk_id, run_id, retrieval_id=None):
+    """Inspection CSV with directly usable provenance; JSON fields retain structure."""
+    source = record['source']
+    return {'chunk_id': chunk_id, 'run_id': run_id, 'retrieval_id': retrieval_id,
+            'source_id': record['id'], 'index': source.get('index'),
+            **{k: source.get(k) for k in ('callsign','state','city','show_name','parent_audio_id','source_object_sha256')},
+            **{k: chunk[k] for k in ('start','end','query_matches','full_boolean_match',
+                                     'flattened_boolean_match','token_count','text')},
+            **{k: provenance[k] for k in ('provenance_precision','source_text_sha256','chunk_time_start','chunk_time_end','time_resolution')},
+            'context_snippet_ids_json': json.dumps(provenance['context_snippet_ids']),
+            'chunk_snippet_ids_json': json.dumps(provenance['chunk_snippet_ids']),
+            'member_overlaps_json': json.dumps(provenance['member_overlaps'], ensure_ascii=False),
+            'evidence_json': json.dumps(chunk['evidence'], ensure_ascii=False),
+            'source_metadata_json': json.dumps(provenance['source_metadata'], ensure_ascii=False)}
+
+
+CHUNK_CSV_COLUMNS = ('chunk_id','run_id','retrieval_id','source_id','index','callsign','state','city',
+    'show_name','parent_audio_id','source_object_sha256','start','end','query_matches',
+    'full_boolean_match','flattened_boolean_match','token_count','text','provenance_precision',
+    'source_text_sha256','chunk_time_start','chunk_time_end','time_resolution',
+    'context_snippet_ids_json','chunk_snippet_ids_json','member_overlaps_json','evidence_json','source_metadata_json')

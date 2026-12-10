@@ -163,3 +163,18 @@ supersedes v1's restriction to atoms in successful parent branches. Context and
 indexed search/count semantics are unchanged. Routine regression work uses the
 12 synthetic cases and six source-linked real contexts in
 `tests/fixtures/chunking`, without rebuilding or scanning October.
+
+### Authoritative upstream handoff
+
+`boolean-topic-spans-v3` adds an explicit upstream-parent assertion to the generic
+core. The RadioTalk adapters use it only after verifying a completed retrieval
+receipt bound to the input CSV and YAML. The new `scripts.run_chunking_queries`
+runner executes each YAML through the existing pinned OpenSearch context backend,
+streams a complete enriched export, verifies context-index identity/write blocks,
+and chunks once into both CSV matching levels. Local parent-query truth is retained
+as a diagnostic, not used as a second selection gate. Offline/raw input defaults
+remain local. The receipt records the raw definition, DSL, snapshot/analyzer
+metadata, counts and hashes; it is an integrity record, not a cryptographic proof
+of a remote search. Event folders publish atomically after both stages succeed.
+CSV outputs contain directly usable member provenance, and shared passages have
+the same ID across both levels. Chunk-level flags remain local-tokenizer results.

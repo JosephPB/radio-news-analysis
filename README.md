@@ -582,3 +582,18 @@ New batch context exports additionally retain per-member offsets/times and conte
 policy metadata. Old exports remain readable with explicitly coarser provenance.
 See the package README for input formats, local-vs-OpenSearch tokenizer differences,
 reproduction commands, and the development-sample pilot's coverage limits.
+
+To run the complete indexed workflow directly from the existing event YAML files:
+
+```sh
+python -m scripts.run_chunking_queries examples/context_queries/october_march/*.yaml \
+  --config .local/ec2/october-march.json \
+  --output-dir analysis-output/topic-chunks
+```
+
+Each event gets a context export, retrieval provenance, and
+`chunks/chunks_flattened_boolean.csv` plus `chunks/chunks_full_boolean.csv`.
+OpenSearch selects contexts; the chunker does not reject those contexts using a
+second local Boolean gate. Both CSVs share IDs for identical passages. See the
+[chunking workflow](chunking/README.md#yaml--opensearch-contexts--both-chunk-csvs)
+for options, output metadata, small tests and re-chunking existing exports.

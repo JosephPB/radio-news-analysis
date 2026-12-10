@@ -135,3 +135,32 @@ fixture directory is approximately 68 KB. A two-level review of the six real
 contexts produced seven flattened matches and six full matches; the additional
 midterm passage qualifies through positive terms within an already-selected
 context. Local review: `analysis-output/chunking-matching-levels-small-v2/review.html`.
+
+## Follow-up: indexed YAML runner and authoritative context selection
+
+`scripts/run_chunking_queries.py` now executes the intended workflow end to end:
+existing YAML definitions → full-Boolean OpenSearch context retrieval → one
+extraction pass → flattened and full-Boolean chunk CSVs. The complete input CSV
+and query are bound to a retrieval receipt containing the pinned index/build,
+analyzer/engine metadata, exact enumeration count, timestamps and checksums.
+Verified upstream-selected parents are never rejected by the local Boolean check;
+disagreements remain diagnostic. Raw/offline inputs keep their original local
+selection behavior. The core method version is `boolean-topic-spans-v3`.
+
+Each completed event folder includes enriched context CSV, original YAML,
+retrieval and overall manifests, both chunk CSVs with identical shared IDs,
+full JSONL audit/provenance and an HTML review. CSV rows expose member offsets,
+source hashes, station/show/geographic metadata, timing envelopes and evidence.
+The entire event folder publishes only after both retrieval and extraction
+complete; existing results are not overwritten. Re-chunking with the receipt
+can run without another OpenSearch request.
+
+Validation: **87 focused tests passed**, and **371 passed / 72 skipped** in the
+ordinary suite. Tests use the six committed real contexts plus synthetic cases
+and mocked retrieval. They cover normal and multi-index snapshots, query/date
+forwarding, local-parent disagreement, identical rows/IDs across matching levels,
+single-pass semantic scoring, altered input/receipt/query rejection, failed
+pagination, changed snapshots, empty output, and atomic publication. CLI help and
+the documented invocation were checked structurally. No production OpenSearch
+job, full-October scan, or real embedding-model execution was performed for this
+implementation. Run commands and exact artifact layout are in the package README.
