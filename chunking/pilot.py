@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import platform
 import tempfile
+from dataclasses import replace
 
 from .chunking import BooleanQuery, ChunkConfig, METHOD, TOKENIZER, chunk_text
 from .utils import chunk_provenance, digest, file_sha256, read_analysis_json, read_contexts_csv
@@ -34,7 +35,8 @@ def review_card(record, chunk, provenance):
     text = record["text"]
     a, b = chunk["start"], chunk["end"]
     highlighted = html.escape(text[:a]) + '<mark>' + html.escape(text[a:b]) + '</mark>' + html.escape(text[b:])
-    label = "full query matches" if chunk["query_matches"] else "topic fragment; full query does not match locally"
+    label = (f'Full Boolean: {"yes" if chunk["full_boolean_match"] else "no"} · '
+             f'Flattened Boolean: {"yes" if chunk["flattened_boolean_match"] else "no"}')
     station = record["source"].get("callsign", "")
     return (f'<article><h2>{html.escape(str(station))} · {html.escape(label)}</h2>'
             f'<p class="chunk">{html.escape(chunk["text"])}</p>'
@@ -65,13 +67,16 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
         try: versions[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError: pass
     settings = {"method": METHOD, "tokenizer": TOKENIZER, "config": asdict(config),
+                "matching_level": config.effective_matching_level,
                 "semantic": semantic, "code_sha256": code, "python": platform.python_version(),
                 "dependencies": versions, "input_sha256": file_sha256(input_path),
                 "query_file_sha256": file_sha256(query_file), "definition": definition}
     run_id = digest(settings)
     reader = read_analysis_json if input_path.suffix.lower() == ".json" else read_contexts_csv
     counts = Counter({key: 0 for key in ("input_contexts", "chunks", "locally_matching_chunks",
-                     "topic_fragment_chunks", "parent_query_mismatch", "no_relevant_units", "extracted")})
+                     "topic_fragment_chunks", "full_boolean_chunks", "flattened_boolean_chunks",
+                     "rejected_chunks", "no_chunks_at_matching_level",
+                     "parent_query_mismatch", "no_relevant_units", "extracted")})
     cards = []
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="chunk-pilot-", dir=output_dir.parent) as temp:
@@ -82,12 +87,14 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
              (stage / "contexts.jsonl").open("w", encoding="utf-8") as contexts_file, \
              (stage / "chunks.csv").open("w", newline="", encoding="utf-8") as csv_file:
             writer = csv.DictWriter(csv_file, fieldnames=["chunk_id", "source_id", "callsign", "start", "end",
-                "query_matches", "token_count", "text", "provenance_precision", "chunk_snippet_ids_json"])
+                "query_matches", "full_boolean_match", "flattened_boolean_match",
+                "token_count", "text", "provenance_precision", "chunk_snippet_ids_json"])
             writer.writeheader()
             for record in reader(input_path):
                 extraction = chunk_text(record["text"], query, config, relevance_scorer=scorer)
                 counts["input_contexts"] += 1
                 counts[extraction["status"]] += 1
+                counts["rejected_chunks"] += len(extraction["rejected_chunks"])
                 counts[record["provenance_precision"]] += 1
                 counts[record["export_kind"]] += 1
                 contexts_file.write(json.dumps({"run_id": run_id, "record": record, "extraction": extraction},
@@ -99,10 +106,13 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
                     chunks_file.write(json.dumps(result, ensure_ascii=False, allow_nan=False) + "\n")
                     writer.writerow({"chunk_id": chunk_id, "source_id": record["id"],
                         "callsign": record["source"].get("callsign", ""),
-                        **{k: chunk[k] for k in ("start", "end", "query_matches", "token_count", "text")},
+                        **{k: chunk[k] for k in ("start", "end", "query_matches", "full_boolean_match",
+                                               "flattened_boolean_match", "token_count", "text")},
                         "provenance_precision": provenance["provenance_precision"],
                         "chunk_snippet_ids_json": json.dumps(provenance["chunk_snippet_ids"])})
                     counts["chunks"] += 1
+                    counts["full_boolean_chunks"] += chunk["full_boolean_match"]
+                    counts["flattened_boolean_chunks"] += chunk["flattened_boolean_match"]
                     counts["locally_matching_chunks" if chunk["query_matches"] else "topic_fragment_chunks"] += 1
                     if len(cards) < review_limit:
                         cards.append(review_card(record, chunk, provenance))
@@ -127,6 +137,8 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
             'h2{font-size:17px}.chunk{font-size:19px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}'
             'mark{background:#ffdf86}summary{cursor:pointer}</style>'
             f'<h1>{heading}</h1><p>Topic-coherent extraction pilot · {"semantic + lexical" if semantic else "lexical Boolean baseline"}</p>'
+            f'<p>Chunk matching level: {html.escape(config.effective_matching_level)}. '
+            'Parent selection always requires the full Boolean query.</p>'
             f'<pre>{html.escape(definition["query"])}</pre>'
             f'<p>{counts["input_contexts"]} input contexts; {counts["chunks"]} chunks. '
             f'Showing the first {len(cards)} chunks. Source context is preserved below each passage.</p>'
@@ -149,8 +161,12 @@ def main():
     parser.add_argument("--config", type=Path, help="JSON with ChunkConfig fields")
     parser.add_argument("--semantic-config", type=Path, help="JSON: topic_words, pinned revision, optional model_name")
     parser.add_argument("--review-limit", type=int, default=100)
+    parser.add_argument("--matching-level", choices=("full_boolean", "flattened_boolean"),
+                        help="Chunk acceptance level; overrides config and legacy require_chunk_query")
     args = parser.parse_args()
     config = ChunkConfig(**json.loads(args.config.read_text())) if args.config else ChunkConfig()
+    if args.matching_level:
+        config = replace(config, matching_level=args.matching_level, require_chunk_query=False)
     semantic = json.loads(args.semantic_config.read_text()) if args.semantic_config else None
     manifest = run_pilot(args.input, args.query_file, args.output_dir, config=config,
                          semantic=semantic, review_limit=args.review_limit)

@@ -157,11 +157,14 @@ def test_failed_pilot_does_not_publish(tmp_path):
     assert not (tmp_path/'out').exists()
 
 
-def test_failed_boolean_branch_does_not_seed_relevance():
+def test_flattening_includes_atoms_from_unsatisfied_branches():
     text = 'Alpha. Noise one. Noise two. Noise three. Noise four. Gamma.'
     result = chunk_text(text, '(alpha AND beta) OR gamma', ChunkConfig(context_units=0))
-    assert [c['text'] for c in result['chunks']] == ['Gamma.']
-    assert result['units'][0]['positive_atoms'] == []
+    assert [c['text'] for c in result['chunks']] == ['Alpha.', 'Gamma.']
+    assert result['units'][0]['positive_atoms'] == ['alpha']
+    strict = chunk_text(text, '(alpha AND beta) OR gamma',
+                        ChunkConfig(context_units=0, matching_level='full_boolean'))
+    assert [c['text'] for c in strict['chunks']] == ['Gamma.']
 
 
 def test_optional_full_query_requirement():

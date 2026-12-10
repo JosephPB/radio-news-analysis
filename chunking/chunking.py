@@ -9,7 +9,7 @@ import math
 import re
 
 TOKENIZER = "unicode-words-apostrophes-lower-v1"
-METHOD = "boolean-topic-spans-v1"
+METHOD = "boolean-topic-spans-v2"
 WORD = re.compile(r"\w+(?:['’]\w+)*", re.UNICODE)
 BOUNDARY = re.compile(r"[.!?;]+(?:[ \t]+|$)|\n+", re.MULTILINE)
 
@@ -147,6 +147,15 @@ class BooleanQuery:
     def matches(self, text):
         return self.evaluate(self.occurrences(text))
 
+    def evaluate_flattened(self, occurrences, start=0, end=None):
+        """OR of all positive atoms, preserving phrases/wildcards and NOT polarity.
+
+        The full query remains mandatory on the parent. An atom from an
+        unsuccessful OR branch can still be relevant inside that selected parent.
+        """
+        return any(a >= start and (end is None or b <= end)
+                   for index in self.positive for a, b in occurrences[index])
+
     def supporting_atoms(self, occurrences):
         """Positive evidence only from branches that support the parent's truth."""
         def truth(node):
@@ -174,11 +183,15 @@ class ChunkConfig:
     # Four intervening nonrelevant units split a passage, as in the original.
     max_irrelevant_units: int = 3
     context_units: int = 1
+    matching_level: str = "flattened_boolean"
+    # Backwards-compatible alias for full_boolean; use matching_level in new code.
     require_chunk_query: bool = False
     similarity_threshold: float = 0.45
     junk_phrases: tuple = ()
 
     def __post_init__(self):
+        if self.matching_level not in ("full_boolean", "flattened_boolean"):
+            raise ValueError("matching_level must be full_boolean or flattened_boolean")
         if type(self.require_chunk_query) is not bool:
             raise ValueError("require_chunk_query must be a Boolean")
         for name in ("max_irrelevant_units", "context_units"):
@@ -189,6 +202,10 @@ class ChunkConfig:
             raise ValueError("similarity_threshold must be between zero and one")
         if not isinstance(self.junk_phrases, (tuple, list)) or any(not isinstance(p, str) or not p.strip() for p in self.junk_phrases):
             raise ValueError("junk_phrases must contain nonempty strings")
+
+    @property
+    def effective_matching_level(self):
+        return "full_boolean" if self.require_chunk_query else self.matching_level
 
 
 def text_units(text):
@@ -218,8 +235,9 @@ def chunk_text(text, query, config=None, *, units=None, relevance_scorer=None):
     query = query if isinstance(query, BooleanQuery) else BooleanQuery(query)
     occurrences = query.occurrences(text)
     parent_match = query.evaluate(occurrences)
-    active_atoms = query.supporting_atoms(occurrences) if parent_match else set()
-    result = {"parent_query_matches": parent_match, "chunks": [], "units": [],
+    active_atoms = query.positive if parent_match else set()
+    result = {"parent_query_matches": parent_match, "chunks": [], "rejected_chunks": [], "units": [],
+              "matching_level": config.effective_matching_level,
               "method": METHOD, "tokenizer": TOKENIZER, "config": asdict(config)}
     if not parent_match:
         result["status"] = "parent_query_mismatch"
@@ -278,13 +296,19 @@ def chunk_text(text, query, config=None, *, units=None, relevance_scorer=None):
         evidence = [{"atom": query.atoms[j][0], "start": a, "end": b}
                     for j in sorted(active_atoms) for a, b in occurrences[j] if a >= start and b <= end]
         local_match = query.evaluate(occurrences, start, end)
-        if config.require_chunk_query and not local_match:
-            continue
-        result["chunks"].append({"start": start, "end": end, "text": text[start:end],
+        flattened_match = query.evaluate_flattened(occurrences, start, end)
+        chunk = {"start": start, "end": end, "text": text[start:end],
             "unit_indices": list(range(first, last+1)), "evidence": evidence,
             "query_matches": local_match,
+            "full_boolean_match": local_match, "flattened_boolean_match": flattened_match,
             "token_count": len(tokens(text[start:end])),
             "starts_at_source_edge": start == len(text)-len(text.lstrip()),
-            "ends_at_source_edge": end == len(text.rstrip())})
-    result["status"] = "extracted" if result["chunks"] else "no_relevant_units"
+            "ends_at_source_edge": end == len(text.rstrip())}
+        accepted = local_match if config.effective_matching_level == "full_boolean" else flattened_match
+        if accepted:
+            result["chunks"].append(chunk)
+        else:
+            result["rejected_chunks"].append({**chunk, "rejection_reason": "chunk_matching_level"})
+    result["status"] = ("extracted" if result["chunks"] else
+                        "no_chunks_at_matching_level" if result["rejected_chunks"] else "no_relevant_units")
     return result

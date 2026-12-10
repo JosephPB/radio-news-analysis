@@ -1,0 +1,99 @@
+[
+  {
+    "id": "and_across_units",
+    "query": "alpha AND beta",
+    "text": "Alpha begins. Beta follows.",
+    "parent_match": true,
+    "flattened": ["Alpha begins. Beta follows."],
+    "full": ["Alpha begins. Beta follows."]
+  },
+  {
+    "id": "split_and_evidence",
+    "query": "alpha AND beta",
+    "text": "Alpha begins. One. Two. Three. Four. Beta ends.",
+    "parent_match": true,
+    "flattened": ["Alpha begins.", "Beta ends."],
+    "full": []
+  },
+  {
+    "id": "unsatisfied_branch_still_relevant",
+    "query": "(alpha AND beta) OR gamma",
+    "text": "Alpha alone. One. Two. Three. Four. Gamma wins.",
+    "parent_match": true,
+    "flattened": ["Alpha alone.", "Gamma wins."],
+    "full": ["Gamma wins."]
+  },
+  {
+    "id": "failed_parent_never_admitted",
+    "query": "alpha AND beta",
+    "text": "Alpha alone.",
+    "parent_match": false,
+    "flattened": [],
+    "full": []
+  },
+  {
+    "id": "not_excludes_parent",
+    "query": "alpha AND NOT sports",
+    "text": "Alpha starts. Sports ends.",
+    "parent_match": false,
+    "flattened": [],
+    "full": []
+  },
+  {
+    "id": "negative_atoms_not_flattened",
+    "query": "(alpha AND NOT sports) OR gamma",
+    "text": "Sports only. One. Two. Three. Four. Gamma wins.",
+    "parent_match": true,
+    "flattened": ["Gamma wins."],
+    "full": ["Gamma wins."]
+  },
+  {
+    "id": "quoted_phrase_is_not_split_into_words",
+    "query": "\"border wall\" OR furlough*",
+    "text": "Border alone. One. Two. Three. Four. Furloughed workers.",
+    "parent_match": true,
+    "flattened": ["Furloughed workers."],
+    "full": ["Furloughed workers."]
+  },
+  {
+    "id": "wildcard_and_phrase_separate_passages",
+    "query": "\"border wall\" AND furlough*",
+    "text": "Border wall funding. One. Two. Three. Four. Furloughed staff.",
+    "parent_match": true,
+    "flattened": ["Border wall funding.", "Furloughed staff."],
+    "full": []
+  },
+  {
+    "id": "cross_snippet_phrase",
+    "query": "\"new york\" AND election*",
+    "text": "New\nYork elections",
+    "parent_match": true,
+    "flattened": ["New\nYork elections"],
+    "full": ["New\nYork elections"]
+  },
+  {
+    "id": "double_negation_positive",
+    "query": "alpha AND NOT NOT beta",
+    "text": "Alpha. One. Two. Three. Four. Beta.",
+    "parent_match": true,
+    "flattened": ["Alpha.", "Beta."],
+    "full": []
+  },
+  {
+    "id": "negated_group_no_positive_leak",
+    "query": "(alpha AND NOT (sports OR weather)) OR gamma",
+    "text": "Weather report. One. Two. Three. Four. Gamma.",
+    "parent_match": true,
+    "flattened": ["Gamma."],
+    "full": ["Gamma."]
+  },
+  {
+    "id": "semantic_only_candidate_not_a_lexical_match",
+    "query": "alpha",
+    "text": "Alpha. One. Two. Three. Four. Related subject.",
+    "scores": [0, 0, 0, 0, 0, 0.9],
+    "parent_match": true,
+    "flattened": ["Alpha."],
+    "full": ["Alpha."]
+  }
+]

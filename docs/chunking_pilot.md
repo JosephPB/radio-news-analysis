@@ -111,3 +111,27 @@ Independent checks on all 1,103 final pilot chunks verified exact source slices,
 member overlap slices, local Boolean truth, distinct chunk IDs, no within-parent
 chunk overlap, and input/output/current-code hashes. The distributable wheel built
 without fetching dependencies and includes both `radiotalk` and `chunking`.
+
+## Follow-up: two levels and fast fixtures
+
+The results above remain the historical v1 extraction pilot. The current
+`boolean-topic-spans-v2` adds explicit full and flattened Boolean chunk matching;
+the complete parent query remains mandatory. All positive atoms, including terms
+from an unsuccessful OR branch, can seed topical candidates inside a selected
+parent. Full matching then retains a subset of the same candidate passages.
+Both labels are exported, and filtered candidates remain in the audit output.
+
+Routine development now uses 12 hand-annotated cases and six real contexts copied
+from the existing exports, with source hashes and member provenance retained.
+Run `python -m pytest -q tests/test_chunking.py tests/test_chunking_fixtures.py`.
+No full-month run or source reconstruction is needed. The fixture README documents
+selection and limitations. The larger pilot above has not been rerun for this
+change; its original hashes and results are deliberately preserved.
+
+Follow-up validation: **70 focused tests passed in 0.25 seconds**; the complete
+ordinary suite passed **354 tests, with 72 skipped**, in 1.70 seconds. No full-month
+processing or larger development-sample reconstruction was performed. The committed
+fixture directory is approximately 68 KB. A two-level review of the six real
+contexts produced seven flattened matches and six full matches; the additional
+midterm passage qualifies through positive terms within an already-selected
+context. Local review: `analysis-output/chunking-matching-levels-small-v2/review.html`.

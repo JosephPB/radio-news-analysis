@@ -26,18 +26,35 @@ the reusable core has no RadioTalk, CSV, pandas, spaCy or search-service depende
    boundaries are therefore usable even where ASR punctuation is missing. The
    core also accepts externally supplied exact unit offsets. It does not claim to
    recover grammatical sentences from unpunctuated speech.
-3. Mark units relevant if they intersect positive term/phrase occurrences from a
-   **satisfied Boolean branch**, or an optional semantic score reaches the threshold.
-   For `(alpha AND beta) OR gamma`, `alpha` does not seed relevance when only the
-   `gamma` branch succeeds. Phrases may cross unit boundaries within one parent.
+3. Mark units relevant if they intersect **any positive query atom**, or an optional
+   semantic score reaches the threshold. For `(alpha AND beta) OR gamma`, an
+   `alpha` passage remains a candidate even if only `gamma` selected the parent.
+   Negative atoms are not relevance anchors. Quoted phrases remain intact and
+   wildcards retain their token matching semantics. Phrases may cross unit boundaries.
 4. Join relevant units across up to three intervening nonrelevant units by default.
    Four or more split the passage. Retain one surrounding unit on either side by
    default; discard the rest of long irrelevant gaps. Context expansion never
    makes outputs overlap. Configured junk units are hard barriers.
-5. Return exact contiguous source substrings and provenance, with **local Boolean
-   truth** reported on each chunk. If AND evidence was separated by a long gap,
-   topical fragments can individually fail the full query. Set
-   `require_chunk_query: true` to retain only locally satisfying passages.
+5. Label every candidate with **both matching levels**, then apply the configured
+   acceptance level. `flattened_boolean` (default) accepts any positive query atom;
+   `full_boolean` requires the entire nested expression to match the chunk. Both
+   use identical candidates and context boundaries, so full matches are a subset
+   of flattened matches. If AND evidence is separated by a long off-topic gap,
+   the resulting fragments can still qualify at the flattened level. Rejected
+   candidates and their flags remain in `contexts.jsonl`.
+
+The full Boolean requirement on the **parent context never changes**. Flattening
+means OR over positive atoms, not over individual words inside phrases, and not
+turning excluded terms into keywords. For example, `"border wall" AND furlough*
+AND NOT sports` flattens to `"border wall" OR furlough*` only for chunk matching.
+Semantic scores can expand passages, but a purely semantic candidate with no
+positive lexical atom passes neither of these two lexical matching levels.
+
+`query_matches` remains a compatibility alias for `full_boolean_match`. Both
+`full_boolean_match` and `flattened_boolean_match` appear in CSV, JSONL and review
+labels. Manifest counts for the two levels overlap; do not sum them. The old
+`require_chunk_query: true` setting still resolves to `full_boolean`. New code
+should use `matching_level`; the CLI option overrides both config settings.
 
 There is no lower/upper length target, generative rewriting, punctuation restoration,
 question/sign-off splitting, repeated-sentence deletion, or silent deduplication.
@@ -99,7 +116,7 @@ Optional `--config settings.json`:
 {
   "max_irrelevant_units": 3,
   "context_units": 1,
-  "require_chunk_query": false,
+  "matching_level": "flattened_boolean",
   "similarity_threshold": 0.45,
   "junk_phrases": []
 }
@@ -160,7 +177,35 @@ chunks, locally matching chunks and topical fragments. Chunks are not independen
 broadcasts or query occurrence counts. The same source can occur under several
 event queries; do not sum overlapping event populations as unique content.
 
-## Reproduce the local radio pilot
+## Fast small-sample development (recommended)
+
+Routine tests use 12 hand-annotated synthetic cases plus **six committed real
+contexts** (four midterm, two hurricane) in `tests/fixtures/chunking/`. They require
+no October source file, OpenSearch service or embedding-model download:
+
+```sh
+python -m pytest -q tests/test_chunking.py tests/test_chunking_fixtures.py
+```
+
+The fixture manifest pins the exported source hashes, ordered context IDs and
+fixture checksums. These examples test behavior and provenance; they are not a
+representative or human-labelled relevance evaluation set. See the fixture README.
+
+Generate a small review for either matching level:
+
+```sh
+python -m chunking.pilot \
+  --input tests/fixtures/chunking/midterm_elections/contexts.csv \
+  --query-file tests/fixtures/chunking/midterm_elections/query.yaml \
+  --matching-level flattened_boolean \
+  --output-dir analysis-output/midterm-small-flat
+```
+
+Use `--matching-level full_boolean` with a different output directory to inspect
+the stricter subset. This processes only four contexts. There is no need to rerun
+context reconstruction or the full-month corpus during routine development.
+
+## Reproduce the original larger development pilot (optional)
 
 No exported contexts or running OpenSearch instance were available in the local
 checkout when this pilot was built. The following explicit offline path uses the

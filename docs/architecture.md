@@ -150,3 +150,16 @@ exact text spans, carry member provenance where available, and distinguish
 parent matches from local Boolean matches. The executed development-sample pilot
 is a lexical baseline; the optional semantic scorer has not yet been empirically
 validated on these inputs.
+
+### Two chunk matching levels and bounded regression fixtures
+
+`boolean-topic-spans-v2` always applies the complete Boolean expression at parent
+selection. Within selected parents, all positive query atoms seed common candidate
+passages. `flattened_boolean` (default) retains candidates with any positive atom;
+`full_boolean` retains only those satisfying the entire expression. Phrases and
+wildcards retain their meaning, and NOT atoms do not become relevance keywords.
+Each candidate records both flags; rejected candidates remain auditable. This
+supersedes v1's restriction to atoms in successful parent branches. Context and
+indexed search/count semantics are unchanged. Routine regression work uses the
+12 synthetic cases and six source-linked real contexts in
+`tests/fixtures/chunking`, without rebuilding or scanning October.

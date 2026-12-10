@@ -1,0 +1,31 @@
+{
+  "selection": "First four midterm contexts and first two hurricane contexts in existing offline pilot export order; not representative or human relevance labels.",
+  "coverage": "2018-10-31T16:00:00Z to 2018-11-01T00:00:00Z",
+  "sources": {
+    "midterm_elections": {
+      "original_export": "analysis-output/chunking-pilot-dev-v2/midterm_elections/contexts.csv",
+      "original_export_sha256": "f6e4428a4158ef3d017c3a42f713a300fbd7c2417c58e910a2ace07bb77bad74",
+      "records": 4,
+      "context_ids": [
+        "176a9c77c9881ee10bd2e4c717df1e23594ed7994cf674c548360dab872b0863",
+        "d34559bc5502b36dc099d637a9b41e43a70f542b48ffd8557e502368cd2887fa",
+        "ac54125f98a905d2a6fa8968ac4c0a584569ed7077bb88414138c809f161d818",
+        "38242b281ef2fa8d6ed8111998722e6e2a25acc88c48af2588735cf77e3a9690"
+      ],
+      "fixture_sha256": "9a4aeb6105bd1f78f8c03ce17656008bc6ca67ac60784f5b82139b3fd54140d9",
+      "query_sha256": "1b59807c795f81366fc083c43a948669e18d2dfaac207e7ced5953d27849ab96"
+    },
+    "hurricane_michael": {
+      "original_export": "analysis-output/chunking-pilot-dev-v2/hurricane_michael/contexts.csv",
+      "original_export_sha256": "c4fff8155844fa445444855ec99bc874a160d4d391d458c995984728c6348a49",
+      "records": 2,
+      "context_ids": [
+        "718fda46f06f18cf66709abf16dc6abe7803164b71d614783228413779be1949",
+        "7051cda40cbfbd115fac8d3114f02451809d27a120992b796f89de96db276e1f"
+      ],
+      "fixture_sha256": "0cc0c45a48d2842b48e67a36a62291e980e69fd22b575a3bedfc265c2c990f0c",
+      "query_sha256": "8021e81ca13e8a5831fdf576bad0d279a3fd18badcfa5df5a97aa5010f9672b0"
+    }
+  },
+  "csv_serialization": "LF record separators; parsed source fields unchanged"
+}
