@@ -1,0 +1,161 @@
+"""Stream RadioTalk exports into auditable chunks and a bounded HTML review."""
+import argparse
+from collections import Counter
+from dataclasses import asdict
+import html
+import importlib.metadata
+import json
+from pathlib import Path
+import platform
+import tempfile
+
+from .chunking import BooleanQuery, ChunkConfig, METHOD, TOKENIZER, chunk_text
+from .utils import chunk_provenance, digest, file_sha256, read_analysis_json, read_contexts_csv
+
+
+def load_query(path):
+    import yaml
+    raw = Path(path).read_text(encoding="utf-8")
+    node = yaml.compose(raw, Loader=yaml.SafeLoader)
+    if not isinstance(node, yaml.MappingNode):
+        raise ValueError("Query file must be a mapping")
+    keys = [k.value for k, _ in node.value]
+    if len(set(keys)) != len(keys):
+        raise ValueError("Duplicate query fields")
+    spec = yaml.safe_load(raw)
+    if not isinstance(spec.get("query"), str):
+        raise ValueError("Query file requires a string query")
+    # Preserve the original four-field event definition verbatim in the manifest.
+    # Dates describe upstream selection; this stage does not repeat date retrieval.
+    return spec
+
+
+def review_card(record, chunk, provenance):
+    text = record["text"]
+    a, b = chunk["start"], chunk["end"]
+    highlighted = html.escape(text[:a]) + '<mark>' + html.escape(text[a:b]) + '</mark>' + html.escape(text[b:])
+    label = "full query matches" if chunk["query_matches"] else "topic fragment; full query does not match locally"
+    station = record["source"].get("callsign", "")
+    return (f'<article><h2>{html.escape(str(station))} · {html.escape(label)}</h2>'
+            f'<p class="chunk">{html.escape(chunk["text"])}</p>'
+            f'<p>{chunk["token_count"]} tokens · source offsets [{a}, {b}) · '
+            f'{html.escape(provenance["provenance_precision"])}</p>'
+            f'<details><summary>Original context and provenance</summary><pre>{highlighted}</pre>'
+            f'<pre>{html.escape(json.dumps(provenance, ensure_ascii=False, indent=2))}</pre></details></article>')
+
+
+def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None, review_limit=100):
+    config = config or ChunkConfig()
+    if type(review_limit) is not int or review_limit < 0:
+        raise ValueError("review_limit must be nonnegative")
+    input_path, query_file, output_dir = map(Path, (input_path, query_file, output_dir))
+    if output_dir.exists():
+        raise FileExistsError(f"Refusing to overwrite {output_dir}")
+    definition = load_query(query_file)
+    query = BooleanQuery(definition["query"])
+    scorer = None
+    if semantic:
+        from .semantic import minilm_scorer
+        scorer = minilm_scorer(**semantic)
+    package = Path(__file__).parent
+    code = {name: file_sha256(package / name) for name in
+            ("chunking.py", "utils.py", "pilot.py", "semantic.py")}
+    versions = {}
+    for name in ("PyYAML", "sentence-transformers", "torch", "transformers", "numpy"):
+        try: versions[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError: pass
+    settings = {"method": METHOD, "tokenizer": TOKENIZER, "config": asdict(config),
+                "semantic": semantic, "code_sha256": code, "python": platform.python_version(),
+                "dependencies": versions, "input_sha256": file_sha256(input_path),
+                "query_file_sha256": file_sha256(query_file), "definition": definition}
+    run_id = digest(settings)
+    reader = read_analysis_json if input_path.suffix.lower() == ".json" else read_contexts_csv
+    counts = Counter({key: 0 for key in ("input_contexts", "chunks", "locally_matching_chunks",
+                     "topic_fragment_chunks", "parent_query_mismatch", "no_relevant_units", "extracted")})
+    cards = []
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="chunk-pilot-", dir=output_dir.parent) as temp:
+        stage = Path(temp) / "result"
+        stage.mkdir()
+        import csv
+        with (stage / "chunks.jsonl").open("w", encoding="utf-8") as chunks_file, \
+             (stage / "contexts.jsonl").open("w", encoding="utf-8") as contexts_file, \
+             (stage / "chunks.csv").open("w", newline="", encoding="utf-8") as csv_file:
+            writer = csv.DictWriter(csv_file, fieldnames=["chunk_id", "source_id", "callsign", "start", "end",
+                "query_matches", "token_count", "text", "provenance_precision", "chunk_snippet_ids_json"])
+            writer.writeheader()
+            for record in reader(input_path):
+                extraction = chunk_text(record["text"], query, config, relevance_scorer=scorer)
+                counts["input_contexts"] += 1
+                counts[extraction["status"]] += 1
+                counts[record["provenance_precision"]] += 1
+                counts[record["export_kind"]] += 1
+                contexts_file.write(json.dumps({"run_id": run_id, "record": record, "extraction": extraction},
+                                               ensure_ascii=False, allow_nan=False) + "\n")
+                for chunk in extraction["chunks"]:
+                    provenance = chunk_provenance(record, chunk)
+                    chunk_id = digest([run_id, record["id"], provenance["source_text_sha256"], chunk["start"], chunk["end"]])
+                    result = {"chunk_id": chunk_id, "run_id": run_id, **chunk, "provenance": provenance}
+                    chunks_file.write(json.dumps(result, ensure_ascii=False, allow_nan=False) + "\n")
+                    writer.writerow({"chunk_id": chunk_id, "source_id": record["id"],
+                        "callsign": record["source"].get("callsign", ""),
+                        **{k: chunk[k] for k in ("start", "end", "query_matches", "token_count", "text")},
+                        "provenance_precision": provenance["provenance_precision"],
+                        "chunk_snippet_ids_json": json.dumps(provenance["chunk_snippet_ids"])})
+                    counts["chunks"] += 1
+                    counts["locally_matching_chunks" if chunk["query_matches"] else "topic_fragment_chunks"] += 1
+                    if len(cards) < review_limit:
+                        cards.append(review_card(record, chunk, provenance))
+        # Fail rather than publish a result against files modified during streaming.
+        if file_sha256(input_path) != settings["input_sha256"] or file_sha256(query_file) != settings["query_file_sha256"]:
+            raise ValueError("Input or query file changed during extraction")
+        manifest = {"status": "complete", "run_id": run_id, **settings,
+            "input_file": str(input_path.resolve()), "query_file": str(query_file.resolve()),
+            "counts": dict(counts), "reviewed_preview_count": len(cards),
+            "review_selection": "first N chunks in input order; not representative sampling",
+            "offset_unit": "half-open Unicode code points; member original offsets are UTF-16",
+            "notes": ["Dates in the query file describe upstream selection, not a new date filter.",
+                      "Local tokenizer is not certified equivalent to OpenSearch/Lucene.",
+                      "Chunks are topical passages, not occurrence counts or independent broadcasts.",
+                      "No fixed length target; no punctuation restoration; no text rewriting."]}
+        (stage / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+        (stage / "query.yaml").write_bytes(query_file.read_bytes())
+        heading = html.escape(str(definition.get("title", "Radio pilot")))
+        page = ('<!doctype html><html lang="en"><meta charset="utf-8"><title>' + heading + '</title>'
+            '<style>body{font:16px/1.6 system-ui;max-width:1000px;margin:40px auto;padding:0 24px;color:#182632;background:#f5f7f8}'
+            'article{background:white;border:1px solid #ccd5dc;border-radius:10px;padding:20px;margin:20px 0}'
+            'h2{font-size:17px}.chunk{font-size:19px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}'
+            'mark{background:#ffdf86}summary{cursor:pointer}</style>'
+            f'<h1>{heading}</h1><p>Topic-coherent extraction pilot · {"semantic + lexical" if semantic else "lexical Boolean baseline"}</p>'
+            f'<pre>{html.escape(definition["query"])}</pre>'
+            f'<p>{counts["input_contexts"]} input contexts; {counts["chunks"]} chunks. '
+            f'Showing the first {len(cards)} chunks. Source context is preserved below each passage.</p>'
+            '<p>Lengths emerge from relevance and continuity. Local Boolean truth is shown separately. '
+            'Snippet times are not word-level timing. This preview is not a representative sample.</p>'
+            + ''.join(cards) + '</html>')
+        (stage / "review.html").write_text(page, encoding="utf-8")
+        # Include hashes of outputs in the manifest (excluding the manifest itself).
+        manifest["outputs_sha256"] = {p.name: file_sha256(p) for p in sorted(stage.iterdir()) if p.name != "manifest.json"}
+        (stage / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+        stage.rename(output_dir)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--query-file", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--config", type=Path, help="JSON with ChunkConfig fields")
+    parser.add_argument("--semantic-config", type=Path, help="JSON: topic_words, pinned revision, optional model_name")
+    parser.add_argument("--review-limit", type=int, default=100)
+    args = parser.parse_args()
+    config = ChunkConfig(**json.loads(args.config.read_text())) if args.config else ChunkConfig()
+    semantic = json.loads(args.semantic_config.read_text()) if args.semantic_config else None
+    manifest = run_pilot(args.input, args.query_file, args.output_dir, config=config,
+                         semantic=semantic, review_limit=args.review_limit)
+    print(json.dumps({"output": str(args.output_dir), "counts": manifest["counts"]}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

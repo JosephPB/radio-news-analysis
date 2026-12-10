@@ -1,0 +1,197 @@
+{
+  "sample_records": 224669,
+  "reconstructed_contexts": 46406,
+  "selection": "offline local Boolean, October 31 development sample only",
+  "events": {
+    "alabama_tornado": {
+      "input_contexts": 1,
+      "chunks": 1,
+      "locally_matching_chunks": 1,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 1,
+      "member_offsets": 1,
+      "contexts_csv": 1
+    },
+    "anchorage_earthquake": {
+      "input_contexts": 0,
+      "chunks": 0,
+      "locally_matching_chunks": 0,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 0
+    },
+    "border_wall_national_emergency_and_veto": {
+      "input_contexts": 9,
+      "chunks": 13,
+      "locally_matching_chunks": 9,
+      "topic_fragment_chunks": 4,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 9,
+      "member_offsets": 9,
+      "contexts_csv": 9
+    },
+    "california_wildfires_camp_woolsey": {
+      "input_contexts": 11,
+      "chunks": 11,
+      "locally_matching_chunks": 11,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 11,
+      "member_offsets": 11,
+      "contexts_csv": 11
+    },
+    "govt_shutdown_border_wall": {
+      "input_contexts": 0,
+      "chunks": 0,
+      "locally_matching_chunks": 0,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 0
+    },
+    "hurricane_michael": {
+      "input_contexts": 20,
+      "chunks": 20,
+      "locally_matching_chunks": 20,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 20,
+      "member_offsets": 20,
+      "contexts_csv": 20
+    },
+    "inf_treaty_withdrawal": {
+      "input_contexts": 2,
+      "chunks": 2,
+      "locally_matching_chunks": 2,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 2,
+      "member_offsets": 2,
+      "contexts_csv": 2
+    },
+    "isis_territory_defeat_syria": {
+      "input_contexts": 0,
+      "chunks": 0,
+      "locally_matching_chunks": 0,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 0
+    },
+    "keystone_pipeline_ruling_and_permit": {
+      "input_contexts": 0,
+      "chunks": 0,
+      "locally_matching_chunks": 0,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 0
+    },
+    "midterm_elections": {
+      "input_contexts": 830,
+      "chunks": 963,
+      "locally_matching_chunks": 805,
+      "topic_fragment_chunks": 158,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 830,
+      "member_offsets": 830,
+      "contexts_csv": 830
+    },
+    "midwest_floods": {
+      "input_contexts": 3,
+      "chunks": 6,
+      "locally_matching_chunks": 0,
+      "topic_fragment_chunks": 6,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 3,
+      "member_offsets": 3,
+      "contexts_csv": 3
+    },
+    "mueller_probe_cohen_manafort_stone": {
+      "input_contexts": 78,
+      "chunks": 84,
+      "locally_matching_chunks": 74,
+      "topic_fragment_chunks": 10,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 78,
+      "member_offsets": 78,
+      "contexts_csv": 78
+    },
+    "national_climate_assessment": {
+      "input_contexts": 1,
+      "chunks": 1,
+      "locally_matching_chunks": 1,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 1,
+      "member_offsets": 1,
+      "contexts_csv": 1
+    },
+    "polar_vortex": {
+      "input_contexts": 0,
+      "chunks": 0,
+      "locally_matching_chunks": 0,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 0
+    },
+    "senate_yemen_war_powers_saudi": {
+      "input_contexts": 0,
+      "chunks": 0,
+      "locally_matching_chunks": 0,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 0
+    },
+    "student_climate_strike": {
+      "input_contexts": 0,
+      "chunks": 0,
+      "locally_matching_chunks": 0,
+      "topic_fragment_chunks": 0,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 0
+    },
+    "syria_troop_withdrawal_mattis_resignation": {
+      "input_contexts": 1,
+      "chunks": 2,
+      "locally_matching_chunks": 0,
+      "topic_fragment_chunks": 2,
+      "parent_query_mismatch": 0,
+      "no_relevant_units": 0,
+      "extracted": 1,
+      "member_offsets": 1,
+      "contexts_csv": 1
+    }
+  },
+  "checks": {
+    "all_source_slices_exact": true,
+    "all_member_overlaps_exact": true,
+    "output_checksums_valid": true,
+    "current_code_hashes_match": true,
+    "no_within_context_overlap": true
+  },
+  "selected_event_context_pairs": 956,
+  "chunks": 1103,
+  "locally_matching_chunks": 923,
+  "topic_fragment_chunks": 180,
+  "tests": {
+    "passed": 326,
+    "skipped": 71,
+    "real_sample_enabled": true
+  },
+  "wheel_build": "passed"
+}

@@ -137,3 +137,16 @@ Phase 3A created temporary test indexes on the pinned engine and verified mappin
 ## Phase 5A presentation layer
 
 The [Streamlit interface](phase5a.md) delegates complete research analysis to `RadioTalkSearch.search`. It preserves all populations/scopes and uses API-provided buckets, highlights and neighbors. Session state retains a completed result; view/plot/export interactions do not execute another search. CSV/JSON exports distinguish complete aggregates from bounded returned excerpts. Backend, mappings, context policy and ingestion are unchanged.
+
+## Downstream topic extraction pilot
+
+The [Boolean chunking pilot](chunking_pilot.md) adds a separate extraction layer
+for comparison with news titles and optional leads. The existing immutable
+snippet/context construction, retrieval and occurrence-count contracts remain
+unchanged. Batch CSV exports now retain optional member offset/time and context
+policy metadata. The chunking core has an explicit local tokenizer and records
+any local-query attrition; it is not asserted equivalent to Lucene. Chunks preserve
+exact text spans, carry member provenance where available, and distinguish
+parent matches from local Boolean matches. The executed development-sample pilot
+is a lexical baseline; the optional semantic scorer has not yet been empirically
+validated on these inputs.

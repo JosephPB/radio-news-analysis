@@ -1,123 +1,197 @@
-# Radio Chunking Pipeline
+# Boolean topic chunking
 
-For each clip it:
+This package extracts topic-focused passages from longer source texts. The intended
+comparison is with news **titles, optionally plus the first sentence**, or other
+short messages. Length is an observed output, not a target or an equivalence claim.
+No fixed word limit is imposed. Input may be a RadioTalk context or a longer text;
+the reusable core has no RadioTalk, CSV, pandas, spaCy or search-service dependency.
 
-1. **Keyword filter** – keeps rows that mention at least one mission keyword **and** one country word.
-2. **Sentence relevance** – splits the text into sentences and marks a sentence relevant if it contains a keyword or is semantically close to the topic words (MiniLM embeddings). Keeps the span from the first to the last relevant sentence.
-3. **Sub-chunking** – splits that span into coherent clippings (on questions, sign-offs, time/date announcements, and long runs of off-topic sentences), removes junk phrases and repeated sentences.
+## Layout
 
-The output has **one row per clipping**.
+- `chunking.py`: nested Boolean parsing, explicit token matching, relevance,
+  continuity and exact source spans.
+- `utils.py`: RadioTalk batch CSV, UI excerpt CSV and analysis JSON adapters;
+  member offsets, source IDs and timestamp provenance.
+- `semantic.py`: optional, lazily loaded MiniLM relevance scorer.
+- `pilot.py`: streaming export processing, manifest, CSV/JSONL and HTML review.
+- `legacy.py` and `LEGACY_README.md`: the supplied Excel/mission pipeline, preserved
+  unchanged for reference and reproducibility. Run `python chunking/legacy.py`
+  with the original requirements to use it. It is not the new method.
 
----
+## What the method does
 
-## 1. Setup
+1. Evaluate the **complete nested Boolean query on the parent text only**. Metadata
+   cannot satisfy a text query. Semantic relevance cannot override this selection.
+2. Split the text into sentence/semicolon/newline units. RadioTalk's joined snippet
+   boundaries are therefore usable even where ASR punctuation is missing. The
+   core also accepts externally supplied exact unit offsets. It does not claim to
+   recover grammatical sentences from unpunctuated speech.
+3. Mark units relevant if they intersect positive term/phrase occurrences from a
+   **satisfied Boolean branch**, or an optional semantic score reaches the threshold.
+   For `(alpha AND beta) OR gamma`, `alpha` does not seed relevance when only the
+   `gamma` branch succeeds. Phrases may cross unit boundaries within one parent.
+4. Join relevant units across up to three intervening nonrelevant units by default.
+   Four or more split the passage. Retain one surrounding unit on either side by
+   default; discard the rest of long irrelevant gaps. Context expansion never
+   makes outputs overlap. Configured junk units are hard barriers.
+5. Return exact contiguous source substrings and provenance, with **local Boolean
+   truth** reported on each chunk. If AND evidence was separated by a long gap,
+   topical fragments can individually fail the full query. Set
+   `require_chunk_query: true` to retain only locally satisfying passages.
 
-Python 3.10+.
+There is no lower/upper length target, generative rewriting, punctuation restoration,
+question/sign-off splitting, repeated-sentence deletion, or silent deduplication.
+Those radio-specific rules from the original are not universal coherence rules.
+Long unpunctuated units may remain long. This limitation is visible in review and
+can be addressed with a separately validated unit segmenter, without changing
+Boolean selection or provenance.
 
-```bash
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
+Semantic scoring retains the original definition: the **maximum cosine similarity
+of a unit to any topic word/phrase**, not a topic centroid. The lexical baseline and
+semantic-plus-lexical method are named separately in the review. Topic words,
+model commit, threshold and software versions are recorded. The semantic model
+has its own input length limit; long units can be truncated internally by that
+model, although extracted source text is never truncated. Inspect segmentation
+before interpreting semantic results on long unpunctuated inputs.
+
+## Boolean dialect and offsets
+
+Supported: uppercase `AND`, `OR`, `NOT`, nested parentheses, quoted adjacent-token
+phrases, token wildcards `*`/`?`, and `A NOT B` shorthand. Parenthesize mixed AND/OR:
+`(A OR B) AND C`. Negative-only queries and negative-only OR branches are rejected.
+Field selectors, escaping, proximity/slop, regex and boosts fail explicitly.
+
+The local tokenizer `unicode-words-apostrophes-lower-v1` uses Unicode word runs
+with internal straight/curly apostrophes, lowercased; it does not stem, fold accents
+or drop stopwords. Punctuation separates tokens. Wildcards match whole normalized
+tokens. Thus `war` does not match `reward`, while `furlough*` matches `furloughed`.
+The 17 existing October–March event expressions are accepted.
+
+**This tokenizer is not certified equivalent to OpenSearch/Lucene.** The original
+OpenSearch retrieval and counts remain unchanged. A selected exported context
+that fails the local query is retained in `contexts.jsonl` with
+`parent_query_mismatch`; the manifest reports this attrition. Do not silently
+interpret the local evaluator as a replacement for the indexed occurrence counter.
+
+Chunk and evidence offsets are half-open **Unicode code points** into unchanged
+parent text. Original RadioTalk member offsets are half-open **UTF-16 units**;
+`utils.py` converts and validates them, including surrogate-pair boundaries.
+
+## Run on a batch export
+
+From the repository root, using the existing environment:
+
+```sh
+python -m pip install --no-build-isolation -e '.[chunking]'
+python -m chunking.pilot \
+  --input analysis-output/midterm_elections/contexts.csv \
+  --query-file examples/context_queries/october_march/midterm_elections.yaml \
+  --output-dir analysis-output/midterm_elections-chunks-v1
 ```
 
-The first run downloads the `all-MiniLM-L6-v2` embedding model (~90 MB) from Hugging Face automatically.
+The query file's dates are preserved as **upstream retrieval settings**, not applied
+as a new date filter by this command. Use the export produced for that query and
+date range. The full raw input checksum and definition checksum are pinned.
 
-## 2. Folder layout
-
-The script looks for mission folders **next to `chunking.py`**. Each mission folder needs a `config.json` and a `data/raw/` folder:
-
-```
-radio/
-├── chunking.py
-├── requirements.txt
-└── monusco/                  ← mission name (any folder with a config.json)
-    ├── config.json
-    └── data/
-        ├── raw/              ← put input .xlsx files here
-        └── processed/        ← output is written here (created automatically)
-```
-
-To add a mission, create a new folder (e.g. `unmiss/`) with its own `config.json` and `data/raw/`.
-
-## 3. Input file
-
-- Format: **`.xlsx` only** (CSV files in `raw/` are ignored).
-- Must contain the text column named in `text_col` (default `Translation`, i.e. the English translation).
-- Any other columns are kept and copied through to the output. Typical columns:
-  `Clip ID, File Name, Date of Reported, Radio Name, Source Text, Filters, Translation, Keywords detected`
-
-Note: Step 1 searches **all columns** of a row (not only the text column), so a keyword in e.g. `Keywords detected` or `File Name` also counts.
-
-## 4. Config file (`config.json`)
-
-All six keys are required:
-
-| Key | Type | What it does |
-|---|---|---|
-| `keywords` | list | Mission terms (names, acronyms, actors). Used in Step 1 and to mark sentences as relevant in Step 2. Case-insensitive substring match. |
-| `country_words` | list | Country / place terms. A row must contain at least one of these in Step 1. |
-| `topic_words` | list | Topic vocabulary. A sentence whose embedding is close to any of these is treated as relevant. |
-| `junk_phrases` | list | Sentences containing any of these are deleted (e.g. station jingles like `"top congo fm"`). Can be `[]`. |
-| `text_col` | string | Name of the column holding the transcript text. |
-| `sim_threshold` | number | Cosine similarity cut-off for Step 2 (0–1). Default `0.45`. Lower = keeps more sentences, higher = stricter. |
-
-Minimal example:
+Optional `--config settings.json`:
 
 ```json
 {
-    "keywords": ["MONUSCO", "peacekeepers", "M23"],
-    "country_words": ["DRC", "RDC", "Congo"],
-    "topic_words": ["military", "humanitarian", "conflict", "security"],
-    "junk_phrases": ["top congo fm"],
-    "text_col": "Translation",
-    "sim_threshold": 0.45
+  "max_irrelevant_units": 3,
+  "context_units": 1,
+  "require_chunk_query": false,
+  "similarity_threshold": 0.45,
+  "junk_phrases": []
 }
 ```
 
-You can keep several configs in one mission folder (e.g. `config_2.json`) and choose one with `--config`. The part after `config_` is added to the output filename, so results from different configs don't overwrite each other.
+For semantic relevance, install `sentence-transformers` from the supplied
+`requirements.txt` and pass `--semantic-config semantic.json` containing
+`topic_words`, a `revision` pinned to a 40-character model commit, and optionally
+`model_name` (default `sentence-transformers/all-MiniLM-L6-v2`). There is no model
+installation or download for the lexical pilot. A first semantic run may download
+the pinned model. No LLM inference is used.
 
-## 5. Running
+## Provenance and supported inputs
 
-```bash
-# Interactive: lists missions and asks which one
-python chunking.py
+The default reader accepts the existing `contexts.csv` and UI excerpt CSV format.
+For a `RadioTalkSearch` analysis JSON, pass the JSON path; only the returned
+**context excerpts** are processed, not display-only neighbors or aggregate counts.
+UI/JSON excerpts are explicitly marked as a **subset**, never a complete result.
+JSON analysis exports are bounded UI/API artifacts and are read in memory; batch
+CSV rows and pilot JSONL outputs are streamed.
 
-# Non-interactive
-python chunking.py --mission monusco
+Existing batch CSVs preserve parent ID, index, source checksum, ordered snippet
+IDs/source lines, station/show/geography, parent times and original text. They do
+not have member offsets or member times. Such inputs produce
+`provenance_precision: context_only`; chunk-specific snippet IDs and times remain
+null rather than being inferred from newlines.
 
-# Use an alternative config in the mission folder
-python chunking.py --mission monusco --config config_2.json
+New exports from `scripts.run_context_queries` add `members_json` and
+`context_metadata_json`. These preserve member source lines, offsets, times,
+speaker metadata, context-policy/build IDs and boundary/quality flags. With these
+fields, every chunk identifies exactly which members its text intersects and its
+source-local offsets. Member times are **snippet-level envelopes, not word timing**.
+Parent durations are not copied as chunk durations. All other supplied source
+fields remain available in the provenance payload.
+
+Longer source texts can use `chunk_text()` directly and supply ordered exact
+unit offsets. Longer RadioTalk inputs must be deliberately constructed with an
+explicit continuity policy and member provenance; this pilot does not silently
+stitch different contexts, captures, gaps or programs together.
+
+## Inspect outputs
+
+- `review.html`: first 100 chunks by default (`--review-limit` changes this), with
+  full original context, highlighted retained span, local Boolean truth and source
+  provenance. This is a bounded convenience preview, not a representative sample.
+- `chunks.jsonl`: complete passages with source spans, relevance evidence, member
+  overlaps, source metadata, stable chunk IDs and run IDs.
+- `chunks.csv`: compact inspection table; full provenance remains in JSONL.
+- `contexts.jsonl`: every input, including rejected parents and zero-chunk cases;
+  unit-level relevance scores and reasons make attrition inspectable.
+- `manifest.json`: exact query/settings, file and code hashes, runtime/dependency
+  versions, counts, output checksums and method limitations.
+- `query.yaml`: original query definition.
+
+Existing output directories are never overwritten or silently reused. A failed
+run does not publish a completed output directory. Counts distinguish parents,
+chunks, locally matching chunks and topical fragments. Chunks are not independent
+broadcasts or query occurrence counts. The same source can occur under several
+event queries; do not sum overlapping event populations as unique content.
+
+## Reproduce the local radio pilot
+
+No exported contexts or running OpenSearch instance were available in the local
+checkout when this pilot was built. The following explicit offline path uses the
+approved October 31 development sample and production normalization/context
+construction, without creating an index or downloading data:
+
+```sh
+python -m scripts.run_chunking_sample_pilot \
+  --queries examples/context_queries/october_march/*.yaml \
+  --output-dir analysis-output/chunking-pilot-dev-v1
 ```
 
-Every `.xlsx` in `data/raw/` is processed. Files that already have an output in `data/processed/` are **skipped** — delete the output file to re-process it.
+It verifies sample/source-line checksums, disk-sorts the sample, applies the
+unchanged `parent-contiguous-v1` context policy and all-member query date bounds,
+then selects using the declared **local Boolean dialect**. Outputs say
+`offline-no-index`, not an invented physical index. Each event gets an enriched
+`contexts.csv` and a chunk review; the top-level `review.html` links all events.
+The eight-hour sample cannot establish six-month event coverage. Zero results for
+an event outside this sample are expected and remain visible.
 
-Step 2 runs on CPU and can take a while on large files (10+ minutes for ~2,000 clips).
+## Validation and method development
 
-## 6. Output
+Synthetic tests cover nested Boolean truth/negation, phrases across boundaries,
+wildcards, satisfied-branch evidence, semantic selection gating, long irrelevant
+gaps, unchanged text, optional local truth, UTF-16 provenance, old-export fallback,
+HTML escaping, output atomicity and reproducible IDs. The real development sample
+provides integration evidence, not proof of topical precision or semantic parity.
 
-Saved to `<mission>/data/processed/`:
-
-| Config used | Output file |
-|---|---|
-| `config.json` | `<input_name>_proc.xlsx` |
-| `config_union.json` | `<input_name>_proc_union.xlsx` |
-
-Columns = all original input columns, plus:
-
-| Column | Meaning |
-|---|---|
-| `relevant_chunk` | The relevant span of the clip after Step 2 (same for every clipping from that clip). |
-| `included_indices` | Sentence positions (0-based) of that span in the original text. |
-| `clipping` | The final sub-chunk — **use this column for analysis**. |
-
-A clip that yields 3 clippings appears as 3 rows.
-
-## 7. Troubleshooting
-
-| Message | Fix |
-|---|---|
-| `No mission folders with config.json found` | Put a mission folder with `config.json` in the same folder as `chunking.py`. |
-| `spaCy model 'en_core_web_sm' not installed` | `python -m spacy download en_core_web_sm` |
-| `text_col 'Translation' not in Excel columns` | Set `text_col` in the config to your column name (the error lists available columns). |
-| `config.json missing keys: [...]` | Add the listed keys (see section 4). |
-| `All files already processed` | Delete the matching file in `data/processed/` to run it again. |
-| `No rows passed keyword filter` | Check `keywords` / `country_words` — a row needs one of each. |
+Before applying this to news titles/leads, inspect lexical passages and then a
+pinned semantic configuration on the same inputs. Assess relevance, missing
+context, topic transitions and fragmentation. Report observed length distributions
+without treating equal length as the definition of comparability. Keep original
+source units, curated query definitions and extraction versions for sensitivity
+analysis.

@@ -567,3 +567,18 @@ or time spent speaking specifically about the topic.
 
 Use `--config PATH` for another indexed profile or `--output-dir PATH` for a fresh
 destination when repeating a title. Multiple YAML files run sequentially.
+
+## Topic-coherent chunking pilot
+
+The [chunking package](chunking/README.md) processes exported contexts using nested
+Boolean selection and lexical or optional semantic relevance. Its reusable core
+is independent of RadioTalk; `chunking/utils.py` preserves RadioTalk provenance.
+It extracts unchanged source passages without a fixed length target, for later
+comparison with news titles and optionally their first sentence. HTML reviews show
+retained passages against original contexts. The original mission/Excel pipeline
+is preserved as `chunking/legacy.py`.
+
+New batch context exports additionally retain per-member offsets/times and context
+policy metadata. Old exports remain readable with explicitly coarser provenance.
+See the package README for input formats, local-vs-OpenSearch tokenizer differences,
+reproduction commands, and the development-sample pilot's coverage limits.

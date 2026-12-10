@@ -1,6 +1,7 @@
 """Export complete context matches and daily snippet totals from YAML definitions."""
 import argparse
 import csv
+import json
 from datetime import date, timedelta
 from pathlib import Path
 import re
@@ -17,6 +18,9 @@ FIELDS = ("title", "start_date", "end_date", "query")
 COLUMNS = ("id", "callsign", "state", "city", "show_name", "parent_audio_id",
            "source_object_sha256", "segment_start_time", "segment_end_time", "content")
 MEMBERS = ("snippet_id", "source_line", "segment_start_time", "segment_end_time")
+MEMBER_DETAILS = (*MEMBERS, "start_offset", "end_offset", "speaker_id", "speaker_scope_id", "show_name")
+CONTEXT_DETAILS = ("corpus_id", "build_id", "context_policy_id", "context_policy_sha256",
+                   "break_before", "break_after", "quality_flags", "incomplete_at_selection_edge")
 
 
 def definition(raw):
@@ -79,7 +83,7 @@ def export(backend, raw, spec, root):
     first = date.fromisoformat(start)
     daily = {(first+timedelta(days=i)).isoformat(): [0, 0]
              for i in range((date.fromisoformat(end)-first).days)}
-    fields = [*COLUMNS, *("members."+key for key in MEMBERS)]
+    fields = [*COLUMNS, *CONTEXT_DETAILS, *("members."+key for key in MEMBER_DETAILS)]
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         folder = Path(tmp) / "result"
         folder.mkdir()
@@ -87,7 +91,7 @@ def export(backend, raw, spec, root):
         with (folder/"contexts.csv").open("w", newline="", encoding="utf-8") as file:
             writer = csv.writer(file)
             writer.writerow(["index", *COLUMNS, "snippet_count", "snippet_duration_ns",
-                             "snippet_ids", "source_lines"])
+                             "snippet_ids", "source_lines", "members_json", "context_metadata_json"])
             with backend.pages("context", dsl, source_fields=fields) as pages:
                 for page in pages:
                     for hit in page:
@@ -104,7 +108,9 @@ def export(backend, raw, spec, root):
                         writer.writerow([hit["_index"], *(source.get(k) for k in COLUMNS),
                                          len(members), duration,
                                          " ".join(m["snippet_id"] for m in members),
-                                         " ".join(str(m["source_line"]) for m in members)])
+                                         " ".join(str(m["source_line"]) for m in members),
+                                         json.dumps(members, ensure_ascii=False),
+                                         json.dumps({k: source[k] for k in CONTEXT_DETAILS if k in source}, ensure_ascii=False)])
         minutes = [ns/60_000_000_000 for _, ns in daily.values()]
         counts = [count for count, _ in daily.values()]
         with (folder/"daily.csv").open("w", newline="", encoding="utf-8") as file:
