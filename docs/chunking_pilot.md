@@ -164,3 +164,31 @@ pagination, changed snapshots, empty output, and atomic publication. CLI help an
 the documented invocation were checked structurally. No production OpenSearch
 job, full-October scan, or real embedding-model execution was performed for this
 implementation. Run commands and exact artifact layout are in the package README.
+
+## Follow-up: annotated review and exact timestamp envelopes
+
+The v4 annotation update keeps the existing segmentation, gap/context settings,
+Boolean matching and unlimited passage lengths. On the six committed real
+contexts, all seven flattened passages (six also full-Boolean matches) retain
+identical source text, offsets and match flags compared with the captured v3
+baseline. The review labels 15 units lexical, four bridging, and 11 surrounding.
+No embedding model or production corpus job ran; semantic/combined colours are
+implemented and tested with controlled scores, not shown as real semantic results.
+
+Each passage now exports per-unit retention roles/evidence/scores/offsets and
+start/end boundary explanations. CSVs expose upstream context boundary and
+selection-edge flags. Member timestamps are validated and envelopes compare exact
+parsed instants rather than timestamp strings, with timezone and nanosecond tests.
+Original strings and snippet-level timing limitations remain explicit.
+
+Final local artifact: `analysis-output/chunking-annotated-small-v2/review.html`.
+Reproduce with `python -m scripts.review_chunking_fixture_sample --output-dir NEW_DIR`.
+The overview shows all seven passages and links both CSV levels for each event.
+HTML text-preservation/escaping tests and output/code hash checks passed. The
+in-app browser refused local-file URLs, so a browser-rendered visual inspection
+was not performed; the local HTML artifact is supplied directly for inspection.
+
+Validation: **386 passed, 72 skipped** in the ordinary test suite. New tests cover
+all five retention roles, gap/junk/source/padding boundaries, clipped offsets,
+exact escaped highlighting, timezone ordering, nanosecond precision, invalid or
+reversed member times, CSV flags, and unchanged passages on the six real contexts.

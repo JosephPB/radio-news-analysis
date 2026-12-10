@@ -34,17 +34,46 @@ def load_query(path):
     return spec
 
 
+ROLE_LABELS = {'lexical': 'Keyword / phrase', 'semantic': 'Semantic relevance',
+               'both': 'Keyword + semantic', 'gap_bridge': 'Bridging context',
+               'surrounding_context': 'Surrounding context'}
+
+
+def highlighted_units(text, chunk, *, full_context=False):
+    """Render exact source slices; colour retention reasons, never rewrite text."""
+    start, end = (0, len(text)) if full_context else (chunk['start'], chunk['end'])
+    pieces, cursor = [], start
+    for unit in chunk['unit_annotations']:
+        a, b = unit['start'], unit['end']
+        if not cursor <= a < b <= end:
+            raise ValueError('Invalid annotation offsets for review')
+        pieces.append(html.escape(text[cursor:a]))
+        role = unit['role']
+        label = ROLE_LABELS[role]
+        details = [label, f'source offsets [{a}, {b})']
+        if unit['positive_atoms']: details.append('matches: ' + ', '.join(unit['positive_atoms']))
+        if unit['similarity'] is not None: details.append(f'similarity: {unit["similarity"]:.3f}')
+        title = html.escape(' · '.join(details), quote=True)
+        pieces.append(f'<span class="retention {role}" data-role="{role}" title="{title}">{html.escape(text[a:b])}</span>')
+        cursor = b
+    pieces.append(html.escape(text[cursor:end]))
+    return ''.join(pieces)
+
+
 def review_card(record, chunk, provenance):
     text = record["text"]
     a, b = chunk["start"], chunk["end"]
-    highlighted = html.escape(text[:a]) + '<mark>' + html.escape(text[a:b]) + '</mark>' + html.escape(text[b:])
+    highlighted = highlighted_units(text, chunk, full_context=True)
     label = (f'Full Boolean: {"yes" if chunk["full_boolean_match"] else "no"} · '
              f'Flattened Boolean: {"yes" if chunk["flattened_boolean_match"] else "no"}')
     station = record["source"].get("callsign", "")
     return (f'<article><h2>{html.escape(str(station))} · {html.escape(label)}</h2>'
-            f'<p class="chunk">{html.escape(chunk["text"])}</p>'
+            f'<p class="chunk">{highlighted_units(text, chunk)}</p>'
             f'<p>{chunk["token_count"]} tokens · source offsets [{a}, {b}) · '
             f'{html.escape(provenance["provenance_precision"])}</p>'
+            f'<p class="boundaries">Starts: {html.escape(chunk["start_boundary_reason"])} · '
+            f'Ends: {html.escape(chunk["end_boundary_reason"])}</p>'
+            f'<details><summary>Unit retention reasons and scores</summary><pre>{html.escape(json.dumps(chunk["unit_annotations"], ensure_ascii=False, indent=2))}</pre></details>'
             f'<details><summary>Original context and provenance</summary><pre>{highlighted}</pre>'
             f'<pre>{html.escape(json.dumps(provenance, ensure_ascii=False, indent=2))}</pre></details></article>')
 
@@ -163,8 +192,12 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
         page = ('<!doctype html><html lang="en"><meta charset="utf-8"><title>' + heading + '</title>'
             '<style>body{font:16px/1.6 system-ui;max-width:1000px;margin:40px auto;padding:0 24px;color:#182632;background:#f5f7f8}'
             'article{background:white;border:1px solid #ccd5dc;border-radius:10px;padding:20px;margin:20px 0}'
-            'h2{font-size:17px}.chunk{font-size:19px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}'
-            'mark{background:#ffdf86}summary{cursor:pointer}</style>'
+            'h2{font-size:17px}.chunk{font-size:19px;white-space:pre-wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}'
+            '.retention{border-radius:3px;padding:1px 0}.lexical{background:#c9eed8;color:#123e26}'
+            '.semantic{background:#d6e8ff;color:#183b63}.both{background:#e8d8fa;color:#47256b}'
+            '.gap_bridge{background:#ffe5a0;color:#583b00}.surrounding_context{background:#e5e9ed;color:#35414c}'
+            '.legend{display:flex;flex-wrap:wrap;gap:8px}.legend span{padding:4px 8px;border-radius:4px}'
+            '.boundaries{font-size:13px;color:#526373}summary{cursor:pointer}</style>'
             f'<h1>{heading}</h1><p>Topic-coherent extraction pilot · {"semantic + lexical" if semantic else "lexical Boolean baseline"}</p>'
             f'<p>Chunk matching level: {html.escape(config.effective_matching_level)}. '
             f'Parent selection authority: {"OpenSearch (verified export)" if receipt else "local full Boolean"}.</p>'
@@ -173,6 +206,10 @@ def run_pilot(input_path, query_file, output_dir, *, config=None, semantic=None,
             f'Showing the first {len(cards)} chunks. Source context is preserved below each passage.</p>'
             '<p>Lengths emerge from relevance and continuity. Local Boolean truth is shown separately. '
             'Snippet times are not word-level timing. This preview is not a representative sample.</p>'
+            '<div class="legend" aria-label="Retention reason colour key">' +
+            ''.join(f'<span class="{role}">{label}</span>' for role,label in ROLE_LABELS.items()) + '</div>'
+            '<p>Colour describes why a unit was retained, not a human judgement of relevance. '
+            'Hover over coloured text for matches, scores and source offsets. Uncoloured original text was not retained.</p>'
             + ''.join(cards) + '</html>')
         (stage / "review.html").write_text(page, encoding="utf-8")
         # Include hashes of outputs in the manifest (excluding the manifest itself).

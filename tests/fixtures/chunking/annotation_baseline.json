@@ -1,0 +1,66 @@
+{
+  "description": "v3 passage spans/flags captured before annotation-only v4 changes; six existing real contexts",
+  "contexts": {
+    "176a9c77c9881ee10bd2e4c717df1e23594ed7994cf674c548360dab872b0863": [
+      {
+        "start": 11,
+        "end": 829,
+        "full_boolean_match": true,
+        "flattened_boolean_match": true,
+        "text_sha256": "63572b13eda0d3bbf8aae7538654ad4c03a4b98543fa6a24bde0e54c5671423e"
+      }
+    ],
+    "d34559bc5502b36dc099d637a9b41e43a70f542b48ffd8557e502368cd2887fa": [
+      {
+        "start": 518,
+        "end": 1150,
+        "full_boolean_match": true,
+        "flattened_boolean_match": true,
+        "text_sha256": "ddde47f6dfab1b2438861b6b2802dfb39dcaee77d492b88e428fc324bdf34821"
+      }
+    ],
+    "ac54125f98a905d2a6fa8968ac4c0a584569ed7077bb88414138c809f161d818": [
+      {
+        "start": 0,
+        "end": 766,
+        "full_boolean_match": true,
+        "flattened_boolean_match": true,
+        "text_sha256": "604f13999a62f44d42d7a0689c933faf6b5b86bc1c0ae65948be7cbfd0424ad4"
+      },
+      {
+        "start": 1120,
+        "end": 1672,
+        "full_boolean_match": false,
+        "flattened_boolean_match": true,
+        "text_sha256": "b3773ff79d609816bccdfb4ffac5497e9afb75afc53751918853df38d0fb770d"
+      }
+    ],
+    "38242b281ef2fa8d6ed8111998722e6e2a25acc88c48af2588735cf77e3a9690": [
+      {
+        "start": 390,
+        "end": 1434,
+        "full_boolean_match": true,
+        "flattened_boolean_match": true,
+        "text_sha256": "df330b8b19d86d3ac3f2e4bf642c5ba05708c78fd30571f481c3aa88e7ced3f6"
+      }
+    ],
+    "718fda46f06f18cf66709abf16dc6abe7803164b71d614783228413779be1949": [
+      {
+        "start": 470,
+        "end": 829,
+        "full_boolean_match": true,
+        "flattened_boolean_match": true,
+        "text_sha256": "36b37796158dceda630972652631818efe22b9e8ce11b7514b19bb4ecbcf534e"
+      }
+    ],
+    "7051cda40cbfbd115fac8d3114f02451809d27a120992b796f89de96db276e1f": [
+      {
+        "start": 1394,
+        "end": 1897,
+        "full_boolean_match": true,
+        "flattened_boolean_match": true,
+        "text_sha256": "2887a49b03b0874c5a3481527c2961694c4fbb33a14c233666f75d0326db0c1a"
+      }
+    ]
+  }
+}

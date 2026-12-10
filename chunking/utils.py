@@ -30,6 +30,14 @@ def utf16_to_python(text, offset):
         raise ValueError("UTF-16 offset splits a surrogate pair") from exc
 
 
+def timestamp_ns(value):
+    """Use RadioTalk's timezone-aware parser without losing nanosecond precision."""
+    from radiotalk.common import parse_time
+    if not isinstance(value, str):
+        raise ValueError('Member timestamps must be timezone-aware ISO strings')
+    return parse_time(value)
+
+
 def normalize_context(source, *, origin, row_number=None, export_kind="contexts_csv"):
     """Keep every supplied field; validate optional exact member provenance.
 
@@ -75,6 +83,8 @@ def normalize_context(source, *, origin, row_number=None, export_kind="contexts_
                     raise ValueError(f"Member lacks {key}; enriched exports require complete provenance")
             if type(member['source_line']) is not int or member['source_line'] < 1:
                 raise ValueError("Invalid member source line")
+            if timestamp_ns(member['segment_end_time']) < timestamp_ns(member['segment_start_time']):
+                raise ValueError('Member end timestamp precedes start')
             if lines is not None and member["source_line"] != lines[i]:
                 raise ValueError("Member source line differs from CSV")
             start = utf16_to_python(source["content"], member["start_offset"])
@@ -147,8 +157,8 @@ def chunk_provenance(record, chunk):
             "chunk_snippet_ids": [m["snippet_id"] for m in overlaps] if overlaps else None,
             "member_overlaps": overlaps,
             "time_resolution": "overlapping_snippet_envelope_not_word_timing" if overlaps else "context_only",
-            "chunk_time_start": min(m["segment_start_time"] for m in overlaps) if overlaps else None,
-            "chunk_time_end": max(m["segment_end_time"] for m in overlaps) if overlaps else None,
+            "chunk_time_start": min((m["segment_start_time"] for m in overlaps), key=timestamp_ns) if overlaps else None,
+            "chunk_time_end": max((m["segment_end_time"] for m in overlaps), key=timestamp_ns) if overlaps else None,
             "source_metadata": {k: v for k, v in record["source"].items() if k != "content"}}
 
 
@@ -244,11 +254,17 @@ def verify_retrieval_export(input_path, query_path, manifest_path, definition):
 def chunk_csv_row(record, chunk, provenance, chunk_id, run_id, retrieval_id=None):
     """Inspection CSV with directly usable provenance; JSON fields retain structure."""
     source = record['source']
+    metadata = source.get('context_metadata', {})
     return {'chunk_id': chunk_id, 'run_id': run_id, 'retrieval_id': retrieval_id,
             'source_id': record['id'], 'index': source.get('index'),
             **{k: source.get(k) for k in ('callsign','state','city','show_name','parent_audio_id','source_object_sha256')},
             **{k: chunk[k] for k in ('start','end','query_matches','full_boolean_match',
-                                     'flattened_boolean_match','token_count','text')},
+                                     'flattened_boolean_match','token_count','text',
+                                     'start_boundary_reason','end_boundary_reason')},
+            'context_break_before': source.get('break_before', metadata.get('break_before')),
+            'context_break_after': source.get('break_after', metadata.get('break_after')),
+            'incomplete_at_selection_edge': source.get('incomplete_at_selection_edge', metadata.get('incomplete_at_selection_edge')),
+            'unit_annotations_json': json.dumps(chunk['unit_annotations'], ensure_ascii=False),
             **{k: provenance[k] for k in ('provenance_precision','source_text_sha256','chunk_time_start','chunk_time_end','time_resolution')},
             'context_snippet_ids_json': json.dumps(provenance['context_snippet_ids']),
             'chunk_snippet_ids_json': json.dumps(provenance['chunk_snippet_ids']),
@@ -261,4 +277,6 @@ CHUNK_CSV_COLUMNS = ('chunk_id','run_id','retrieval_id','source_id','index','cal
     'show_name','parent_audio_id','source_object_sha256','start','end','query_matches',
     'full_boolean_match','flattened_boolean_match','token_count','text','provenance_precision',
     'source_text_sha256','chunk_time_start','chunk_time_end','time_resolution',
-    'context_snippet_ids_json','chunk_snippet_ids_json','member_overlaps_json','evidence_json','source_metadata_json')
+    'context_snippet_ids_json','chunk_snippet_ids_json','member_overlaps_json','evidence_json','source_metadata_json',
+    'unit_annotations_json','start_boundary_reason','end_boundary_reason',
+    'context_break_before','context_break_after','incomplete_at_selection_edge')

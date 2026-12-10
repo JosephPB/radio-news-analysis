@@ -178,3 +178,14 @@ metadata, counts and hashes; it is an integrity record, not a cryptographic proo
 of a remote search. Event folders publish atomically after both stages succeed.
 CSV outputs contain directly usable member provenance, and shared passages have
 the same ID across both levels. Chunk-level flags remain local-tokenizer results.
+
+### Retention explanations and timestamp validation
+
+`boolean-topic-spans-v4` adds exact per-unit retention annotations and passage
+boundary reasons without changing segmentation, continuity settings, Boolean
+selection or passage lengths. Reviews distinguish lexical, semantic, combined,
+bridging and surrounding units; CSVs expose structured annotations and upstream
+boundary flags. RadioTalk timestamp adapters validate timezone-aware member
+intervals and order parsed nanosecond instants for envelopes, preserving source
+strings. The six-context baseline pins passage offsets/text/flags before this
+annotation change; tests assert identical extraction results afterward.

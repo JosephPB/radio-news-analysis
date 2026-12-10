@@ -341,3 +341,49 @@ shared IDs/subset output, query/date forwarding, multi-index snapshots, failed
 pagination, changed snapshots, tampered receipts/CSV/query files, empty results,
 atomic publication and source provenance. They do not execute the full October
 corpus or assert live OpenSearch tokenization behavior.
+
+## Retention annotations and coloured review
+
+Method v4 adds explanations without changing segmentation, passage selection,
+context padding, gap thresholds or imposing length limits. Each chunk now includes
+`unit_annotations`: exact source offsets, unit index, matched positive atoms,
+optional similarity score and one retention role:
+
+| Role | Review colour | Meaning |
+|---|---|---|
+| `lexical` | Green | Unit intersects a positive query term/phrase |
+| `semantic` | Blue | Unit meets the semantic threshold without a lexical hit |
+| `both` | Purple | Both lexical and semantic relevance |
+| `gap_bridge` | Amber | Nonrelevant unit retained between relevant units |
+| `surrounding_context` | Grey | Nonrelevant unit retained before/after relevant units |
+
+These colours describe extraction rules, not human-verified relevance. They apply
+to the main passage and its position in the expandable original context. Hover
+shows matches, score (when available) and offsets; an expandable annotation list
+provides the same information as text. Uncoloured original text is not retained.
+Semantic colours appear only when semantic scoring supplied qualifying scores.
+
+`start_boundary_reason` and `end_boundary_reason` explain whether a passage ends
+at a `source_edge`, `junk_barrier`, `irrelevant_gap` or `context_padding_limit`.
+A source edge is the edge of the supplied context, not proof of a natural story
+boundary. CSV exports additionally expose upstream `context_break_before`,
+`context_break_after`, and `incomplete_at_selection_edge` (blank if unavailable).
+Structured annotations are exported in `unit_annotations_json`.
+
+RadioTalk member timestamps must be valid timezone-aware ISO strings with at most
+nine fractional digits. Reversed intervals fail explicitly. Chunk envelopes use
+parsed instants, preserving nanosecond precision and correctly ordering differing
+UTC offsets/fractional representations; original timestamp strings are retained.
+These remain snippet envelopes, never word-level speech times.
+
+Generate the six-context review without any corpus scan or model download:
+
+```sh
+python -m scripts.review_chunking_fixture_sample \
+  --output-dir analysis-output/chunking-annotated-small-v1
+```
+
+Open its `review.html`; both matching CSVs are in each event subfolder. Choose a
+fresh output directory for subsequent runs. The committed annotation baseline
+pins pre-change spans, text hashes and matching flags, so tests verify that adding
+these explanations does not change the seven passages extracted from the sample.

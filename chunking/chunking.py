@@ -9,7 +9,7 @@ import math
 import re
 
 TOKENIZER = "unicode-words-apostrophes-lower-v1"
-METHOD = "boolean-topic-spans-v3"
+METHOD = "boolean-topic-spans-v4"
 WORD = re.compile(r"\w+(?:['’]\w+)*", re.UNICODE)
 BOUNDARY = re.compile(r"[.!?;]+(?:[ \t]+|$)|\n+", re.MULTILINE)
 
@@ -296,8 +296,14 @@ def chunk_text(text, query, config=None, *, units=None, relevance_scorer=None,
                 left = max(left, (groups[i-1][-1] + group[0]) // 2 + 1)
             if i + 1 < len(groups):
                 right = min(right, (group[-1] + groups[i+1][0]) // 2)
-            ranges.append((left, right))
-    for first, last in ranges:
+            start_reason = ('source_edge' if left == 0 else
+                            'junk_barrier' if left == block[0]['index'] else
+                            'irrelevant_gap' if i else 'context_padding_limit')
+            end_reason = ('source_edge' if right == len(spans)-1 else
+                          'junk_barrier' if right == block[-1]['index'] else
+                          'irrelevant_gap' if i+1 < len(groups) else 'context_padding_limit')
+            ranges.append((left, right, group[0], group[-1], start_reason, end_reason))
+    for first, last, first_hit, last_hit, start_reason, end_reason in ranges:
         start, end = spans[first][0], spans[last][1]
         while start < end and text[start].isspace(): start += 1
         while end > start and text[end-1].isspace(): end -= 1
@@ -305,8 +311,22 @@ def chunk_text(text, query, config=None, *, units=None, relevance_scorer=None,
                     for j in sorted(active_atoms) for a, b in occurrences[j] if a >= start and b <= end]
         local_match = query.evaluate(occurrences, start, end)
         flattened_match = query.evaluate_flattened(occurrences, start, end)
+        annotations = []
+        for unit in result['units'][first:last+1]:
+            if max(start, unit['start']) >= min(end, unit['end']):
+                continue  # Entirely trimmed whitespace in caller-supplied units.
+            lexical = bool(unit['positive_atoms'])
+            semantic = unit['similarity'] is not None and unit['similarity'] >= config.similarity_threshold
+            role = ('both' if lexical and semantic else 'lexical' if lexical else
+                    'semantic' if semantic else 'gap_bridge' if first_hit < unit['index'] < last_hit
+                    else 'surrounding_context')
+            annotations.append({'unit_index': unit['index'], 'start': max(start, unit['start']),
+                                'end': min(end, unit['end']), 'role': role,
+                                'positive_atoms': unit['positive_atoms'], 'similarity': unit['similarity']})
         chunk = {"start": start, "end": end, "text": text[start:end],
             "unit_indices": list(range(first, last+1)), "evidence": evidence,
+            "unit_annotations": annotations,
+            "start_boundary_reason": start_reason, "end_boundary_reason": end_reason,
             "query_matches": local_match,
             "full_boolean_match": local_match, "flattened_boolean_match": flattened_match,
             "token_count": len(tokens(text[start:end])),
