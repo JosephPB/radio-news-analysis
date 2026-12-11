@@ -1,12 +1,15 @@
-# Radio and news research pipeline
+# Radio and news analysis pipeline
 
-A reproducible workflow for retrieving radio and news text, extracting topic-focused passages, and eventually clustering narratives across sources.
+[![Tests and build](https://github.com/JosephPB/radio-news-analysis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JosephPB/radio-news-analysis/actions/workflows/ci.yml)
+[![Test coverage](https://raw.githubusercontent.com/JosephPB/radio-news-analysis/coverage-badge/coverage.svg)](https://github.com/JosephPB/radio-news-analysis/actions/workflows/ci.yml)
+
+This repo contains the necessary code for retrieving radio and news text, extracting topic-coherent passages, and clustering narratives across sources.
 
 | Area | Responsibility |
 |---|---|
-| [radiotalk_processing](radiotalk_processing/README.md) | RadioTalk acquisition, context construction, OpenSearch retrieval, analysis and interface |
-| [chuncking](chuncking/README.md) | Shared extraction algorithm, radio adapters and chunking runners; future news adapters |
-| [news_processing](news_processing/README.md) | Placeholder for news ingestion and normalization |
+| [radiotalk_processing](radiotalk_processing/README.md) | [RadioTalk](https://arxiv.org/abs/1907.07073) dataset acquisition, context construction, retrieval using OpenSearch, and initial analysis |
+| [chuncking](chuncking/README.md) | Algorithm for breaking up long form text into topic-coherent chuncks, utility functions for radio and news data and chunking runners |
+| [news_processing](news_processing/README.md) | News ingestion and normalization |
 | [narrative_clustering](narrative_clustering/README.md) | Placeholder for similarity-based clustering across news and radio chunks |
 
 Full news articles and radio contexts will use the same general extraction functions. Source-specific adapters preserve provenance. Segmentation and relevance determine passages; no fixed passage-length target is imposed.
