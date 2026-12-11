@@ -136,7 +136,7 @@ Exact reproduction from the repository root after setup:
 .venv/bin/python -m radiotalk_processing.scripts.create_sample --input data/2018_10.json.gz --output data/dev_sample.jsonl --start 2018-10-31T16:00:00Z --end 2018-11-01T00:00:00Z
 .venv/bin/python -m radiotalk_processing.scripts.analyze --input data/dev_sample.jsonl --output docs/sample_quality.json
 .venv/bin/python -m radiotalk_processing.scripts.inspect_context --input data/dev_sample.jsonl --output docs/context_quality.json
-RADIOTALK_SAMPLE=data/dev_sample.jsonl .venv/bin/python -m pytest -q
+RADIOTALK_SAMPLE=data/dev_sample.jsonl .venv/bin/python -m pytest -q --run-local-data
 ```
 
 Skip download when the source already exists. Add `--overwrite` to the sampling command only when deliberately regenerating outputs. The source is scanned through EOF, so this takes longer than a prefix extraction but establishes complete selection from this source. Full-month parsing here is not database ingestion.

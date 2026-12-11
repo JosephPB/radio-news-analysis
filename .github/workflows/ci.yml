@@ -1,0 +1,191 @@
+name: Tests and build
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  unit:
+    name: Offline tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - name: Install pinned dependencies and editable checkout
+        run: |
+          python -m pip install -r requirements-dev.lock
+          python -m pip install --no-build-isolation --no-deps -e .
+          python -m pip check
+      - name: Unit and offline fixture integration tests
+        run: >-
+          python -m pytest -q -m 'not opensearch and not local_data'
+          --cov --cov-fail-under=70
+          --cov-report=term:skip-covered --cov-report=xml --cov-report=html
+          --junitxml=artifacts/junit.xml
+      - name: Upload test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: offline-python-${{ matrix.python }}
+          path: artifacts/
+          retention-days: 14
+
+  minimum-python:
+    name: Core library (Python 3.11)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      # The full development lock pins NumPy >= Python 3.12; core dependencies
+      # still support the package's declared Python 3.11 minimum.
+      - run: python -m pip install -e . 'pytest==9.0.2'
+      - name: Exercise core API on the minimum supported Python
+        run: >-
+          python -m pytest -q
+          tests/test_io.py tests/test_sample.py tests/test_analyze.py
+          tests/test_context.py tests/test_query_backend.py tests/test_ingest_backend.py
+          tests/test_saved_events.py tests/test_phase2_semantics.py
+
+  opensearch:
+    name: OpenSearch integration and combined coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RADIOTALK_OPENSEARCH_TEST_CONFIG: config/opensearch/ci.json
+      RADIOTALK_REQUIRE_OPENSEARCH: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - name: Install pinned dependencies and editable checkout
+        run: |
+          python -m pip install -r requirements-dev.lock
+          python -m pip install --no-build-isolation --no-deps -e .
+          python -m pip check
+      - name: Start disposable pinned OpenSearch
+        run: |
+          sudo sysctl -w vm.max_map_count=1048576
+          docker run --detach --name radiotalk-ci \
+            -p 127.0.0.1:19200:9200 \
+            -e discovery.type=single-node \
+            -e DISABLE_INSTALL_DEMO_CONFIG=true \
+            -e DISABLE_SECURITY_PLUGIN=true \
+            -e 'OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g -XX:ActiveProcessorCount=2' \
+            opensearchproject/opensearch:3.7.0
+      - name: Wait for readiness
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent --max-time 3 \
+              'http://127.0.0.1:19200/_cluster/health?wait_for_status=yellow&timeout=2s'; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs radiotalk-ci
+          exit 1
+      - name: Verify the engine and Lucene pins
+        run: |
+          python - <<'PY'
+          from radiotalk.client import Client
+          print(Client.from_path('config/opensearch/ci.json').version()['version'])
+          PY
+      - name: Full portable suite with branch coverage gate
+        run: >-
+          python -m pytest -q -m 'not local_data'
+          --cov --cov-fail-under=85
+          --cov-report=term:skip-covered --cov-report=xml --cov-report=html
+          --junitxml=artifacts/junit.xml
+      - name: Collect engine logs and stop the test node
+        if: always()
+        run: |
+          mkdir -p artifacts
+          docker logs radiotalk-ci > artifacts/opensearch.log 2>&1 || true
+          docker rm --force radiotalk-ci || true
+      - name: Upload integration and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: integration-coverage
+          path: artifacts/
+          retention-days: 14
+
+  build:
+    name: Build and deliver tested artifacts
+    needs: [unit, minimum-python, opensearch]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - run: python -m pip install -r requirements-dev.lock
+      - name: Build source distribution and wheel from source distribution
+        run: python -m build --no-isolation
+      - name: Verify wheel imports outside the checkout
+        run: |
+          python -m venv --system-site-packages "$RUNNER_TEMP/radio-wheel"
+          "$RUNNER_TEMP/radio-wheel/bin/python" -m pip install --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/radio-wheel/bin/python" -I - <<'PY'
+          import importlib
+          from pathlib import Path
+          import sys
+          for name in ('radiotalk', 'radiotalk.monthly_corpus', 'chunking',
+                       'chunking.radio_queries', 'radiotalk_processing.experiments.run_month_experiment',
+                       'chuncking.experiments.run_chunking_sample_pilot'):
+              module = importlib.import_module(name)
+              assert Path(module.__file__).is_relative_to(Path(sys.prefix)), module.__file__
+          PY
+          "$RUNNER_TEMP/radio-wheel/bin/python" -I -m chuncking.scripts.run_chunking_queries --help
+      - name: Bundle the complete checkout for resource-dependent deployment
+        run: |
+          mkdir -p artifacts
+          git archive --format=tar.gz --output=artifacts/radiotalk-source.tar.gz HEAD
+          cp dist/*.whl dist/*.tar.gz artifacts/
+          (cd artifacts && sha256sum *.whl *.tar.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: radiotalk-build-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30

@@ -139,3 +139,8 @@ Validation completed on 2026-12-11:
   byte-for-byte unchanged. Maintained Markdown links resolve and all Python
   sources compile. The optional legacy NLP models and live OpenSearch tests were
   not executed.
+
+
+For the current CI selections, coverage gates, test matrix and local-data opt-in,
+see [testing and CI](testing.md). The structural migration results above are the
+record of that migration, not the current test-suite size.

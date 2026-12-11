@@ -12,6 +12,7 @@ dependencies = ["jsonschema==4.25.1", "rfc3339-validator==0.1.4", "rfc3986-valid
 [project.optional-dependencies]
 batch = ["PyYAML==6.0.3", "pillow==13.0.0"]
 chunking = ["PyYAML==6.0.3"]
+test = ["pytest==9.0.2", "pytest-cov==7.1.0", "coverage==7.18.0", "build==1.6.1"]
 ui = ["streamlit==1.67.0", "altair==6.3.0", "pandas==3.1.1"]
 
 [tool.setuptools.packages.find]
@@ -21,4 +22,30 @@ include = ["radiotalk", "chunking", "radiotalk_processing", "radiotalk_processin
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = [".", "radiotalk_processing/src", "chuncking/src"]
-markers = ["integration: optional local real-data validation"]
+addopts = "--strict-markers --strict-config"
+markers = [
+  "integration: cross-module workflows using synthetic or sampled data",
+  "opensearch: requires a disposable, version-pinned OpenSearch node",
+  "local_data: opt-in checks requiring the full local development sample/index",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["radiotalk", "chunking", "radiotalk_processing", "chuncking"]
+relative_files = true
+patch = ["subprocess"]
+omit = [
+  "*/experiments/*",
+  "*/chunking/legacy.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+precision = 2
+exclude_also = ['if __name__ == .__main__.:']
+
+[tool.coverage.xml]
+output = "artifacts/coverage.xml"
+
+[tool.coverage.html]
+directory = "artifacts/coverage-html"

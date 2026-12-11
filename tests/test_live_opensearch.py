@@ -12,7 +12,7 @@ from radiotalk.common import ROOT,load_json
 from radiotalk.ingest import ingest
 from radiotalk.search import SearchBackend
 
-pytestmark=pytest.mark.integration
+pytestmark = [pytest.mark.integration, pytest.mark.opensearch]
 CASES=load_json(ROOT/'tests/fixtures/phase2/semantics.json')
 
 

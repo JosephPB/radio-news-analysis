@@ -16,8 +16,9 @@ Full news articles and radio contexts will use the same general extraction funct
 Run commands from the repository root:
 
 ```sh
-python -m pip install --no-build-isolation -e '.[batch,chunking]'
-python -m pytest -q
+python -m pip install -r requirements-dev.lock
+python -m pip install --no-build-isolation --no-deps -e .
+python -m pytest -q -m 'not opensearch and not local_data'
 ```
 
 The folder is named `chuncking` as requested; the reusable Python API remains `chunking`. Radio modules retain the `radiotalk` API. Both libraries use a `src/` layout:
@@ -36,3 +37,9 @@ OpenSearch selects contexts with full Boolean queries. Extraction writes flatten
 Shared resources remain at the root: `config/`, `schemas/`, `examples/`, `tests/`, and [docs](docs/architecture.md). Local `data/` and `analysis-output/` remain Git-ignored. Historical result manifests retain their original code hashes and paths.
 
 See the [repository layout and command migration](docs/repository_layout.md) when updating an existing checkout.
+
+
+GitHub Actions runs offline tests on Python 3.12/3.13, core-library tests on 3.11,
+and disposable OpenSearch integration tests. Successful checks build downloadable
+source/wheel artifacts. See [testing and CI](docs/testing.md) for coverage gates,
+fixture coverage, local-data checks and commands to reproduce the pipeline.

@@ -12,7 +12,7 @@ from radiotalk.events import bind_event
 from radiotalk.ingest import ingest
 
 CASES = load_json(ROOT/'tests/fixtures/phase3b/events_and_counts.json')
-pytestmark = pytest.mark.integration
+pytestmark = [pytest.mark.integration, pytest.mark.opensearch]
 
 
 @pytest.fixture(scope='module')

@@ -18,6 +18,7 @@ from radiotalk import monthly_corpus as runner
 
 
 @pytest.mark.integration
+@pytest.mark.opensearch
 def test_monthly_runner_and_cross_month_search(tmp_path, monkeypatch, capsys):
     endpoint = os.environ.get('RADIOTALK_OPENSEARCH_TEST_CONFIG')
     if not endpoint:

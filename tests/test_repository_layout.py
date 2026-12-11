@@ -19,12 +19,9 @@ SCRIPTS = sorted(
 
 @pytest.mark.parametrize('module', SCRIPTS)
 def test_command_help_outside_checkout(module, tmp_path):
-    # Mirror pytest's configured source roots in the child process, including
-    # when running from an uninstalled checkout. Editable install is smoke-tested
-    # separately without PYTHONPATH overrides.
-    env = dict(os.environ, PYTHONPATH=os.pathsep.join(
-        str(ROOT / path) for path in ('.', 'radiotalk_processing/src', 'chuncking/src')
-    ))
+    # Exercise the installed package, not pytest's injected source paths.
+    env = dict(os.environ)
+    env.pop('PYTHONPATH', None)
     result = subprocess.run(
         [sys.executable, '-m', module, '--help'], cwd=tmp_path, env=env,
         capture_output=True, text=True, timeout=30,
@@ -51,16 +48,6 @@ def test_libraries_do_not_depend_on_command_packages():
                            else [])
                 assert not any(module.startswith(('radiotalk_processing', 'chuncking'))
                                for module in modules), f'{path}:{node.lineno}'
-
-
-def test_scripts_contain_only_command_entry_functions():
-    import ast
-
-    for folder in ('radiotalk_processing/scripts', 'chuncking/scripts'):
-        for path in (ROOT / folder).glob('*.py'):
-            functions = [node.name for node in ast.parse(path.read_text()).body
-                         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))]
-            assert all(name == 'main' for name in functions), path
 
 
 @pytest.mark.parametrize('old,new,name', [

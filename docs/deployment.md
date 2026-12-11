@@ -378,7 +378,7 @@ RADIOTALK_SAMPLE="$RADIOTALK_SAMPLE" \
 RADIOTALK_OPENSEARCH_TEST_CONFIG="$RADIOTALK_CONFIG" \
 RADIOTALK_REAL_ANALYSIS_CONFIG="$RADIOTALK_CONFIG" \
 RADIOTALK_STREAMLIT_TEST_CONFIG="$RADIOTALK_CONFIG" \
-  .venv/bin/python -m pytest -q
+  .venv/bin/python -m pytest -q --run-local-data
 ```
 
 The full suite expects the approved 224,669-record sample and 46,406 contexts.

@@ -26,10 +26,8 @@ def test_invalid_definition(old, new):
         definition(RAW.replace(old, new))
 
 
-def test_export_development_records(tmp_path):
-    sample = ROOT/"data/dev_sample.jsonl"
-    if not sample.exists():
-        pytest.skip("Development sample unavailable")
+def test_export_synthetic_records(tmp_path):
+    sample = ROOT/"tests/fixtures/valid.jsonl"
     with sample.open() as source:
         rows = [json.loads(next(source), parse_float=Decimal) for _ in range(2)]
     members = [{"snippet_id": str(i), "source_line": i,

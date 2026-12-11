@@ -6,6 +6,7 @@ from radiotalk.validation import verify
 
 
 @pytest.mark.integration
+@pytest.mark.local_data
 def test_representative_queries_on_real_corpus():
     config = os.environ.get('RADIOTALK_REAL_ANALYSIS_CONFIG')
     if not config:

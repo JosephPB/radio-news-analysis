@@ -7,6 +7,7 @@ from radiotalk.sample import sha256
 
 
 @pytest.mark.integration
+@pytest.mark.local_data
 def test_real_sample():
     value = os.environ.get("RADIOTALK_SAMPLE")
     if not value:

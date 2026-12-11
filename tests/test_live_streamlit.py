@@ -6,6 +6,7 @@ from radiotalk.common import ROOT
 
 
 @pytest.mark.integration
+@pytest.mark.local_data
 def test_research_interface_with_real_data(monkeypatch):
     config=os.environ.get('RADIOTALK_STREAMLIT_TEST_CONFIG')
     if not config:

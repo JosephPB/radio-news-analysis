@@ -30,3 +30,6 @@ htmlcov/
 .streamlit/secrets.toml
 
 .local/
+
+.coverage.*
+coverage.xml
