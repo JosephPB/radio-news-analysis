@@ -198,7 +198,7 @@ def ingest(client, paths, corpus_id, *, work_dir, release="v1.0", resume=False, 
     policy = load_json(ROOT / client.config["policies"]["context"])
     query_policy = load_json(ROOT / client.config["policies"]["query"])
     mappings = [load_json(ROOT / f"config/opensearch/{name}.json") for name in ("radiotalk_snippets","radiotalk_context")]
-    code_hash = identity({name:file_hash(ROOT/"src/radiotalk"/name) for name in ("common.py","client.py","context.py","ingest.py")})
+    code_hash = identity({name:file_hash(ROOT/"radiotalk_processing/src/radiotalk"/name) for name in ("common.py","client.py","context.py","ingest.py")})
     spec = {"corpus_id":corpus_id, "inputs":sources, "policy":policy, "query_policy":query_policy, "mappings":mappings,
             "engine":version["version"], "index_settings":client.config["index_settings"], "code_hash":code_hash}
     build_hash = identity(spec)

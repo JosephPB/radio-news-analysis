@@ -10,7 +10,7 @@ from chunking.pilot import run_pilot
 from chunking.utils import export_selected_contexts, file_sha256
 from radiotalk.client import Client
 from radiotalk.search import SearchBackend
-from scripts.run_context_queries import definition
+from radiotalk_processing.scripts.run_context_queries import definition
 
 
 def run_query(backend, raw, spec, output_dir, *, chunk_config=None, semantic=None, review_limit=100):

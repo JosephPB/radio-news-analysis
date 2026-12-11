@@ -1,7 +1,7 @@
 # Phase 4 — programmatic search and analysis
 
 The complete synchronous API is `RadioTalkSearch` in
-[`src/radiotalk/analysis.py`](../src/radiotalk/analysis.py). It uses only a configured
+[`radiotalk_processing/src/radiotalk/analysis.py`](../radiotalk_processing/src/radiotalk/analysis.py). It uses only a configured
 OpenSearch endpoint and the existing immutable snippets/context index pair.
 Phase 4 adds no installation, ingestion, index rebuild, database, or UI.
 
@@ -123,20 +123,20 @@ remains deferred. A definition hash alone is not a result-cache key.
 From the repository root:
 
 ```sh
-.venv/bin/python -m scripts.analyze_query \
+.venv/bin/python -m radiotalk_processing.scripts.analyze_query \
   --query 'Trump AND border' --term Trump --term border --limit 1 \
   --output data/phase4_cli_check.json
-.venv/bin/python -m scripts.analyze_query \
+.venv/bin/python -m radiotalk_processing.scripts.analyze_query \
   --event examples/events/saved_election.json \
   --settings examples/events/execution_settings.json --limit 1 \
   --output data/phase4_event_check.json
-.venv/bin/python -m scripts.verify_analysis
+.venv/bin/python -m radiotalk_processing.scripts.verify_analysis
 ```
 
 The new CLI supports repeated `--callsign`, `--state`, `--city`, `--show`,
 `--missing-show`, `--start/--end`, `--interval`, and `--term/--phrase/--prefix`.
 `--before/--after` control display expansion. `--output` writes the full JSON
-analysis and prints a short count summary. The earlier `scripts.search` and
+analysis and prints a short count summary. The earlier `radiotalk_processing.scripts.search` and
 `SearchBackend` remain compatible lower-level entry points.
 
 ## Real-data validation

@@ -132,10 +132,10 @@ Automated encoding checks are narrow: ASCII-only text does not establish correct
 Exact reproduction from the repository root after setup:
 
 ```sh
-.venv/bin/python -m scripts.download --month 2018_10 --output data/2018_10.json.gz
-.venv/bin/python -m scripts.create_sample --input data/2018_10.json.gz --output data/dev_sample.jsonl --start 2018-10-31T16:00:00Z --end 2018-11-01T00:00:00Z
-.venv/bin/python -m scripts.analyze --input data/dev_sample.jsonl --output docs/sample_quality.json
-.venv/bin/python -m scripts.inspect_context --input data/dev_sample.jsonl --output docs/context_quality.json
+.venv/bin/python -m radiotalk_processing.scripts.download --month 2018_10 --output data/2018_10.json.gz
+.venv/bin/python -m radiotalk_processing.scripts.create_sample --input data/2018_10.json.gz --output data/dev_sample.jsonl --start 2018-10-31T16:00:00Z --end 2018-11-01T00:00:00Z
+.venv/bin/python -m radiotalk_processing.scripts.analyze --input data/dev_sample.jsonl --output docs/sample_quality.json
+.venv/bin/python -m radiotalk_processing.scripts.inspect_context --input data/dev_sample.jsonl --output docs/context_quality.json
 RADIOTALK_SAMPLE=data/dev_sample.jsonl .venv/bin/python -m pytest -q
 ```
 

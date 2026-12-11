@@ -105,7 +105,7 @@ class SearchBackend:
         self.indexes = {scope: ','.join(indexes) for scope, indexes in names.items()}
 
     def _set_execution_hash(self):
-        self.execution_code_hash=identity({name:file_hash(ROOT/'src/radiotalk'/name) for name in ('common.py','client.py','query.py','search.py','metrics.py','analysis.py','events.py')})
+        self.execution_code_hash=identity({name:file_hash(ROOT/'radiotalk_processing/src/radiotalk'/name) for name in ('common.py','client.py','query.py','search.py','metrics.py','analysis.py','events.py')})
 
     def query_body(self,query,scope,*,start=None,end=None,filters=None):
         if scope not in self.indexes:raise ValueError("Invalid scope")

@@ -18,7 +18,7 @@ from chunking.utils import file_sha256
 from radiotalk.common import ROOT, identity, load_json
 from radiotalk.context import windows
 from radiotalk.ingest import DiskSorter, inputs_for, normalize, raw_records
-from scripts.run_context_queries import COLUMNS, CONTEXT_DETAILS
+from radiotalk_processing.scripts.run_context_queries import COLUMNS, CONTEXT_DETAILS
 
 
 def run(sample, query_paths, output):
@@ -70,7 +70,7 @@ def run(sample, query_paths, output):
                 'tokenizer': TOKENIZER, 'source': source, 'context_policy': policy, 'source_records': sorter.count,
                 'context_count': total_contexts, 'matching_contexts': counts, 'pilots': {}}
             summary['preparation_code_sha256'] = {name: file_sha256(ROOT/name) for name in
-                ('scripts/run_chunking_sample_pilot.py', 'src/radiotalk/ingest.py', 'src/radiotalk/context.py', 'src/radiotalk/common.py')}
+                ('chuncking/scripts/run_chunking_sample_pilot.py', 'radiotalk_processing/src/radiotalk/ingest.py', 'radiotalk_processing/src/radiotalk/context.py', 'radiotalk_processing/src/radiotalk/common.py')}
             for path, spec in specs:
                 folder = stage/spec['title']
                 manifest = run_pilot(folder/'contexts.csv', folder/'query.yaml', folder/'chunks')

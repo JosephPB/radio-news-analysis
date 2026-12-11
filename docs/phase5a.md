@@ -1,6 +1,6 @@
 # Phase 5A — Streamlit research interface
 
-The local research interface is `streamlit_app.py`. All search/filtering, matching
+The local research interface is `radiotalk_processing/streamlit_app.py`. All search/filtering, matching
 populations, occurrence counting, aggregation and contextual reconstruction remain
 in the existing `RadioTalkSearch` API. `ui_support.py` adapts input, reshapes API
 buckets for display and serializes exports; it does not parse/evaluate queries,
@@ -13,7 +13,7 @@ From the repository root, using the existing **Python 3.12** virtual environment
 ```sh
 .venv/bin/python -m pip install -r requirements-dev.lock
 .venv/bin/python -m pip install -e '.[ui]'
-.venv/bin/python -m streamlit run streamlit_app.py
+.venv/bin/python -m streamlit run radiotalk_processing/streamlit_app.py
 ```
 
 Open **http://127.0.0.1:8501**. The project config binds loopback, disables usage
@@ -28,7 +28,7 @@ endpoint profile explicitly:
 
 ```sh
 RADIOTALK_UI_CONFIG=/absolute/path/to/profile.json \
-  .venv/bin/python -m streamlit run streamlit_app.py
+  .venv/bin/python -m streamlit run radiotalk_processing/streamlit_app.py
 ```
 
 Connection credentials/URLs remain managed by the existing configured API client

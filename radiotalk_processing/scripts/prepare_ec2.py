@@ -12,7 +12,7 @@ def main():
     parser.add_argument('--heap-gib', type=int, default=8)
     parser.add_argument('--output', type=Path, default=Path('.local/ec2'))
     args = parser.parse_args()
-    repo = Path(__file__).resolve().parents[1]
+    repo = Path(__file__).resolve().parents[2]
     home = args.os_home.resolve()
     output = args.output.resolve()
     user = getpass.getuser()
@@ -71,7 +71,7 @@ User={user}
 WorkingDirectory={repo}
 Environment="RADIOTALK_UI_CONFIG={output}/opensearch.json"
 Environment="STREAMLIT_BROWSER_GATHER_USAGE_STATS=false"
-ExecStart={repo}/.venv/bin/python -m streamlit run streamlit_app.py --server.address=127.0.0.1 --server.port=8501
+ExecStart={repo}/.venv/bin/python -m streamlit run radiotalk_processing/streamlit_app.py --server.address=127.0.0.1 --server.port=8501
 Restart=on-failure
 [Install]
 WantedBy=multi-user.target

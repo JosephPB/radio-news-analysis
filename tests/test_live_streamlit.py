@@ -11,7 +11,7 @@ def test_research_interface_with_real_data(monkeypatch):
     if not config:
         pytest.skip('Set RADIOTALK_STREAMLIT_TEST_CONFIG for real-data UI testing')
     monkeypatch.setenv('RADIOTALK_UI_CONFIG',config)
-    at=AppTest.from_file(str(ROOT/'streamlit_app.py'),default_timeout=60).run()
+    at=AppTest.from_file(str(ROOT/'radiotalk_processing/streamlit_app.py'),default_timeout=60).run()
     assert not at.exception
     execute=lambda: next(b for b in at.button if b.label=='Execute search').click().run()
     execute()

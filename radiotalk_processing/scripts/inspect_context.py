@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 import json
 from pathlib import Path
 from radiotalk.io import iter_records
-from scripts.analyze import distribution
+from radiotalk_processing.scripts.analyze import distribution
 
 
 def inspect(source, max_records=250000):

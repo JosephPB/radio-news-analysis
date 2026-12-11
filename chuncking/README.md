@@ -1,12 +1,21 @@
 # Boolean topic chunking
 
-This package extracts topic-focused passages from longer source texts. The intended
-comparison is with news **titles, optionally plus the first sentence**, or other
-short messages. Length is an observed output, not a target or an equivalence claim.
+This package extracts topic-focused passages from longer source texts. The intended comparison uses radio passages and passages extracted from **full news articles**, with the same general functions. Length is an observed output, not a target or an equivalence claim.
 No fixed word limit is imposed. Input may be a RadioTalk context or a longer text;
 the reusable core has no RadioTalk, CSV, pandas, spaCy or search-service dependency.
 
 ## Layout
+
+The folder name is `chuncking`; its reusable Python package is `chunking`, under
+`chuncking/chunking/`. Commands run from the repository root after installing the
+editable package. Radio runner modules live in `chuncking/scripts/`.
+
+The general core will process **full news article text** through the same functions
+as radio. News ingestion belongs in `news_processing/`; future news-specific
+adapters can be added here alongside the RadioTalk utilities, without duplicating
+Boolean matching or extraction. `narrative_clustering/` will consume the resulting
+source-linked chunks.
+
 
 - `chunking.py`: nested Boolean parsing, explicit token matching, relevance,
   continuity and exact source spans.
@@ -15,7 +24,7 @@ the reusable core has no RadioTalk, CSV, pandas, spaCy or search-service depende
 - `semantic.py`: optional, lazily loaded MiniLM relevance scorer.
 - `pilot.py`: streaming export processing, manifest, CSV/JSONL and HTML review.
 - `legacy.py` and `LEGACY_README.md`: the supplied Excel/mission pipeline, preserved
-  unchanged for reference and reproducibility. Run `python chunking/legacy.py`
+  unchanged for reference and reproducibility. Run `python -m chunking.legacy`
   with the original requirements to use it. It is not the new method.
 
 ## What the method does
@@ -148,7 +157,7 @@ not have member offsets or member times. Such inputs produce
 `provenance_precision: context_only`; chunk-specific snippet IDs and times remain
 null rather than being inferred from newlines.
 
-New exports from `scripts.run_context_queries` add `members_json` and
+New exports from `radiotalk_processing.scripts.run_context_queries` add `members_json` and
 `context_metadata_json`. These preserve member source lines, offsets, times,
 speaker metadata, context-policy/build IDs and boundary/quality flags. With these
 fields, every chunk identifies exactly which members its text intersects and its
@@ -217,7 +226,7 @@ approved October 31 development sample and production normalization/context
 construction, without creating an index or downloading data:
 
 ```sh
-python -m scripts.run_chunking_sample_pilot \
+python -m chuncking.scripts.run_chunking_sample_pilot \
   --queries examples/context_queries/october_march/*.yaml \
   --output-dir analysis-output/chunking-pilot-dev-v1
 ```
@@ -250,7 +259,7 @@ analysis.
 This is the normal indexed-data workflow:
 
 ```sh
-python -m scripts.run_chunking_queries \
+python -m chuncking.scripts.run_chunking_queries \
   examples/context_queries/october_march/*.yaml \
   --config .local/ec2/october-march.json \
   --output-dir analysis-output/topic-chunks
@@ -379,7 +388,7 @@ These remain snippet envelopes, never word-level speech times.
 Generate the six-context review without any corpus scan or model download:
 
 ```sh
-python -m scripts.review_chunking_fixture_sample \
+python -m chuncking.scripts.review_chunking_fixture_sample \
   --output-dir analysis-output/chunking-annotated-small-v1
 ```
 

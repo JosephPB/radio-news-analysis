@@ -22,7 +22,7 @@ def main():
     build=load_json(ROOT/'data/builds'/backend.meta['snippets']['build_id']/'build.json')
     counts={scope:client.request('GET','/'+index+'/_count')['count'] for scope,index in backend.indexes.items()}
     assert counts=={'snippets':build['indexed_snippets'],'context':build['indexed_contexts']}
-    current_code_hash=identity({name:file_hash(ROOT/'src/radiotalk'/name) for name in ('common.py','client.py','context.py','ingest.py')})
+    current_code_hash=identity({name:file_hash(ROOT/'radiotalk_processing/src/radiotalk'/name) for name in ('common.py','client.py','context.py','ingest.py')})
     assert current_code_hash==build['code_hash'], 'Stored build differs from current ingestion code'
     checks=[]
     definitions=[{'id':'election','type':'term','text':'election'}, {'id':'election_day','type':'phrase','text':'election day'}]

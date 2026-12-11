@@ -141,7 +141,7 @@ The [Streamlit interface](phase5a.md) delegates complete research analysis to `R
 ## Downstream topic extraction pilot
 
 The [Boolean chunking pilot](chunking_pilot.md) adds a separate extraction layer
-for comparison with news titles and optional leads. The existing immutable
+for comparison with passages extracted from full news articles using the same core functions. The existing immutable
 snippet/context construction, retrieval and occurrence-count contracts remain
 unchanged. Batch CSV exports now retain optional member offset/time and context
 policy metadata. The chunking core has an explicit local tokenizer and records
@@ -168,7 +168,7 @@ indexed search/count semantics are unchanged. Routine regression work uses the
 
 `boolean-topic-spans-v3` adds an explicit upstream-parent assertion to the generic
 core. The RadioTalk adapters use it only after verifying a completed retrieval
-receipt bound to the input CSV and YAML. The new `scripts.run_chunking_queries`
+receipt bound to the input CSV and YAML. The new `chuncking.scripts.run_chunking_queries`
 runner executes each YAML through the existing pinned OpenSearch context backend,
 streams a complete enriched export, verifies context-index identity/write blocks,
 and chunks once into both CSV matching levels. Local parent-query truth is retained

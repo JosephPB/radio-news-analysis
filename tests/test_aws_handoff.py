@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 import pytest
-from scripts import prepare_ec2, run_month_experiment, measure_process
+from radiotalk_processing.scripts import prepare_ec2, run_month_experiment, measure_process
 
 
 def test_generate_private_services_and_refuse_overwrite(tmp_path, monkeypatch):
@@ -18,7 +18,7 @@ def test_generate_private_services_and_refuse_overwrite(tmp_path, monkeypatch):
     target = repo/'config/opensearch/oct2018.local.json'
     target.parent.mkdir(parents=True)
     target.write_text(source.read_text())
-    monkeypatch.setattr(prepare_ec2, '__file__', str(repo/'scripts/prepare_ec2.py'))
+    monkeypatch.setattr(prepare_ec2, '__file__', str(repo/'radiotalk_processing/scripts/prepare_ec2.py'))
     output = tmp_path/'generated'
     monkeypatch.setattr(sys, 'argv', ['prepare_ec2', '--os-home', str(home), '--output', str(output)])
     prepare_ec2.main()

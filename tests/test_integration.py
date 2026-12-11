@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import pytest
 from radiotalk.io import iter_records, timestamp
-from scripts.create_sample import sha256
+from radiotalk_processing.scripts.create_sample import sha256
 
 
 @pytest.mark.integration

@@ -26,7 +26,7 @@ Inside tmux, activate the environment and start the runner:
 
 ```bash
 conda activate radio-news-analysis
-python -u -m scripts.run_monthly_corpus --reclaim-staging
+python -u -m radiotalk_processing.scripts.run_monthly_corpus --reclaim-staging
 ```
 
 The runner verifies October against its existing build and then processes
@@ -87,7 +87,7 @@ queries. The CLI can also use the new profile directly:
 
 ```bash
 mkdir -p data/results
-python -m scripts.analyze_query --config .local/ec2/october-march.json \
+python -m radiotalk_processing.scripts.analyze_query --config .local/ec2/october-march.json \
   --query 'Trump' --term Trump --callsign KABC \
   --start 2018-10-31T00:00:00Z --end 2018-11-02T00:00:00Z \
   --interval day --limit 1 --output data/results/oct-nov.json
@@ -111,7 +111,7 @@ after updating the checkout or correcting another cause, preserve the failed run
 a fresh output directory for the UI probe:
 
 ```bash
-python -m scripts.measure_process --output data/aws-october/ui-retry -- \
-  python -m scripts.probe_scale_ui --config .local/ec2/opensearch.json \
+python -m radiotalk_processing.scripts.measure_process --output data/aws-october/ui-retry -- \
+  python -m radiotalk_processing.scripts.probe_scale_ui --config .local/ec2/opensearch.json \
   --output data/aws-october/ui-retry/ui.json
 ```

@@ -15,9 +15,10 @@ chunking = ["PyYAML==6.0.3"]
 ui = ["streamlit==1.67.0", "altair==6.3.0", "pandas==3.1.1"]
 
 [tool.setuptools.packages.find]
-where = ["src", "."]
-include = ["radiotalk", "chunking"]
+where = ["radiotalk_processing/src", "chuncking", "."]
+include = ["radiotalk", "chunking", "radiotalk_processing", "radiotalk_processing.scripts", "chuncking", "chuncking.scripts"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".", "radiotalk_processing/src", "chuncking"]
 markers = ["integration: optional local real-data validation"]

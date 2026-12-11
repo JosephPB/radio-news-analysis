@@ -34,7 +34,7 @@ def main():
     report={}
     with patch.object(RadioTalkSearch,'search',measured):
         begin=time.perf_counter()
-        app=AppTest.from_file(str(ROOT / 'streamlit_app.py'),default_timeout=1800).run()
+        app=AppTest.from_file(str(ROOT / 'radiotalk_processing/streamlit_app.py'),default_timeout=1800).run()
         require_success(app, "Initial connection")
         report['initial_connection_and_render_seconds']=time.perf_counter()-begin
         app.selectbox(key='interval').select('day')

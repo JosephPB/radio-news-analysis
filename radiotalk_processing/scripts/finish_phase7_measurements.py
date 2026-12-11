@@ -50,6 +50,6 @@ assert checks['development_counts']=={'radiotalk_snippets':224669,'radiotalk_con
 print('Full source count, source checks, context member reconciliation, and original development counts passed',flush=True)
 python='data/phase6-clean-venv/bin/python'
 for mode,runs in [('documents',3),('complete',2)]:
- subprocess.run([python,'-m','scripts.measure_process','--output',f'data/phase7/{mode}-process','--',python,'-m','scripts.benchmark_scale','--config','data/phase7/profile.json','--output',f'data/phase7/{mode}','--mode',mode,'--runs',str(runs)],check=True)
-subprocess.run([python,'-m','scripts.measure_process','--output','data/phase7/ui-process','--',python,'-m','scripts.probe_scale_ui','--config','data/phase7/profile.json','--output','data/phase7/ui.json'],check=True)
+ subprocess.run([python,'-m','radiotalk_processing.scripts.measure_process','--output',f'data/phase7/{mode}-process','--',python,'-m','radiotalk_processing.scripts.benchmark_scale','--config','data/phase7/profile.json','--output',f'data/phase7/{mode}','--mode',mode,'--runs',str(runs)],check=True)
+subprocess.run([python,'-m','radiotalk_processing.scripts.measure_process','--output','data/phase7/ui-process','--',python,'-m','radiotalk_processing.scripts.probe_scale_ui','--config','data/phase7/profile.json','--output','data/phase7/ui.json'],check=True)
 print('PHASE7_MEASUREMENTS_COMPLETE',flush=True)

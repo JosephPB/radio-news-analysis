@@ -60,7 +60,7 @@ Streamlit. From the checkout root:
 set -a
 . ./.env
 set +a
-.venv/bin/python -m scripts.configure_profile
+.venv/bin/python -m radiotalk_processing.scripts.configure_profile
 ```
 
 The helper renders the existing JSON client profile offline and refuses to replace
@@ -108,7 +108,7 @@ The tested local installation already has the pinned node. Before installing or
 starting anything, inspect it:
 
 ```sh
-.venv/bin/python -m scripts.local_opensearch status
+.venv/bin/python -m radiotalk_processing.scripts.local_opensearch status
 brew list --versions opensearch openjdk@25
 ```
 
@@ -124,11 +124,11 @@ With the compatible packages available, derive paths on this Mac rather than
 assuming `/opt/homebrew`:
 
 ```sh
-.venv/bin/python -m scripts.local_opensearch start \
+.venv/bin/python -m radiotalk_processing.scripts.local_opensearch start \
   --home "$(brew --prefix opensearch)/libexec" \
   --java-home "$(brew --prefix openjdk@25)/libexec/openjdk.jdk/Contents/Home" \
   --heap 1g
-.venv/bin/python -m scripts.local_opensearch status
+.venv/bin/python -m radiotalk_processing.scripts.local_opensearch status
 ```
 
 The optional helper uses launchd in the current GUI login session, loopback port
@@ -137,7 +137,7 @@ The optional helper uses launchd in the current GUI login session, loopback port
 is `~/Library/Caches/RadioTalk/tmp` because a space-containing temp path failed in
 the tested launcher. These are Mac-only lifecycle defaults, not application data
 requirements. The helper is **not** a Linux/HPC startup script. Stop only the node
-owned by this helper with `python -m scripts.local_opensearch stop`.
+owned by this helper with `python -m radiotalk_processing.scripts.local_opensearch stop`.
 
 ## Conventional Linux VM: pinned native reference
 
@@ -274,7 +274,7 @@ Type=simple
 User=radiotalk
 WorkingDirectory=/srv/radiotalk/app
 EnvironmentFile=/etc/radiotalk/app.env
-ExecStart=/srv/radiotalk/app/.venv/bin/python -m streamlit run streamlit_app.py --server.address=127.0.0.1 --server.port=8501
+ExecStart=/srv/radiotalk/app/.venv/bin/python -m streamlit run radiotalk_processing/streamlit_app.py --server.address=127.0.0.1 --server.port=8501
 Restart=on-failure
 [Install]
 WantedBy=multi-user.target
@@ -307,8 +307,8 @@ supports exactly one explicitly selected October source:
 
 ```sh
 mkdir -p "$RADIOTALK_DATA_ROOT" "$RADIOTALK_OUTPUT_DIR"
-.venv/bin/python -m scripts.download --month 2018_10 --output "$RADIOTALK_SOURCE"
-.venv/bin/python -m scripts.create_sample \
+.venv/bin/python -m radiotalk_processing.scripts.download --month 2018_10 --output "$RADIOTALK_SOURCE"
+.venv/bin/python -m radiotalk_processing.scripts.create_sample \
   --input "$RADIOTALK_SOURCE" --output "$RADIOTALK_SAMPLE" \
   --start "$RADIOTALK_SAMPLE_START" --end "$RADIOTALK_SAMPLE_END"
 ```
@@ -335,7 +335,7 @@ command creates both physical indexes using checked-in mappings, populates them,
 validates counts, write-blocks the build and atomically publishes the alias pair:
 
 ```sh
-.venv/bin/python -m scripts.ingest --config "$RADIOTALK_CONFIG" \
+.venv/bin/python -m radiotalk_processing.scripts.ingest --config "$RADIOTALK_CONFIG" \
   --input "$RADIOTALK_SAMPLE" --corpus-id "$RADIOTALK_CORPUS_ID" \
   --work-dir "$RADIOTALK_BUILD_DIR" --bulk-actions 500
 ```
@@ -352,10 +352,10 @@ same aliases. Larger coverage is described in [scaling.md](scaling.md), not run 
 ## Run the API, UI and tests
 
 ```sh
-.venv/bin/python -m scripts.analyze_query --config "$RADIOTALK_CONFIG" \
+.venv/bin/python -m radiotalk_processing.scripts.analyze_query --config "$RADIOTALK_CONFIG" \
   --query 'Trump AND border' --term Trump --term border --limit 1 \
   --output "$RADIOTALK_OUTPUT_DIR/analysis.json"
-RADIOTALK_UI_CONFIG="$RADIOTALK_CONFIG" .venv/bin/python -m streamlit run streamlit_app.py
+RADIOTALK_UI_CONFIG="$RADIOTALK_CONFIG" .venv/bin/python -m streamlit run radiotalk_processing/streamlit_app.py
 ```
 
 Use separate shells for foreground services. The Python API is called by these
@@ -436,7 +436,7 @@ cd "$RADIOTALK_REPO"
 set -a
 . "$RADIOTALK_ENV_FILE"
 set +a
-exec .venv/bin/python -m scripts.create_sample \
+exec .venv/bin/python -m radiotalk_processing.scripts.create_sample \
   --input "$RADIOTALK_SOURCE" --output "$RADIOTALK_SAMPLE" \
   --start "$RADIOTALK_SAMPLE_START" --end "$RADIOTALK_SAMPLE_END"
 ```

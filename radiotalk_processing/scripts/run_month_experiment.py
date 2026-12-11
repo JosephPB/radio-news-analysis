@@ -1,7 +1,7 @@
 """Explicit, resumable-by-stage October-only experiment using existing pipeline.
 
 Never downloads or provisions resources. A completed stage is not rerun silently.
-Ingestion retry semantics belong to scripts.ingest, not this orchestration helper.
+Ingestion retry semantics belong to radiotalk_processing.scripts.ingest, not this orchestration helper.
 """
 import argparse
 import gzip
@@ -86,7 +86,7 @@ def main():
         return
     py = sys.executable
     if args.stage == 'ingest':
-        command = [py, '-m', 'scripts.ingest', '--config', str(args.config), '--input', str(args.input),
+        command = [py, '-m', 'radiotalk_processing.scripts.ingest', '--config', str(args.config), '--input', str(args.input),
                    '--corpus-id', 'oct2018-v1', '--work-dir', str(root/'builds'), '--bulk-actions', '500']
     else:
         if not (root/'verification.json').exists():
@@ -97,13 +97,13 @@ def main():
             parser.error('Configured build differs from the verified build')
         api._verify_snapshot()
         if args.stage == 'ui':
-            command = [py, '-m', 'scripts.probe_scale_ui', '--config', str(args.config), '--output', str(root/'ui.json')]
+            command = [py, '-m', 'radiotalk_processing.scripts.probe_scale_ui', '--config', str(args.config), '--output', str(root/'ui.json')]
         else:
-            command = [py, '-m', 'scripts.benchmark_scale', '--config', str(args.config), '--output', str(root/args.stage),
+            command = [py, '-m', 'radiotalk_processing.scripts.benchmark_scale', '--config', str(args.config), '--output', str(root/args.stage),
                        '--mode', args.stage, '--runs', '3' if args.stage == 'documents' else '2']
     process_dir = root / (args.stage + '-process')
     try:
-        subprocess.run([py, '-m', 'scripts.measure_process', '--output', str(process_dir), '--', *command],
+        subprocess.run([py, '-m', 'radiotalk_processing.scripts.measure_process', '--output', str(process_dir), '--', *command],
                        check=True)
     except subprocess.CalledProcessError as exc:
         parser.exit(exc.returncode, f'{args.stage} failed. See {process_dir / "stdout.log"} for the child output.\n')

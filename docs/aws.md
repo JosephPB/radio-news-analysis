@@ -185,7 +185,7 @@ if [ "$(sysctl -n vm.max_map_count)" -lt 262144 ]; then
   sudo sysctl --system
 fi
 cd ~/radio_topic_analysis
-.venv/bin/python -m scripts.prepare_ec2 --os-home "$HOME/opt/opensearch-3.7.0" --heap-gib 8
+.venv/bin/python -m radiotalk_processing.scripts.prepare_ec2 --os-home "$HOME/opt/opensearch-3.7.0" --heap-gib 8
 ```
 
 This helper writes files to `.local/ec2/`, creates local state directories and
@@ -222,7 +222,7 @@ Choose **one** method. On EC2, download only October:
 
 ```sh
 cd ~/radio_topic_analysis
-.venv/bin/python -m scripts.download --month 2018_10 --output data/2018_10.json.gz
+.venv/bin/python -m radiotalk_processing.scripts.download --month 2018_10 --output data/2018_10.json.gz
 ```
 
 Alternatively, copy your already downloaded file from the **Mac** (first create
@@ -246,7 +246,7 @@ On EC2:
 ```sh
 cd ~/radio_topic_analysis
 tmux new -s radiotalk
-.venv/bin/python -m scripts.run_month_experiment \
+.venv/bin/python -m radiotalk_processing.scripts.run_month_experiment \
   --config .local/ec2/opensearch.json --input data/2018_10.json.gz \
   --run-dir data/aws-october --stage ingest
 ```
@@ -283,10 +283,10 @@ Run each command only after the previous one succeeds, in tmux. Do not run tests
 UI searches or other benchmarks concurrently when recording timings.
 
 ```sh
-.venv/bin/python -m scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage verify
-.venv/bin/python -m scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage documents
-.venv/bin/python -m scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage complete
-.venv/bin/python -m scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage ui
+.venv/bin/python -m radiotalk_processing.scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage verify
+.venv/bin/python -m radiotalk_processing.scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage documents
+.venv/bin/python -m radiotalk_processing.scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage complete
+.venv/bin/python -m radiotalk_processing.scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage ui
 ```
 
 - `verify`: independent gzip EOF count, index count reconciliation, summed context
@@ -393,7 +393,7 @@ Stopping or detaching a disk alone does not eliminate storage charges.
 
 A stage refuses to overwrite its measurement directory. Preserve failed logs.
 An ingestion manifest with `failed` can be retried deliberately using the existing
-`python -m scripts.ingest ... --resume` command and the exact original config,
+`python -m radiotalk_processing.scripts.ingest ... --resume` command and the exact original config,
 input, corpus ID and build directory. It rebuilds an unpublished attempt; it is
 not a byte-offset continuation. A manifest left `running` after a killed process
 requires diagnosis, not editing status to force a retry. Do not alter published

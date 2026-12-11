@@ -57,7 +57,7 @@ with zero skips. No additional corpus ingestion was needed.
 | 19. Tests | Baseline: 332 passed live. After fixes: **346 passed, zero skipped**, using the fresh environment. Offline: **275 passed, 71 optional integrations skipped**. |
 | 20. Clean setup | Created a new Python 3.12 venv; installed pip 26.0.1 and the full lock, editable UI package with no build isolation/dependency re-resolution; `pip check` passed. Full suite then passed from that venv. Existing native OpenSearch reused; no clean OS, Linux/HPC provisioning or fresh engine install is claimed. |
 
-The independent audit is [`scripts/audit_phase6.py`](../scripts/audit_phase6.py).
+The independent audit is [`radiotalk_processing/scripts/audit_phase6.py`](../radiotalk_processing/scripts/audit_phase6.py).
 It does not reuse production context construction, Boolean evaluation or positional
 counting. It derives tokens from 39,846 observed source word forms through the
 pinned analyzer, then uses explicit predicates and independent span enumeration.
@@ -139,7 +139,7 @@ RADIOTALK_OPENSEARCH_TEST_CONFIG=config/opensearch/local.json \
 RADIOTALK_REAL_ANALYSIS_CONFIG=config/opensearch/local.json \
 RADIOTALK_STREAMLIT_TEST_CONFIG=config/opensearch/local.json \
   .venv/bin/python -m pytest -q
-.venv/bin/python -m scripts.audit_phase6 \
+.venv/bin/python -m radiotalk_processing.scripts.audit_phase6 \
   --config config/opensearch/local.json --sample data/dev_sample.jsonl \
   --archive data/2018_10.json.gz --runs 3 --output data/phase6/audit.json
 ```

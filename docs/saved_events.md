@@ -79,7 +79,7 @@ an execution definition alone loses curated event-date metadata.
 The existing backend accepts the receipt's **`execution_definition`**, not the
 receipt wrapper or portable saved-event object. A Python caller may pass that
 member to the existing event execution API, or serialize that member to use the
-existing `scripts.search --event` command. Phase 3B does not change that API/CLI.
+existing `radiotalk_processing.scripts.search --event` command. Phase 3B does not change that API/CLI.
 The binding receipt is not a completed run manifest: execution must still record
 physical build/index UUIDs, engine versions, mapping/analyzer/policy hashes,
 request/limits, warnings, and completion evidence under the architecture contract.

@@ -27,7 +27,7 @@ def app(monkeypatch):
     api=ReceiptAPI()
     monkeypatch.setattr(ui,'connect_api',lambda path:api)
     monkeypatch.setattr(ui,'metadata_options',lambda api:{'callsign':['TEST'],'state':['CA'],'city':['Los Angeles'],'show_name':['News']})
-    at=AppTest.from_file(str(ROOT/'streamlit_app.py'),default_timeout=30).run()
+    at=AppTest.from_file(str(ROOT/'radiotalk_processing/streamlit_app.py'),default_timeout=30).run()
     assert not at.exception
     at.text_area(key='query').input('alpha')
     at.text_area(key='terms').input('alpha')
@@ -108,7 +108,7 @@ def test_chart_tooltips_use_literal_utc_labels_not_browser_local_time(app):
 def test_unavailable_endpoint_is_a_recoverable_ui_error(monkeypatch):
     def unavailable(path):raise ConnectionError('Local endpoint unavailable')
     monkeypatch.setattr(ui,'connect_api',unavailable)
-    at=AppTest.from_file(str(ROOT/'streamlit_app.py'),default_timeout=30).run()
+    at=AppTest.from_file(str(ROOT/'radiotalk_processing/streamlit_app.py'),default_timeout=30).run()
     assert not at.exception
     assert 'Cannot connect' in at.error[0].value
     assert any(button.label=='Retry connection' for button in at.button)

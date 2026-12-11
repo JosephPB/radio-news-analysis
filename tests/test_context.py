@@ -1,5 +1,5 @@
 import json
-from scripts.inspect_context import inspect
+from radiotalk_processing.scripts.inspect_context import inspect
 
 
 def test_parent_adjacency_and_optional_fields(tmp_path):

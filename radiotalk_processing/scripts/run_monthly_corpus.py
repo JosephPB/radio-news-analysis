@@ -12,8 +12,8 @@ from radiotalk.client import Client
 from radiotalk.common import ROOT, file_hash, load_json, write_json
 from radiotalk.ingest import ingest
 from radiotalk.search import successful
-from scripts.download import download
-from scripts.run_month_experiment import RECORDS, SOURCE_SHA
+from radiotalk_processing.scripts.download import download
+from radiotalk_processing.scripts.run_month_experiment import RECORDS, SOURCE_SHA
 
 MONTHS = ('2018_10', '2018_11', '2018_12', '2019_1', '2019_2', '2019_3')
 GIB = 2**30

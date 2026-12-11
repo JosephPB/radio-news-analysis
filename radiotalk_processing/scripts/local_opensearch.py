@@ -10,7 +10,7 @@ import subprocess
 import time
 import urllib.request
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 STATE = Path(os.environ.get("RADIOTALK_NODE_HOME", Path.home() / "Library/Application Support/RadioTalk/opensearch"))
 URL = "http://127.0.0.1:9200"
 

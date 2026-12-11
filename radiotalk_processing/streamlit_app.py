@@ -43,7 +43,7 @@ try:
 except Exception as exc:
     st.title('RadioTalk Research')
     st.error(f'Cannot connect to the configured search API: {exc}')
-    st.code('RADIOTALK_UI_CONFIG=config/opensearch/local.json .venv/bin/python -m streamlit run streamlit_app.py')
+    st.code('RADIOTALK_UI_CONFIG=config/opensearch/local.json .venv/bin/python -m streamlit run radiotalk_processing/streamlit_app.py')
     if st.button('Retry connection'):
         st.rerun()
     st.stop()
