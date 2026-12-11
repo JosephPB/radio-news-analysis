@@ -117,7 +117,7 @@ From the repository root, using the existing environment:
 python -m pip install --no-build-isolation -e '.[chunking]'
 python -m chunking.pilot \
   --input analysis-output/midterm_elections/contexts.csv \
-  --query-file examples/context_queries/october_march/midterm_elections.yaml \
+  --query-file analysis/queries/midterm_elections.yaml \
   --output-dir analysis-output/midterm_elections-chunks-v1
 ```
 
@@ -229,7 +229,7 @@ construction, without creating an index or downloading data:
 
 ```sh
 python -m chuncking.experiments.run_chunking_sample_pilot \
-  --queries examples/context_queries/october_march/*.yaml \
+  --queries analysis/queries/*.yaml \
   --output-dir analysis-output/chunking-pilot-dev-v1
 ```
 
@@ -262,7 +262,7 @@ This is the normal indexed-data workflow:
 
 ```sh
 python -m chuncking.scripts.run_chunking_queries \
-  examples/context_queries/october_march/*.yaml \
+  analysis/queries/*.yaml \
   --config .local/ec2/october-march.json \
   --output-dir analysis-output/topic-chunks
 ```

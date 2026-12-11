@@ -8,4 +8,4 @@ recursive-include chuncking/src/chunking *.md *.txt
 recursive-include .github/workflows *.yml
 include radiotalk_processing/README.md chuncking/README.md
 include news_processing/README.md narrative_clustering/README.md
-recursive-include analysis *.py *.md .gitkeep
+recursive-include analysis *.py *.md *.yaml .gitkeep

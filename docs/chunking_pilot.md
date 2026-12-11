@@ -68,7 +68,7 @@ Reproduce into a new directory:
 
 ```sh
 python -m chuncking.experiments.run_chunking_sample_pilot \
-  --queries examples/context_queries/october_march/*.yaml \
+  --queries analysis/queries/*.yaml \
   --output-dir analysis-output/chunking-pilot-dev-v2
 ```
 

@@ -36,7 +36,7 @@ def test_invalid_query(query):
 
 def test_all_existing_event_queries():
     from chunking.pilot import load_query
-    files = list(Path('examples/context_queries/october_march').glob('*.yaml'))
+    files = list(Path('analysis/queries').glob('*.yaml'))
     assert len(files) == 17
     for path in files:
         BooleanQuery(load_query(path)['query'])

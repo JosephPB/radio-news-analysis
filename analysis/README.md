@@ -3,6 +3,15 @@
 Keep final paper analysis scripts and methods here. Generated figures go under
 `analysis/figures/`. The figures can be regenerated from saved query outputs.
 
+The 17 October–March paper queries are in [queries/](queries/). Run them
+from the repository root with your indexed corpus profile and a fresh output folder:
+
+```sh
+python -m chuncking.scripts.run_chunking_queries analysis/queries/*.yaml \
+  --config .local/ec2/october-march.json \
+  --output-dir analysis-output/paper-chunks-v1
+```
+
 From the repository root, using the project environment with Pillow installed:
 
 ```sh

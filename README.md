@@ -30,7 +30,7 @@ The folder is named `chuncking` as requested; the reusable Python API remains `c
 ## Retrieve and extract
 
 ```sh
-python -m chuncking.scripts.run_chunking_queries examples/context_queries/october_march/*.yaml \
+python -m chuncking.scripts.run_chunking_queries analysis/queries/*.yaml \
   --config .local/ec2/october-march.json \
   --output-dir analysis-output/topic-chunks
 ```
