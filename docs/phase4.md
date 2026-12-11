@@ -130,7 +130,7 @@ From the repository root:
   --event examples/events/saved_election.json \
   --settings examples/events/execution_settings.json --limit 1 \
   --output data/phase4_event_check.json
-.venv/bin/python -m radiotalk_processing.scripts.verify_analysis
+.venv/bin/python -m radiotalk_processing.experiments.verify_analysis
 ```
 
 The new CLI supports repeated `--callsign`, `--state`, `--city`, `--show`,

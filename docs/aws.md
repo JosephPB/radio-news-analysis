@@ -246,7 +246,7 @@ On EC2:
 ```sh
 cd ~/radio_topic_analysis
 tmux new -s radiotalk
-.venv/bin/python -m radiotalk_processing.scripts.run_month_experiment \
+.venv/bin/python -m radiotalk_processing.experiments.run_month_experiment \
   --config .local/ec2/opensearch.json --input data/2018_10.json.gz \
   --run-dir data/aws-october --stage ingest
 ```
@@ -283,10 +283,10 @@ Run each command only after the previous one succeeds, in tmux. Do not run tests
 UI searches or other benchmarks concurrently when recording timings.
 
 ```sh
-.venv/bin/python -m radiotalk_processing.scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage verify
-.venv/bin/python -m radiotalk_processing.scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage documents
-.venv/bin/python -m radiotalk_processing.scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage complete
-.venv/bin/python -m radiotalk_processing.scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage ui
+.venv/bin/python -m radiotalk_processing.experiments.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage verify
+.venv/bin/python -m radiotalk_processing.experiments.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage documents
+.venv/bin/python -m radiotalk_processing.experiments.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage complete
+.venv/bin/python -m radiotalk_processing.experiments.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage ui
 ```
 
 - `verify`: independent gzip EOF count, index count reconciliation, summed context

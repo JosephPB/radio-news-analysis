@@ -14,7 +14,7 @@ from radiotalk.client import Client
 from radiotalk.common import file_hash, load_json, write_json
 from radiotalk.ingest import ingest
 from radiotalk.ui_support import metadata_options
-from radiotalk_processing.scripts import run_monthly_corpus as runner
+from radiotalk import monthly_corpus as runner
 
 
 @pytest.mark.integration

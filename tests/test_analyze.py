@@ -1,5 +1,5 @@
 import json
-from radiotalk_processing.scripts.analyze import analyze, distribution
+from radiotalk.quality import analyze, distribution
 
 
 def test_percentiles():

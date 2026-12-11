@@ -2,7 +2,7 @@
 import os
 import pytest
 from radiotalk.analysis import RadioTalkSearch
-from radiotalk_processing.scripts.verify_analysis import verify
+from radiotalk.validation import verify
 
 
 @pytest.mark.integration

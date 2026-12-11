@@ -1,7 +1,7 @@
 import io
 from pathlib import Path
 import pytest
-from radiotalk_processing.scripts.download import download
+from radiotalk.download import download
 
 
 class Response(io.BytesIO):

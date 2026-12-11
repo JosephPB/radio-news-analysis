@@ -204,7 +204,8 @@ def test_analysis_json_and_ui_csv_subset(tmp_path):
 
 def test_enriched_batch_export_to_chunker(tmp_path):
     from contextlib import contextmanager
-    from radiotalk_processing.scripts.run_context_queries import definition, export
+    from radiotalk.query_definitions import definition
+    from radiotalk.context_export import export
     raw = b'title: example\nstart_date: "2018-10-31"\nend_date: "2018-11-01"\nquery: "alpha AND beta"\n'
     source = record()
     source.update(callsign='TEST', context_policy_id='parent-contiguous-v1')

@@ -7,7 +7,8 @@ from PIL import Image
 import pytest
 
 from radiotalk.common import ROOT, epoch_ns, iso_ns
-from radiotalk_processing.scripts.run_context_queries import definition, export
+from radiotalk.query_definitions import definition
+from radiotalk.context_export import export
 
 RAW = b'''title: Example
 start_date: "2018-10-31"

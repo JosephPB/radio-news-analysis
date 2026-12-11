@@ -8,8 +8,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tests'))
 from phase2_reference import windows, ns, stable_id
 from radiotalk.io import iter_records
-from radiotalk_processing.scripts.analyze import distribution
-from radiotalk_processing.scripts.create_sample import sha256
+from radiotalk.quality import distribution
+from radiotalk.sample import sha256
 
 
 def main():

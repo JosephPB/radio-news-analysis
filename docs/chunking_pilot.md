@@ -7,8 +7,8 @@ texts; the pilot uses existing conservative RadioTalk contexts as its first inpu
 
 ## Implementation
 
-`chuncking/chunking/chunking.py` supplies nested Boolean selection and exact-offset topical
-passage extraction independently of dataset/file formats. `chuncking/chunking/utils.py`
+`chuncking/src/chunking/chunking.py` supplies nested Boolean selection and exact-offset topical
+passage extraction independently of dataset/file formats. `chuncking/src/chunking/utils.py`
 handles RadioTalk batch CSV, UI excerpt CSV and analysis JSON, preserving supplied
 metadata and distinguishing complete exports from bounded excerpt subsets.
 
@@ -67,7 +67,7 @@ code-hash-verified pilot.
 Reproduce into a new directory:
 
 ```sh
-python -m chuncking.scripts.run_chunking_sample_pilot \
+python -m chuncking.experiments.run_chunking_sample_pilot \
   --queries examples/context_queries/october_march/*.yaml \
   --output-dir analysis-output/chunking-pilot-dev-v2
 ```
@@ -182,7 +182,7 @@ parsed instants rather than timestamp strings, with timezone and nanosecond test
 Original strings and snippet-level timing limitations remain explicit.
 
 Final local artifact: `analysis-output/chunking-annotated-small-v2/review.html`.
-Reproduce with `python -m chuncking.scripts.review_chunking_fixture_sample --output-dir NEW_DIR`.
+Reproduce with `python -m chuncking.experiments.review_chunking_fixture_sample --output-dir NEW_DIR`.
 The overview shows all seven passages and links both CSV levels for each event.
 HTML text-preservation/escaping tests and output/code hash checks passed. The
 in-app browser refused local-file URLs, so a browser-rendered visual inspection

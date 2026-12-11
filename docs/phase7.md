@@ -4,7 +4,7 @@
 request. No experiment process remains running. The local manifest still says
 `running` after interruption; no completed full-month result is claimed. Remaining
 verification/benchmarks are handed off through [the AWS runbook](aws.md) and the
-portable `radiotalk_processing.scripts.run_month_experiment` entry point. The methodology below records
+portable `radiotalk_processing.experiments.run_month_experiment` entry point. The methodology below records
 the prepared experiment, not completed acceptance evidence.
 
 This experiment uses **only the complete October 2018 monthly release object**,
@@ -48,7 +48,7 @@ sizes come from OpenSearch store stats, not compressed source or filesystem tota
 No forced merge is applied. Completion and later observed store sizes are retained
 because ordinary merges can change them.
 
-[`benchmark_scale.py`](../radiotalk_processing/scripts/benchmark_scale.py) measures sequential requests:
+[`benchmark_scale.py`](../radiotalk_processing/experiments/benchmark_scale.py) measures sequential requests:
 
 - Exact search: full exact hit count plus five ordered IDs, with no source payload
   or aggregations; snippets and contexts timed separately.
@@ -65,7 +65,7 @@ case are retained individually. No cache flush occurs: the first observation is
 not labelled a cold-cache result. These are single-client local measurements;
 remote latency and collaborative concurrency remain unmeasured.
 
-[`probe_scale_ui.py`](../radiotalk_processing/scripts/probe_scale_ui.py) runs Streamlit AppTest against
+[`probe_scale_ui.py`](../radiotalk_processing/experiments/probe_scale_ui.py) runs Streamlit AppTest against
 the real month backend. It measures initial connection/render, a complete Boolean
 submission, and three switches between snippet/context views. It asserts the view
 switches reuse the completed result and invoke the analysis API only once. These
@@ -77,7 +77,7 @@ observations are recorded separately.
 No final `phase7_results.json` has been produced. Completed AWS stages will retain
 build/source identities, counts, resource summaries and timings in their run directory. Detailed
 local logs, SQLite staging, results and samples remain ignored under `data/phase7`.
-The [recorded orchestration](../radiotalk_processing/scripts/finish_phase7_measurements.py) waits for
+The [recorded orchestration](../radiotalk_processing/experiments/finish_phase7_measurements.py) waits for
 the specified October build, independently recounts the gzip file, compares
 evenly spaced source records, and then runs the measurements sequentially.
 It is preserved as experiment evidence, not a general deployment command.

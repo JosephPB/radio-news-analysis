@@ -3,7 +3,9 @@ import json
 import sys
 from pathlib import Path
 import pytest
-from radiotalk_processing.scripts import prepare_ec2, run_month_experiment, measure_process
+from radiotalk_processing.scripts import prepare_ec2
+from radiotalk_processing.experiments import run_month_experiment
+from radiotalk import monitoring as measure_process
 
 
 def test_generate_private_services_and_refuse_overwrite(tmp_path, monkeypatch):

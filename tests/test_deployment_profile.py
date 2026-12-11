@@ -3,7 +3,8 @@ import json
 
 import pytest
 from radiotalk.common import ROOT, load_json
-from radiotalk_processing.scripts.configure_profile import configured_profile,main
+from radiotalk.profiles import configured_profile
+from radiotalk_processing.scripts.configure_profile import main
 
 LOCAL=load_json(ROOT/'config/opensearch/local.json')
 REMOTE=load_json(ROOT/'config/opensearch/remote.example.json')

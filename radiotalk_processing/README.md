@@ -3,7 +3,10 @@
 This area owns acquisition, source validation, context construction, OpenSearch indexing/search, counts, exports and the research interface.
 
 - `src/radiotalk/`: reusable radio modules (Python package `radiotalk`).
-- `scripts/`: acquisition, preparation, search, deployment and verification commands.
+- `scripts/`: operational command entry points and compatibility wrappers.
+- `experiments/`: historical audits, verification recipes, and scale experiments.
+- Reusable acquisition, sampling, quality checks, exports, profiles and corpus
+  orchestration live in `src/radiotalk/`; scripts handle command-line arguments.
 - `streamlit_app.py`: research interface.
 
 Run commands below **from the repository root**, after installing the editable package. Shared `config/`, `schemas/`, `examples/`, `data/` and `tests/` remain there. Topic passage extraction and its runners live in [chuncking](../chuncking/README.md), not in this area.
@@ -354,7 +357,7 @@ Inside tmux:
 source "$HOME/miniconda3/etc/profile.d/conda.sh"
 conda activate radio-news-analysis
 cd ~/radio-news-analysis
-python -m radiotalk_processing.scripts.run_month_experiment \
+python -m radiotalk_processing.experiments.run_month_experiment \
   --config .local/ec2/opensearch.json \
   --input data/2018_10.json.gz \
   --run-dir data/aws-october \
@@ -422,7 +425,7 @@ After a successful ingest, independently verify source counts, summed context
 membership and sampled original-record provenance:
 
 ```bash
-python -m radiotalk_processing.scripts.run_month_experiment \
+python -m radiotalk_processing.experiments.run_month_experiment \
   --config .local/ec2/opensearch.json --input data/2018_10.json.gz \
   --run-dir data/aws-october --stage verify
 ```
@@ -430,9 +433,9 @@ python -m radiotalk_processing.scripts.run_month_experiment \
 Optional measurements, run sequentially when no other searches are active:
 
 ```bash
-python -m radiotalk_processing.scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage documents
-python -m radiotalk_processing.scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage complete
-python -m radiotalk_processing.scripts.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage ui
+python -m radiotalk_processing.experiments.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage documents
+python -m radiotalk_processing.experiments.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage complete
+python -m radiotalk_processing.experiments.run_month_experiment --config .local/ec2/opensearch.json --input data/2018_10.json.gz --run-dir data/aws-october --stage ui
 ```
 
 `documents` times exact search and document aggregations. `complete` also counts

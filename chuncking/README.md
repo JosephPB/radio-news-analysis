@@ -7,8 +7,10 @@ the reusable core has no RadioTalk, CSV, pandas, spaCy or search-service depende
 ## Layout
 
 The folder name is `chuncking`; its reusable Python package is `chunking`, under
-`chuncking/chunking/`. Commands run from the repository root after installing the
-editable package. Radio runner modules live in `chuncking/scripts/`.
+`chuncking/src/chunking/`. Commands run from the repository root after installing the
+editable package. Operational runners live in `chuncking/scripts/`; sample and fixture experiments
+live in `chuncking/experiments/`. Reusable query and sample workflows live in
+`chunking.radio_queries` and `chunking.sample_pilot`.
 
 The general core will process **full news article text** through the same functions
 as radio. News ingestion belongs in `news_processing/`; future news-specific
@@ -136,7 +138,7 @@ Optional `--config settings.json`:
 ```
 
 For semantic relevance, install `sentence-transformers` from the supplied
-[`chuncking/chunking/requirements.txt`](chunking/requirements.txt) and pass `--semantic-config semantic.json` containing
+[`chuncking/src/chunking/requirements.txt`](src/chunking/requirements.txt) and pass `--semantic-config semantic.json` containing
 `topic_words`, a `revision` pinned to a 40-character model commit, and optionally
 `model_name` (default `sentence-transformers/all-MiniLM-L6-v2`). There is no model
 installation or download for the lexical pilot. A first semantic run may download
@@ -226,7 +228,7 @@ approved October 31 development sample and production normalization/context
 construction, without creating an index or downloading data:
 
 ```sh
-python -m chuncking.scripts.run_chunking_sample_pilot \
+python -m chuncking.experiments.run_chunking_sample_pilot \
   --queries examples/context_queries/october_march/*.yaml \
   --output-dir analysis-output/chunking-pilot-dev-v1
 ```
@@ -388,7 +390,7 @@ These remain snippet envelopes, never word-level speech times.
 Generate the six-context review without any corpus scan or model download:
 
 ```sh
-python -m chuncking.scripts.review_chunking_fixture_sample \
+python -m chuncking.experiments.review_chunking_fixture_sample \
   --output-dir analysis-output/chunking-annotated-small-v1
 ```
 

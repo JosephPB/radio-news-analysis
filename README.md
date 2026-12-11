@@ -20,7 +20,8 @@ python -m pip install --no-build-isolation -e '.[batch,chunking]'
 python -m pytest -q
 ```
 
-The folder is named `chuncking` as requested; the reusable Python API remains `chunking`. Radio modules retain the `radiotalk` API. Reinstall the editable package after updating an existing checkout.
+The folder is named `chuncking` as requested; the reusable Python API remains `chunking`. Radio modules retain the `radiotalk` API. Both libraries use a `src/` layout:
+`radiotalk_processing/src/radiotalk/` and `chuncking/src/chunking/`. Reinstall the editable package after updating an existing checkout.
 
 ## Retrieve and extract
 

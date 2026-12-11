@@ -112,6 +112,6 @@ a fresh output directory for the UI probe:
 
 ```bash
 python -m radiotalk_processing.scripts.measure_process --output data/aws-october/ui-retry -- \
-  python -m radiotalk_processing.scripts.probe_scale_ui --config .local/ec2/opensearch.json \
+  python -m radiotalk_processing.experiments.probe_scale_ui --config .local/ec2/opensearch.json \
   --output data/aws-october/ui-retry/ui.json
 ```

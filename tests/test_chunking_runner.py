@@ -11,8 +11,8 @@ from chunking.chunking import chunk_text
 from chunking.pilot import run_pilot
 from chunking.utils import (digest, export_selected_contexts, file_sha256,
                             read_contexts_csv, verify_retrieval_export)
-from chuncking.scripts.run_chunking_queries import run_query
-from radiotalk_processing.scripts.run_context_queries import definition
+from chunking.radio_queries import run_query
+from radiotalk.query_definitions import definition
 
 FIXTURES = Path(__file__).parent/'fixtures/chunking'
 RAW = b'title: example\nstart_date: "2018-10-31"\nend_date: "2018-11-01"\nquery: "alpha AND beta"\n'
@@ -144,7 +144,7 @@ def test_failed_retrieval_publishes_no_event(tmp_path, failure):
 
 
 def test_chunk_failure_also_publishes_no_event(tmp_path, monkeypatch):
-    import chuncking.scripts.run_chunking_queries as runner
+    import chunking.radio_queries as runner
     def fail(*args, **kwargs): raise RuntimeError('chunk failure')
     monkeypatch.setattr(runner, 'run_pilot', fail)
     with pytest.raises(RuntimeError): runner.run_query(Backend([tiny_source()]), RAW, definition(RAW), tmp_path)

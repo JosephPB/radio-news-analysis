@@ -13,11 +13,11 @@ The output has **one row per clipping**.
 ## 1. Setup
 
 Run commands from the repository root after the editable installation described in
-[the repository README](../../README.md). The optional legacy dependencies are separate
+[the repository README](../../../README.md). The optional legacy dependencies are separate
 from the normal lexical chunking workflow.
 
 ```bash
-python -m pip install -r chuncking/chunking/requirements.txt
+python -m pip install -r chuncking/src/chunking/requirements.txt
 python -m spacy download en_core_web_sm
 ```
 
@@ -28,7 +28,7 @@ The first run downloads the `all-MiniLM-L6-v2` embedding model (~90 MB) from Hug
 The script looks for mission folders **next to `legacy.py`**. Each mission folder needs a `config.json` and a `data/raw/` folder:
 
 ```
-chuncking/chunking/
+chuncking/src/chunking/
 ├── legacy.py
 ├── requirements.txt
 └── monusco/                  ← mission name (any folder with a config.json)

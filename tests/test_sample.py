@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import pytest
-from radiotalk_processing.scripts.create_sample import create_sample, sha256
+from radiotalk.sample import create_sample, sha256
 from radiotalk.io import iter_records
 
 SOURCE = Path(__file__).parent / "fixtures" / "valid.jsonl"
