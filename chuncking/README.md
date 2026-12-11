@@ -267,9 +267,34 @@ python -m chuncking.scripts.run_chunking_queries \
   --output-dir analysis-output/topic-chunks
 ```
 
-Use the existing project environment with the `batch` dependencies installed.
-`--config` is the OpenSearch profile; `--chunk-config` optionally supplies the
-extraction settings JSON. Optional `--semantic-config` enables the pinned semantic
+The example runs all 17 six-month query definitions from the repository root.
+Activate the existing project environment first, or install the dependencies
+with `python -m pip install -e '.[batch]'`. Set `--config` to the actual profile
+for your indexed six-month corpus. The example uses the profile produced by the
+[monthly corpus workflow](../docs/monthly_corpus.md). If you also want the two
+standalone query definitions, add `examples/context_queries/*.yaml` as a second
+argument glob. Use a fresh output directory for a new batch, or pass only titles
+that are still missing when continuing a partially completed batch.
+
+Each `contexts.csv` contains every selected context and its full unhighlighted
+transcript in the `content` column, plus timestamps, source IDs, member offsets
+and metadata. This is the raw context text as indexed from RadioTalk. The
+chunk CSVs contain the extracted passage text and its provenance. Choose these
+files when handing off data for paper analysis, and keep their manifests and
+original YAML files with them. Use a CSV reader that handles quoted multiline
+fields.
+
+For a storage reference, the local development pilot exported 956 context rows
+across 17 query files. Its context CSVs total 6.75 MB. Including the transcript
+column adds 1.50 MB compared with leaving the column empty (about 1.57 kB per
+row). At the same mix of text and metadata sizes, 100,000 exported rows would
+use roughly 157 MB for text and 706 MB for the context CSVs in total. Count
+rows across queries, including contexts selected more than once. Chunk CSVs,
+JSONL and HTML are separate disk costs. Retrieval streams one OpenSearch page
+at a time, so peak RAM depends on page size and context size. These disk figures
+are development-sample measurements, and no six-month peak RAM was measured.
+
+`--chunk-config` optionally supplies the extraction settings JSON. Optional `--semantic-config` enables the pinned semantic
 scorer; `--review-limit` controls only the HTML preview. All YAML files are validated
 before retrieval and duplicate titles/existing destination folders fail explicitly.
 

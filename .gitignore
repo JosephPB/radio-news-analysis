@@ -33,3 +33,6 @@ htmlcov/
 
 .coverage.*
 coverage.xml
+
+analysis/figures/*
+!analysis/figures/.gitkeep

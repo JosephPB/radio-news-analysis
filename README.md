@@ -46,3 +46,5 @@ GitHub Actions runs offline tests on Python 3.12/3.13, core-library tests on 3.1
 and disposable OpenSearch integration tests. Successful checks build downloadable
 source/wheel artifacts. See [testing and CI](docs/testing.md) for coverage gates,
 fixture coverage, local-data checks and commands to reproduce the pipeline.
+
+Use the [paper analyses folder](analysis/README.md) to generate context-length figures from saved runs.
