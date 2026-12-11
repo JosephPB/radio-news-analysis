@@ -52,3 +52,44 @@ Validation: full suite **386 passed, 72 skipped**; editable installation and whe
 build passed. Imports and the new radio/chunking command help were checked from
 outside the checkout. Maintained Markdown links were checked after moving the
 READMEs. Small fixture tests preserve passage text, offsets and Boolean results.
+
+
+## Post-restructure audit (2026-12-11)
+
+Reviewed active Python imports, subprocess module calls, resource and code-hash
+paths, deployment/UI entry points, and maintained Markdown links. The migration
+already used the new source locations correctly. Remaining fixes:
+
+- The Phase 7 experiment runner now uses `sys.executable` instead of a historical
+  virtual-environment path. It runs only through `main()` and supports `--help`
+  without reading experiment data or contacting OpenSearch.
+- Legacy chunking instructions now name `chunking.legacy` and the relocated
+  requirements file and mission directory.
+- `tests/test_repository_layout.py` checks all 25 radio/chunking script entry
+  points from a different working directory and checks import safety for the
+  Phase 7 runner.
+
+Validation: **413 passed, 71 skipped**, with the existing 224,669-record real
+sample enabled through `RADIOTALK_SAMPLE=data/dev_sample.jsonl`. All 25 script
+help commands also passed outside the checkout using the existing editable
+installation, without adding source paths. Live OpenSearch checks remain opt-in;
+no full-corpus run or optional legacy NLP model execution was performed.
+
+### Recommended follow-up structure
+
+Keep the four domain areas. Make their internal layouts consistent by placing
+`chunking` under `chuncking/src/chunking/`, matching
+`radiotalk_processing/src/radiotalk/`. Keep command wrappers thin and move shared
+helpers (such as query definitions and export columns currently imported from
+`radiotalk_processing.scripts.run_context_queries`) into library modules. Separate
+historical experiment runners from maintained operational commands, with a
+compatibility wrapper if old module commands need to remain usable.
+
+The supported deployment is currently a checkout plus an editable installation.
+A successful wheel build alone does **not** establish standalone wheel support:
+resource lookup assumes the repository tree, and root `config/` and `schemas/`
+are not packaged. Before distributing wheels, package immutable defaults/schemas
+and use `importlib.resources`; hash code relative to its package, and keep user
+configuration and output directories explicit. These broader moves are proposals,
+not part of this corrective audit. The existing `chuncking` directory spelling and
+public import APIs are retained.

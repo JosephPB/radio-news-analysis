@@ -136,7 +136,7 @@ Optional `--config settings.json`:
 ```
 
 For semantic relevance, install `sentence-transformers` from the supplied
-`requirements.txt` and pass `--semantic-config semantic.json` containing
+[`chuncking/chunking/requirements.txt`](chunking/requirements.txt) and pass `--semantic-config semantic.json` containing
 `topic_words`, a `revision` pinned to a 40-character model commit, and optionally
 `model_name` (default `sentence-transformers/all-MiniLM-L6-v2`). There is no model
 installation or download for the lexical pilot. A first semantic run may download

@@ -12,10 +12,12 @@ The output has **one row per clipping**.
 
 ## 1. Setup
 
-Python 3.10+.
+Run commands from the repository root after the editable installation described in
+[the repository README](../../README.md). The optional legacy dependencies are separate
+from the normal lexical chunking workflow.
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r chuncking/chunking/requirements.txt
 python -m spacy download en_core_web_sm
 ```
 
@@ -23,11 +25,11 @@ The first run downloads the `all-MiniLM-L6-v2` embedding model (~90 MB) from Hug
 
 ## 2. Folder layout
 
-The script looks for mission folders **next to `chunking.py`**. Each mission folder needs a `config.json` and a `data/raw/` folder:
+The script looks for mission folders **next to `legacy.py`**. Each mission folder needs a `config.json` and a `data/raw/` folder:
 
 ```
-radio/
-├── chunking.py
+chuncking/chunking/
+├── legacy.py
 ├── requirements.txt
 └── monusco/                  ← mission name (any folder with a config.json)
     ├── config.json
@@ -79,13 +81,13 @@ You can keep several configs in one mission folder (e.g. `config_2.json`) and ch
 
 ```bash
 # Interactive: lists missions and asks which one
-python chunking.py
+python -m chunking.legacy
 
 # Non-interactive
-python chunking.py --mission monusco
+python -m chunking.legacy --mission monusco
 
 # Use an alternative config in the mission folder
-python chunking.py --mission monusco --config config_2.json
+python -m chunking.legacy --mission monusco --config config_2.json
 ```
 
 Every `.xlsx` in `data/raw/` is processed. Files that already have an output in `data/processed/` are **skipped** — delete the output file to re-process it.
@@ -115,7 +117,7 @@ A clip that yields 3 clippings appears as 3 rows.
 
 | Message | Fix |
 |---|---|
-| `No mission folders with config.json found` | Put a mission folder with `config.json` in the same folder as `chunking.py`. |
+| `No mission folders with config.json found` | Put a mission folder with `config.json` in the same folder as `legacy.py`. |
 | `spaCy model 'en_core_web_sm' not installed` | `python -m spacy download en_core_web_sm` |
 | `text_col 'Translation' not in Excel columns` | Set `text_col` in the config to your column name (the error lists available columns). |
 | `config.json missing keys: [...]` | Add the listed keys (see section 4). |
