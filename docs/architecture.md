@@ -132,11 +132,11 @@ Phase 3A created temporary test indexes on the pinned engine and verified mappin
 
 ## Phase 4 programmatic analysis
 
-`RadioTalkSearch` orchestrates the existing endpoint backend into one synchronous complete result. Positional occurrence aggregation streams over the pinned build, attributes each span to its first source token, and preserves the three measurement populations. Complete source retrieval and bounded neighboring display context accompany excerpts. Saved-event receipts and corpus pins are checked before execution. Final UUID/write-block checks, exact enumeration reconciliation, and explicit error handling prevent incomplete results being labelled complete. See [Phase 4](phase4.md) for the API, concrete validation evidence, and retained scientific/runtime limits. No installation, mapping, ingestion, or context policy change was required.
+`RadioTalkSearch` orchestrates the existing endpoint backend into one synchronous complete result. Positional occurrence aggregation streams over the pinned build, attributes each span to its first source token, and preserves the three measurement populations. Complete source retrieval and bounded neighboring display context accompany excerpts. Saved-event receipts and corpus pins are checked before execution. Final UUID/write-block checks, exact enumeration reconciliation, and explicit error handling prevent incomplete results being labelled complete. See [analysis API](analysis_api.md) for the API, concrete validation evidence, and retained scientific/runtime limits. No installation, mapping, ingestion, or context policy change was required.
 
 ## Phase 5A presentation layer
 
-The [Streamlit interface](phase5a.md) delegates complete research analysis to `RadioTalkSearch.search`. It preserves all populations/scopes and uses API-provided buckets, highlights and neighbors. Session state retains a completed result; view/plot/export interactions do not execute another search. CSV/JSON exports distinguish complete aggregates from bounded returned excerpts. Backend, mappings, context policy and ingestion are unchanged.
+The [Streamlit interface](streamlit.md) delegates complete research analysis to `RadioTalkSearch.search`. It preserves all populations/scopes and uses API-provided buckets, highlights and neighbors. Session state retains a completed result; view/plot/export interactions do not execute another search. CSV/JSON exports distinguish complete aggregates from bounded returned excerpts. Backend, mappings, context policy and ingestion are unchanged.
 
 ## Downstream topic extraction pilot
 

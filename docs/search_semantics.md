@@ -1,6 +1,6 @@
 # RadioTalk search and measurement semantics — v1
 
-Status: Phase 2 design contract, 2026-11-05. Applies identically locally/remotely. See [architecture](architecture.md) for storage, context formation, provenance, and deployment gates. The Phase 4 synchronous API implements counts, distributions, saved-event execution and contextual retrieval; current coverage and remaining work are listed in [Phase 4 notes](phase4.md).
+Status: Phase 2 design contract, 2026-11-05. Applies identically locally/remotely. See [architecture](architecture.md) for storage, context formation, provenance, and deployment gates. The Phase 4 synchronous API implements counts, distributions, saved-event execution and contextual retrieval; current coverage and remaining work are listed in [Phase 4 notes](analysis_api.md).
 
 ## Units and populations
 
@@ -117,11 +117,11 @@ Phase 3A validates JSON event structure, date/URI formats, snapshot identity, qu
 
 ## Phase 4 implementation evidence
 
-The [complete analysis API](phase4.md) implements occurrence timelines and metadata distributions with first-token source attribution, constituent distributions, saved-event execution, and display-only expansion alongside the existing exact counts. All 23 Phase 3B scenarios now run on the pinned live engine. The six real-data queries and inspected records are saved in [phase4_results.json](phase4_results.json). `A NOT B` is an additive accepted input spelling; existing indexed analysis/context policies and their hashes are unchanged. Input dialect and execution code hash distinguish this implementation.
+The [complete analysis API](analysis_api.md) implements occurrence timelines and metadata distributions with first-token source attribution, constituent distributions, saved-event execution, and display-only expansion alongside the existing exact counts. All 23 Phase 3B scenarios now run on the pinned live engine. The six real-data queries and inspected records are saved in [phase4_results.json](https://github.com/JosephPB/radio-news-analysis/blob/dc6743c6acb28aaa5ac79e32d6f7b87afca701db/docs/phase4_results.json). `A NOT B` is an additive accepted input spelling; existing indexed analysis/context policies and their hashes are unchanged. Input dialect and execution code hash distinguish this implementation.
 
 ## Phase 5A interface contract
 
-The [research interface](phase5a.md) keeps matching snippets, matching context windows, constituent snippets and scoped occurrence counts distinct. Choosing the displayed unit changes presentation only; both populations remain measured. Explicit count targets are never inferred from a query. UTC chart tooltips are timezone-independent. Expansion is display-only. Exact executed arguments and provenance accompany exports; all aggregates are complete while excerpt exports contain only the labelled returned subset. Failed submissions clear stale results. No search/count semantics were changed.
+The [research interface](streamlit.md) keeps matching snippets, matching context windows, constituent snippets and scoped occurrence counts distinct. Choosing the displayed unit changes presentation only; both populations remain measured. Explicit count targets are never inferred from a query. UTC chart tooltips are timezone-independent. Expansion is display-only. Exact executed arguments and provenance accompany exports; all aggregates are complete while excerpt exports contain only the labelled returned subset. Failed submissions clear stale results. No search/count semantics were changed.
 
 ## Phase 6 audit clarification
 

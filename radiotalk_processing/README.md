@@ -485,8 +485,8 @@ The programmatic entry point is `RadioTalkSearch`. Explicit targets define word/
 phrase occurrence counts; an arbitrary Boolean expression has no single mention
 count. Raw monthly inputs lack the manifest checksum required by the current
 saved-event binding schema, so use raw API/UI requests and their immutable build
-provenance for this single-file month. See [API documentation](../docs/phase4.md),
-[interface guide](../docs/phase5a.md) and [search semantics](../docs/search_semantics.md).
+provenance for this single-file month. See [API documentation](../docs/analysis_api.md),
+[interface guide](../docs/streamlit.md) and [search semantics](../docs/search_semantics.md).
 
 ## 10. Stop and restart without re-ingesting
 

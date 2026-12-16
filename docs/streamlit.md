@@ -1,4 +1,4 @@
-# Phase 5A — Streamlit research interface
+# Streamlit research interface
 
 The local research interface is `radiotalk_processing/streamlit_app.py`. All search/filtering, matching
 populations, occurrence counting, aggregation and contextual reconstruction remain
@@ -143,7 +143,7 @@ The local server was also opened and operated in the browser: actual highlighted
 context text and same-parent neighbors were expanded, the exact request inspected,
 and JSON/CSV downloaded and parsed. The downloaded Boolean analysis contained
 318 Trump occurrences in snippet scope versus 831 in context scope; the CSV
-included 3,201 explicitly labelled aggregate rows. [Validation evidence](phase5a_validation.json)
+included 3,201 explicitly labelled aggregate rows. [Validation evidence](https://github.com/JosephPB/radio-news-analysis/blob/dc6743c6acb28aaa5ac79e32d6f7b87afca701db/docs/phase5a_validation.json)
 records these checks and export hashes/sizes without committing generated data.
 
 Browser testing found and fixed highlight contrast, truncated metric-unit labels,

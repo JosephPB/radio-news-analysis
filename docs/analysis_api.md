@@ -1,4 +1,4 @@
-# Phase 4 — programmatic search and analysis
+# Programmatic search and analysis API
 
 The complete synchronous API is `RadioTalkSearch` in
 [`radiotalk_processing/src/radiotalk/analysis.py`](../radiotalk_processing/src/radiotalk/analysis.py). It uses only a configured
@@ -142,7 +142,7 @@ analysis and prints a short count summary. The earlier `radiotalk_processing.scr
 ## Real-data validation
 
 The already indexed sample contains **224,669 snippets and 46,406 contexts**.
-No new real data were ingested. [Verification evidence](phase4_results.json)
+No new real data were ingested. [Verification evidence](https://github.com/JosephPB/radio-news-analysis/blob/dc6743c6acb28aaa5ac79e32d6f7b87afca701db/docs/phase4_results.json)
 contains all six required raw queries, per-scope target counts, inspected result
 IDs/text/highlights/neighbors, engine/index identity, and a real combined
 station/state/city/show/time-filter check. Detailed result JSON is ignored under

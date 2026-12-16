@@ -8,8 +8,8 @@ The supported runtime pins are OpenSearch **3.7.0**, Lucene **10.4.0**, and the
 checked-in Python dependency lock on **Python 3.12**. Commands run from a complete
 Git checkout. Preserve its commit and `requirements-dev.lock`; do not copy only a
 wheel/venv to another host: current code reads schemas/policies/mappings relative
-to the checkout. UI and search semantics remain in [Phase 5A](phase5a.md),
-[Phase 4](phase4.md), and [search_semantics.md](search_semantics.md).
+to the checkout. UI and search semantics remain in [Streamlit guide](streamlit.md),
+[analysis API](analysis_api.md), and [search_semantics.md](search_semantics.md).
 
 ## Process placement
 
