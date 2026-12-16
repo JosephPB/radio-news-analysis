@@ -118,7 +118,7 @@ versions change; `brew install opensearch` is not a pinned-version recipe. If th
 version is unavailable, use an institution-maintained verified 3.7.0 bottle or the
 pinned Linux service below as the Mac client's remote endpoint. Do not silently
 upgrade the client pins to accommodate a newer formula. The archived Mac setup
-and measured JDK version are recorded in [phase3a.md](phase3a.md).
+and measured JDK version are recorded in [phase3a.md](https://github.com/JosephPB/radio-news-analysis/blob/b8befe64e8bcdc7865d42386c0430d7bcb0785fd/docs/phase3a.md).
 
 With the compatible packages available, derive paths on this Mac rather than
 assuming `/opt/homebrew`:
@@ -486,7 +486,7 @@ policies/artifact availability were checked on 2026-11-06; confirm them before u
 
 ## Phase 6 installation and reuse verification
 
-The [independent audit](phase6.md) installed this lock and editable UI package in a
+The [independent audit](https://github.com/JosephPB/radio-news-analysis/blob/b8befe64e8bcdc7865d42386c0430d7bcb0785fd/docs/phase6.md) installed this lock and editable UI package in a
 fresh Python 3.12 environment on the existing Mac, passed `pip check`, and ran all
 346 tests successfully. It reused the installed native engine; Linux/HPC and fresh
 engine installation remain unverified. Completed-build reuse now also checks the

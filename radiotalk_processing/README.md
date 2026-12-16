@@ -541,7 +541,7 @@ own writable test profile. Do not point the development test environment variabl
 at the month indexes; those tests expect development-specific counts. See
 [deployment documentation](../docs/deployment.md) for the sample workflow.
 
-Read [AGENTS.md](../AGENTS.md) before changing the code. [Architecture](../docs/architecture.md),
+[Architecture](../docs/architecture.md),
 [data notes](../docs/data_notes.md) and [scaling/recovery](../docs/scaling.md) describe
 provenance, context construction and operational constraints. RadioTalk sampling,
 ASR errors, repeat captures and context boundaries limit interpretation: these

@@ -125,7 +125,7 @@ The [research interface](phase5a.md) keeps matching snippets, matching context w
 
 ## Phase 6 audit clarification
 
-[Independent verification](phase6.md) confirms that document frequency and actual
+[Independent verification](https://github.com/JosephPB/radio-news-analysis/blob/b8befe64e8bcdc7865d42386c0430d7bcb0785fd/docs/phase6.md) confirms that document frequency and actual
 occurrences differ on the development corpus. Use an explicit target and named
 scope when reporting “mentions”; never rename a matching-document count as an
 occurrence count. Invalid supplied bounds, including blank strings and malformed

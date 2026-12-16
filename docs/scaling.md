@@ -50,7 +50,7 @@ The Phase 3A Mac measurements were:
 
 These are a small, temporally concentrated sample, not a production sizing study.
 Term vectors, original-record payloads and context-member payloads contribute disk
-cost intentionally. [Original measurement context](phase3a.md).
+cost intentionally. [Original measurement context](https://github.com/JosephPB/radio-news-analysis/blob/b8befe64e8bcdc7865d42386c0430d7bcb0785fd/docs/phase3a.md).
 
 October has about **88 times** as many released records as this sample. A purely
 linear **planning illustration**, assuming the same text/context mix and index
@@ -159,7 +159,7 @@ Phase 5B; no cluster, infrastructure component or container was created.
 
 ## Phase 6 gate
 
-The [independent pre-release audit](phase6.md) gives a **GO for a controlled,
+The [independent pre-release audit](https://github.com/JosephPB/radio-news-analysis/blob/b8befe64e8bcdc7865d42386c0430d7bcb0785fd/docs/phase6.md) gives a **GO for a controlled,
 single-user one-month scale test**, with fresh namespace and measured resource/
 correctness gates. Its sample replay took 64.75 seconds and representative complete
 analysis medians ranged from 0.045 to 9.799 seconds. These are development

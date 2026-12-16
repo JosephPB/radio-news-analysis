@@ -179,7 +179,7 @@ precision/recall work are separate research tasks. Geography describes stations,
 not necessarily speakers or audiences. A lexical match does not prove discussion
 of a curated event, and absence of a match does not prove silence about it.
 
-The [Phase 6 audit](phase6.md) independently reconciled all approved sample records
+The [Phase 6 audit](https://github.com/JosephPB/radio-news-analysis/blob/b8befe64e8bcdc7865d42386c0430d7bcb0785fd/docs/phase6.md) independently reconciled all approved sample records
 and windows, re-ran ingestion in an isolated namespace, and verified selected
 transcripts directly against the source archive. That establishes implementation
 correctness under the documented lexical contract, not acoustic ground truth.

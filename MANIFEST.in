@@ -1,4 +1,4 @@
-include README.md AGENTS.md requirements-dev.lock .env.example
+include README.md requirements-dev.lock .env.example
 recursive-include config *.json
 recursive-include schemas *.json
 recursive-include examples *.json *.yaml
@@ -9,3 +9,5 @@ recursive-include .github/workflows *.yml
 include radiotalk_processing/README.md chuncking/README.md
 include news_processing/README.md narrative_clustering/README.md
 recursive-include analysis *.py *.md *.yaml .gitkeep
+exclude AGENTS.md
+prune .local
