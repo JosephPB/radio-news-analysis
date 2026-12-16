@@ -1,6 +1,6 @@
 # RadioTalk processing
 
-This area owns acquisition, source validation, context construction, OpenSearch indexing/search, counts, exports and the research interface.
+This area owns acquisition, source validation, context construction, OpenSearch indexing/search, counts, and exports.
 
 - `src/radiotalk/`: reusable radio modules (Python package `radiotalk`).
 - `scripts/`: operational command entry points and compatibility wrappers.
